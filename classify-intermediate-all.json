@@ -15720,5 +15720,425 @@
     "arti": "asli (f)",
     "contoh_kalimat": "لغتي الاصليه",
     "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "عمره",
+    "latin": "'omro",
+    "arti": "usianya",
+    "contoh_kalimat": "كان عمره بس 24 سنه",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "ممارسة",
+    "latin": "mumarasa",
+    "arti": "latihan/praktik",
+    "contoh_kalimat": "كان يعمل معي ممارسة",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "بالصف",
+    "latin": "bis-saff",
+    "arti": "di kelas",
+    "contoh_kalimat": "كان يحكي معي بالصف",
+    "topic_name": "Pendidikan & Masyarakat"
+  },
+  {
+    "kata_arab": "بخبركم",
+    "latin": "bkhabberkon",
+    "arti": "saya beri tahu kalian",
+    "contoh_kalimat": "بعد شوي بخبركم",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "ونحنا",
+    "latin": "w-ne7na",
+    "arti": "dan kita",
+    "contoh_kalimat": "ونحنا بالمدرسه مندرس",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "وبكل",
+    "latin": "w-b-kell",
+    "arti": "dan di setiap",
+    "contoh_kalimat": "وبكل بلد عربي في لهجه",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "قريبه",
+    "latin": "2ribe",
+    "arti": "dekat (f)",
+    "contoh_kalimat": "كثير قريبه للهجه السوريه",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "للهجه",
+    "latin": "lil-lahje",
+    "arti": "untuk dialek",
+    "contoh_kalimat": "قريبه للهجه السوريه",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "السوريه",
+    "latin": "is-souriyye",
+    "arti": "Suriah (dialek)",
+    "contoh_kalimat": "للهجه السوريه",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "الاردنيه",
+    "latin": "il-ordoniyye",
+    "arti": "Yordania (dialek)",
+    "contoh_kalimat": "واللهجه الاردنيه",
+    "topic_name": "Mengenal Yordania"
+  },
+  {
+    "kata_arab": "الفلسطينيه",
+    "latin": "il-falastiniyye",
+    "arti": "Palestina (dialek)",
+    "contoh_kalimat": "واللهجه الفلسطينيه",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "للفصحى",
+    "latin": "lil-fos7a",
+    "arti": "untuk bahasa baku",
+    "contoh_kalimat": "اقرب شوي للفصحى",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "منفهم",
+    "latin": "mnefham",
+    "arti": "kita memahami",
+    "contoh_kalimat": "نحن منفهم كل شيء",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "بيفهموا",
+    "latin": "byfahmo",
+    "arti": "mereka memahami",
+    "contoh_kalimat": "هن كمان بيفهموا لهجتنا",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "هنيك",
+    "latin": "hnik",
+    "arti": "di sana",
+    "contoh_kalimat": "عايشه هنيك بالخليج",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "بالكويت",
+    "latin": "bil-Kuwait",
+    "arti": "di Kuwait",
+    "contoh_kalimat": "بدبي بالكويت",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "والطبيعه",
+    "latin": "w-it-tabi'a",
+    "arti": "dan alamnya",
+    "contoh_kalimat": "والطبيعه هون كثير حلوه",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "ليعملوا",
+    "latin": "la-ye'malo",
+    "arti": "untuk melakukan",
+    "contoh_kalimat": "بيجوا بالشتا ليعملوا ski",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "ليروحوا",
+    "latin": "la-yrou7o",
+    "arti": "untuk pergi",
+    "contoh_kalimat": "ليعملوا ski يعني ليروحوا",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "الجبل",
+    "latin": "ij-jabal",
+    "arti": "gunung itu",
+    "contoh_kalimat": "ليروحوا على الجبل",
+    "topic_name": "Gunung & Gurun"
+  },
+  {
+    "kata_arab": "ويشوفوا",
+    "latin": "w-yshoufo",
+    "arti": "dan mereka melihat",
+    "contoh_kalimat": "على الجبل ويشوفوا الثلج",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "الثلج",
+    "latin": "it-talej",
+    "arti": "salju",
+    "contoh_kalimat": "ويشوفوا الثلج",
+    "topic_name": "Musim & Iklim"
+  },
+  {
+    "kata_arab": "وبيجوا",
+    "latin": "w-byejo",
+    "arti": "dan mereka datang",
+    "contoh_kalimat": "وبيجوا كمان بالصيف",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "الحراره",
+    "latin": "il-7arara",
+    "arti": "suhu",
+    "contoh_kalimat": "هون الحراره ماكسيموم",
+    "topic_name": "Musim & Iklim"
+  },
+  {
+    "kata_arab": "ماكسيموم",
+    "latin": "maksimum",
+    "arti": "maksimum",
+    "contoh_kalimat": "الحراره ماكسيموم",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "عربيه",
+    "latin": "'arabiyye",
+    "arti": "Arab (dialek, f)",
+    "contoh_kalimat": "احلى لهجه عربيه",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "خشنه",
+    "latin": "khashne",
+    "arti": "kasar (f)",
+    "contoh_kalimat": "ومش كثير خشنه",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "المصريه",
+    "latin": "il-masriyye",
+    "arti": "Mesir (dialek)",
+    "contoh_kalimat": "ولا باللهجه المصريه",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "بيسمعوا",
+    "latin": "bysma'o",
+    "arti": "mereka mendengar",
+    "contoh_kalimat": "وما بيسمعوا شي",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "فكثير",
+    "latin": "fa-ktir",
+    "arti": "maka sangat",
+    "contoh_kalimat": "فكثير سهله انه ينسوا",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "ينسوا",
+    "latin": "ynso",
+    "arti": "mereka lupa",
+    "contoh_kalimat": "سهله انه ينسوا",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "افلام",
+    "latin": "aflem",
+    "arti": "film-film",
+    "contoh_kalimat": "احضر افلام بالانجليزي",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "واغاني",
+    "latin": "w-aghani",
+    "arti": "dan lagu-lagu",
+    "contoh_kalimat": "اسمع موسيقى واغاني",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "غنيه",
+    "latin": "ghenye",
+    "arti": "lagu (indef.)",
+    "contoh_kalimat": "احضر غنيه",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "تعلمت",
+    "latin": "ta'allamt",
+    "arti": "saya belajar",
+    "contoh_kalimat": "تعلمت انجليزي بسرعه",
+    "topic_name": "Menceritakan Pengalaman"
+  },
+  {
+    "kata_arab": "بسرعه",
+    "latin": "b-sor'a",
+    "arti": "dengan cepat",
+    "contoh_kalimat": "تعلمت انجليزي بسرعه",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "ونسمع",
+    "latin": "w-nesma'",
+    "arti": "dan kita mendengar",
+    "contoh_kalimat": "لازم نحكي ونسمع",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "اكيده",
+    "latin": "akide",
+    "arti": "yakin (f)",
+    "contoh_kalimat": "وانا اكيده انه",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "اجت",
+    "latin": "ejit",
+    "arti": "dia datang (f)",
+    "contoh_kalimat": "لو ما هلا اجت لعندي",
+    "topic_name": "Menceritakan Pengalaman"
+  },
+  {
+    "kata_arab": "تلميذه",
+    "latin": "telmize",
+    "arti": "murid (f, indef.)",
+    "contoh_kalimat": "تلميذه من فرنسا",
+    "topic_name": "Pendidikan & Masyarakat"
+  },
+  {
+    "kata_arab": "فرنسا",
+    "latin": "Fransa",
+    "arti": "Prancis",
+    "contoh_kalimat": "تلميذه من فرنسا",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "التلميذه",
+    "latin": "it-telmize",
+    "arti": "murid itu (f)",
+    "contoh_kalimat": "وهيدي التلميذه",
+    "topic_name": "Pendidikan & Masyarakat"
+  },
+  {
+    "kata_arab": "فهي",
+    "latin": "fa-hiyye",
+    "arti": "maka dia (f)",
+    "contoh_kalimat": "فهي بتدرس معي",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "الروسي",
+    "latin": "ir-rousi",
+    "arti": "bahasa Rusia itu",
+    "contoh_kalimat": "اخر شيء عن الروسي",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "وامي",
+    "latin": "w-immi",
+    "arti": "dan ibuku",
+    "contoh_kalimat": "بي من لبنان وامي روسيه",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "روسيه",
+    "latin": "rousiyye",
+    "arti": "orang Rusia (f)",
+    "contoh_kalimat": "وامي روسيه",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "وفينا",
+    "latin": "w-fina",
+    "arti": "dan kita bisa",
+    "contoh_kalimat": "وفينا نقول",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "نصي",
+    "latin": "nossi",
+    "arti": "setengah diriku",
+    "contoh_kalimat": "انا نصي لبناني",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "ونصي",
+    "latin": "w-nossi",
+    "arti": "dan setengah diriku",
+    "contoh_kalimat": "ونصي الثاني روسي",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "الثاني",
+    "latin": "it-tani",
+    "arti": "yang kedua",
+    "contoh_kalimat": "نصي الثاني روسي",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "وماما",
+    "latin": "w-mama",
+    "arti": "dan mama",
+    "contoh_kalimat": "وماما دائما كانت تحكي",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "فلت",
+    "latin": "fallet",
+    "arti": "dia pergi/kabur (f)",
+    "contoh_kalimat": "هي فلت من لبنان",
+    "topic_name": "Menceritakan Pengalaman"
+  },
+  {
+    "kata_arab": "ثمان",
+    "latin": "tmen",
+    "arti": "delapan",
+    "contoh_kalimat": "كان عمري ثمان سنين",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "وبلشت",
+    "latin": "w-ballasht",
+    "arti": "dan saya mulai",
+    "contoh_kalimat": "وبلشت شوي شوي انسى",
+    "topic_name": "Menceritakan Pengalaman"
+  },
+  {
+    "kata_arab": "الشي",
+    "latin": "ish-shi",
+    "arti": "hal itu",
+    "contoh_kalimat": "ابدا بهيدا الشي",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "وقبل",
+    "latin": "w-2abel",
+    "arti": "dan sebelum",
+    "contoh_kalimat": "وقبل ما كان عندي وقت",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "فليت",
+    "latin": "fallet",
+    "arti": "saya pergi/kabur",
+    "contoh_kalimat": "انا فليت من شغلي القديم",
+    "topic_name": "Menceritakan Pengalaman"
+  },
+  {
+    "kata_arab": "وبهيدا",
+    "latin": "w-b-hayda",
+    "arti": "dan pada ini",
+    "contoh_kalimat": "وبهيدا الوقت بلشت",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "وبحكي",
+    "latin": "w-be7ke",
+    "arti": "dan saya bicara",
+    "contoh_kalimat": "وبحكي كمان بالروسي",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "وافهم",
+    "latin": "w-afham",
+    "arti": "dan saya memahami",
+    "contoh_kalimat": "بصير احكي وافهم",
+    "topic_name": "TIDAK_COCOK"
   }
 ]

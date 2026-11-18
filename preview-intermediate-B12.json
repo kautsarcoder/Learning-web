@@ -1269,6 +1269,22 @@
         "contoh_kalimat": "قديش مدة الاستعارة لكل طالب",
         "topic_name": "Perpustakaan",
         "source": "ai"
+      },
+      {
+        "kata_arab": "قسيمة",
+        "latin": "goseme",
+        "arti": "(n) voucher diskon",
+        "contoh_kalimat": "قسيمة خصم للمدربين",
+        "topic_name": "Perpustakaan",
+        "source": "ai"
+      },
+      {
+        "kata_arab": "عضوية",
+        "latin": "'udwiyyeh",
+        "arti": "keanggotaan (pr)",
+        "contoh_kalimat": "كيف بقدر اعمل عضوية جديدة هون؟",
+        "topic_name": "Perpustakaan",
+        "source": "ai"
       }
     ]
   },
@@ -2525,6 +2541,38 @@
         "latin": "kam shakhs",
         "arti": "berapa orang",
         "contoh_kalimat": "بدي اعرف كم شخص رح يجوا",
+        "topic_name": "Reservasi & Pemesanan",
+        "source": "ai"
+      },
+      {
+        "kata_arab": "ملغي",
+        "latin": "malghi",
+        "arti": "dibatalkan",
+        "contoh_kalimat": "طلع حجزي ملغي وما حدا خبرني",
+        "topic_name": "Reservasi & Pemesanan",
+        "source": "ai"
+      },
+      {
+        "kata_arab": "باسم مين",
+        "latin": "bi-isem meen",
+        "arti": "atas nama siapa",
+        "contoh_kalimat": "الحجز مسجل باسم مين لو سمحت؟",
+        "topic_name": "Reservasi & Pemesanan",
+        "source": "ai"
+      },
+      {
+        "kata_arab": "على الوقت",
+        "latin": "'al-wa'et",
+        "arti": "tepat waktu",
+        "contoh_kalimat": "لازم تيجوا على الوقت بالزبط",
+        "topic_name": "Reservasi & Pemesanan",
+        "source": "ai"
+      },
+      {
+        "kata_arab": "قدم",
+        "latin": "qaddam",
+        "arti": "memajukan (jadwal)",
+        "contoh_kalimat": "بقدر اقدم الحجز لساعة ابكر؟",
         "topic_name": "Reservasi & Pemesanan",
         "source": "ai"
       }

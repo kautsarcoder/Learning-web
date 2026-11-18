@@ -1,46 +1,55 @@
 // scripts/translate-content-en.mjs
-// node scripts/translate-content-en.mjs [--limit N]
 //
-// Isi vocab_items.arti_en dan exercises.content_en dengan TERJEMAHAN dari
-// konten yang SUDAH ADA (bukan generate ulang dari nol -- jauh lebih hemat
-// & konsisten dengan versi Indonesia-nya).
+//   node scripts/translate-content-en.mjs [--limit N]
+//   node scripts/translate-content-en.mjs --preview 5          (terjemahkan 5 saja, TAMPILKAN hasilnya, tidak menyimpan)
+//   node scripts/translate-content-en.mjs --redo word_order    (kosongkan content_en tipe itu, lalu terjemahkan ulang)
+//   node scripts/translate-content-en.mjs --redo vocab,fill_blank,dialogue_complete
+//   node scripts/translate-content-en.mjs --bagian 12                         (hanya Bagian 12)
+//   node scripts/translate-content-en.mjs --bagian 11 --redo word_order,fill_blank,vocab   (perbaiki Bagian 11 saja)
 //
-// PENTING (prinsip yang sama dipakai di seluruh pipeline ini): AI CUMA
-// nerjemahin daftar STRING LEPAS. PROGRAM yang nyusun ulang balik ke posisi
-// correctIndex/struktur aslinya. Field BAHASA ARAB (kata_arab, latin, teks
-// posisi Arab, audio_url, correctIndex, ids, rightOrder) TIDAK PERNAH
-// disentuh/dikirim ke AI sama sekali -- lihat extractTranslatable() di
-// bawah, hasil audit manual ke-8 SHAPE_INSTRUCTIONS di generate-vocab-v2.mjs:
+// Isi vocab_items.arti_en dan exercises.content_en dari konten Indonesia yang SUDAH ADA.
 //
-//   fill_blank         -> 100% Arab (opsi jawaban pun kata Arab) — TIDAK ADA yang diterjemahin
-//   dialogue_complete  -> 100% Arab (opsi jawaban pun kata Arab) — TIDAK ADA yang diterjemahin
-//   translate_choice   -> promptText (kata Indonesia yang mau diterjemahin)
-//   translate_write    -> text (kalimat Indonesia)
-//   word_order         -> to_indonesian: correctWords/acceptedOrders/wordBank (semua Indonesia)
-//                         to_arabic: text (kalimat Indonesia jadi referensi)
-//   listen_choose      -> options[].text (TANPA field latin = pasti makna Indonesia, bukan kata Arab)
-//   reading_comprehension -> question + options[].text (sama, options TANPA latin)
-//   matching_pairs     -> pairs[].right (makna Indonesia; pairs[].left/leftLatin tetap Arab)
+// VERSI 2 — memperbaiki masalah grammar versi lama:
+//   * SUSUN KATA (word_order, arah ke Indonesia) TIDAK lagi diterjemahkan per kata (itu menghasilkan
+//     "I not want drink coffee" / "house big" dan membuat tile jawaban tidak cocok dengan bank).
+//     Sekarang: KALIMAT UTUH diterjemahkan -> dipecah jadi tile Inggris. Bank = tile jawaban + pengecoh
+//     (pengecoh diterjemahkan 1 kata, dibuang bila sama dengan tile jawaban). PROGRAM memastikan semua tile
+//     jawaban ada di bank; urutan alternatif yang tile-nya tidak ada di bank dibuang.
+//   * Konteks Arab (hanya untuk dibaca AI, tidak diubah) ikut dikirim supaya arti yang dipilih benar
+//     ("sampai" = arrive atau until?).
+//   * Prompt memuat aturan grammar (artikel, do/does, urutan kata sifat, tense) + penanda gender.
+//   * Field arti kalimat baru dari generator Intermediate ikut diterjemahkan: content.meaning,
+//     content.passageMeaning, dialogueLines[].meaning.
+//   * Pemeriksaan hasil: opsi pilihan / pasangan matching yang jadi KEMBAR setelah diterjemahkan -> soal dilewati
+//     (tidak disimpan rusak), dicoba lagi di run berikutnya.
+//   * Tidak lagi berputar tanpa henti pada baris yang selalu gagal (pakai kursor id).
 //
-// Prompt label ("Isi bagian yang kosong", dst) SENGAJA TIDAK diterjemahin di
-// sini -- itu cuma ~15 label tetap yang berulang, jauh lebih murah &
-// instan diterjemahin statis di frontend (lihat i18n di App.jsx) daripada
-// dikirim ke AI per baris exercise.
+// PRINSIP (sama seperti sebelumnya): field BAHASA ARAB (kata_arab, latin, teks Arab, audio_url, correctIndex, ids,
+// rightOrder) TIDAK PERNAH diubah. Konteks Arab dikirim hanya sebagai petunjuk baca.
+//
+//   fill_blank / dialogue_complete -> opsi 100% Arab; hanya field arti ("meaning") yang diterjemahkan
+//   translate_choice               -> promptText
+//   translate_write                -> text
+//   word_order to_indonesian       -> kalimat utuh -> tile Inggris (lihat di atas)
+//   word_order to_arabic           -> text (kalimat Indonesia referensi)
+//   listen_choose / reading_comp.  -> question + options[].text TANPA latin
+//   matching_pairs                 -> pairs[].right
 
 import "dotenv/config";
 import { createClient } from "@supabase/supabase-js";
 import { pathToFileURL } from "node:url";
 
-const supabase = createClient(
-  process.env.SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE_KEY
-);
+let supabase = null;
+function db() {
+  if (!supabase) supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
+  return supabase;
+}
 
 function cleanJson(text) {
   return text.replace(/```json|```/g, "").trim();
 }
 
-async function callLadiz(prompt, maxTokens = 3000, maxAttempts = 3) {
+async function callLadiz(prompt, maxTokens = 4000, maxAttempts = 3) {
   let lastErr;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
@@ -66,310 +75,358 @@ async function callLadiz(prompt, maxTokens = 3000, maxAttempts = 3) {
   throw lastErr || new Error("LadizAI tidak merespons.");
 }
 
-// Balikin daftar { get, set } buat tiap string BAHASA INDONESIA yang perlu
-// diterjemahin dari 1 exercise, sesuai tipe soalnya. `content` di-mutate
-// LANGSUNG oleh set() -- caller yang kasih `content` hasil clone, bukan
-// row asli, biar row asli (content, versi Indonesia) gak ke-ubah.
-function extractTranslatable(type, content) {
-  const paths = [];
-  const add = (getFn, setFn) => paths.push({ get: getFn, set: setFn });
-
-  if (type === "translate_choice") {
-    if (typeof content.promptText === "string") add(() => content.promptText, (v) => (content.promptText = v));
-  } else if (type === "translate_write") {
-    if (typeof content.text === "string") add(() => content.text, (v) => (content.text = v));
-  } else if (type === "listen_choose" || type === "reading_comprehension") {
-    if (type === "reading_comprehension" && typeof content.question === "string") {
-      add(() => content.question, (v) => (content.question = v));
-    }
-    (content.options || []).forEach((opt, i) => {
-      // TANPA field "latin" = opsinya makna Indonesia (bukan kata Arab).
-      // fill_blank/translate_choice/dialogue_complete's options SELALU
-      // punya "latin" (kata Arab) -- otomatis gak kena filter ini.
-      if (opt && typeof opt.text === "string" && !opt.latin) {
-        add(() => content.options[i].text, (v) => (content.options[i].text = v));
-      }
-    });
-  } else if (type === "matching_pairs") {
-    (content.pairs || []).forEach((p, i) => {
-      if (typeof p.right === "string") add(() => content.pairs[i].right, (v) => (content.pairs[i].right = v));
-    });
-  } else if (type === "word_order") {
-    // to_indonesian: SENGAJA tidak diterjemahkan per kata di sini (kata lepas "dia","tua" jadi
-    // "he","old" -- tanpa "is"). Ditangani translateWordOrderBatch(), yang menerjemahkan
-    // KALIMAT utuh lalu memecahnya jadi tile kata.
-    if (content.direction === "to_arabic") {
-      if (typeof content.text === "string") add(() => content.text, (v) => (content.text = v));
-    }
-  }
-  // fill_blank & dialogue_complete: SENGAJA tidak ada case -- 100% Arab,
-  // paths tetap kosong, content_en = salinan persis content aslinya.
-  return paths;
+// ============================================================
+// Lingkup --bagian 12 / --bagian 11,12  (units.order_index -> topics.unit_id -> levels.topic_id -> level.id)
+// ============================================================
+let SCOPE = null; // null = semua; array id level = hanya level itu
+async function resolveScope(bagianList) {
+  const { data: units, error: e1 } = await db().from("units").select("id, order_index").in("order_index", bagianList);
+  if (e1) throw e1;
+  if (!units?.length) throw new Error(`Bagian ${bagianList.join(",")} tidak ditemukan di tabel units.`);
+  const { data: topics, error: e2 } = await db().from("topics").select("id").in("unit_id", units.map((u) => u.id));
+  if (e2) throw new Error(`Gagal membaca topics.unit_id (${e2.message}). Cek nama kolom relasi topics -> units di Supabase.`);
+  const { data: levels, error: e3 } = await db().from("levels").select("id").in("topic_id", (topics || []).map((t) => t.id));
+  if (e3) throw e3;
+  const ids = (levels || []).map((l) => l.id);
+  if (!ids.length) throw new Error(`Bagian ${bagianList.join(",")} belum punya level/soal.`);
+  console.log(`Lingkup: Bagian ${bagianList.join(", ")} → ${units.length} unit-row, ${topics.length} topic, ${ids.length} level.`);
+  return ids;
 }
+const scoped = (q) => (SCOPE ? q.in("level_id", SCOPE) : q);
+
+// ============================================================
+// Terjemahan berbatch (AI hanya menerjemahkan string lepas; PROGRAM menyusun ulang strukturnya)
+// ============================================================
+const RULES = `ATURAN TERJEMAHAN (WAJIB):
+1. Hasilkan Inggris Amerika yang NATURAL dan GRAMATIKAL untuk aplikasi belajar bahasa yang kasual. JANGAN terjemahan kata per kata:
+   pakai artikel (a/an/the), bentuk do/does/don't, urutan kata sifat + kata benda (mis. "rumah besar" = "big house"), tense dan kata kerja bantu yang benar.
+2. "context_ar" (bila ada) = teks Arab aslinya, HANYA petunjuk untuk memilih arti yang benar (mis. "sampai" = arrive atau until). JANGAN diterjemahkan atau ditulis ulang.
+3. Penanda gender/jumlah dalam kurung dipertahankan dalam Inggris: (laki-laki)→(male), (perempuan)→(female), (pr)→(f), (lk)→(m), (jamak)→(plural).
+4. Pertahankan tanda baca akhir (? ! .) dan huruf kapital awal KALIMAT. Kata tunggal / frasa pendek ditulis huruf kecil (kecuali nama).
+5. Kata kerja TANPA subjek ("mengirim") → bentuk "to send". Dengan subjek ("mereka mengirim") → "they send". Pertahankan pemisah "/" bila ada beberapa arti.
+6. Item bertanda "single_word": true → balas SATU kata Inggris yang paling umum (tanpa spasi) untuk tiap string.
+7. Tiap id: array "strings" dengan JUMLAH & URUTAN sama persis (jangan digabung, dipecah, dihilangkan, atau ditambah).`;
 
 async function translateBatch(items) {
-  // items: [{ id, strings: [...] }]
-  const prompt = `Terjemahkan tiap string Bahasa Indonesia berikut ke Bahasa Inggris (Inggris umum,
-bukan Inggris formal berlebihan -- ini buat aplikasi belajar bahasa kasual). WAJIB bahasa Inggris yang
-GRAMATIKAL dan natural: bahasa Indonesia tidak punya kata kerja bantu, jadi tambahkan "is/am/are",
-artikel (a/an/the), dan bentuk kata kerja yang benar bila perlu ("dia tua" -> "He is old",
-"saya lapar" -> "I am hungry", "dia punya buku" -> "He has a book"). Jangan menerjemahkan kata per kata. INI DAFTAR per "id",
-tiap id punya array string yang URUTAN & JUMLAHNYA HARUS DIPERTAHANKAN PERSIS (jangan digabung,
-dipecah, dihilangkan, atau ditambah):
+  // items: [{ id, strings: [...], context_ar?: [...], single_word?: true }]
+  const prompt = `Terjemahkan tiap string Bahasa Indonesia berikut ke Bahasa Inggris.
 
-${JSON.stringify(items.map((it) => ({ id: it.id, strings: it.strings })))}
+${RULES}
 
-Balas HANYA JSON array, format PERSIS sama: [{ "id": "...", "strings": ["...(inggris)...", ...] }]`;
+DATA (JSON):
+${JSON.stringify(items)}
 
-  const raw = await callLadiz(prompt, 4000);
-  return JSON.parse(cleanJson(raw));
-}
-
-
-const hasArabic = (t) => /[\u0600-\u06FF]/.test(String(t || ""));
-function shuffle(arr) {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-  return a;
-}
-
-// Soal susun kata arah to_indonesian: terjemahkan KALIMAT UTUH (dengan konteks Arab supaya
-// gender he/she jelas), lalu pecah jadi tile. Pengecoh (kata tunggal) diterjemahkan 1:1.
-async function translateWordOrderBatch(items) {
-  const prompt = `Tiap item adalah soal SUSUN KATA. Ada kalimat Arab (Levantine), terjemahan Indonesianya,
-dan daftar kata pengecoh Indonesia. Buat versi INGGRIS-nya:
-
-- "words": kalimat Inggris yang GRAMATIKAL & natural (tambahkan is/am/are, a/an/the, bentuk kata kerja
-  yang benar -- Indonesia tidak punya kata kerja bantu: "dia tua" -> ["He","is","old"], "saya lapar" ->
-  ["I","am","hungry"]) dipecah jadi array kata. Maknanya harus sama dengan kalimat Arab/Indonesia;
-  pakai kalimat Arab untuk menentukan he/she/you/we/they. Maksimal 12 kata, tanda baca TIDAK jadi
-  tile sendiri (taruh menempel pada kata terakhir bila perlu, atau hilangkan).
-- "alternatives": 0-3 susunan Inggris LAIN yang sama-sama benar dan hanya memakai kata dari "words"
-  (+ pengecoh), mis. kontraksi tidak boleh; kalau tidak ada, array kosong.
-- "distractors": terjemahan Inggris tiap kata pengecoh Indonesia, URUTAN & JUMLAH sama persis,
-  masing-masing SATU kata Inggris yang wajar. Jangan memakai kata yang sudah ada di "words".
-
-Item:
-${JSON.stringify(items.map((it) => ({ id: it.id, arab: it.arabic, indonesia: it.indonesian, pengecohIndonesia: it.distractors })))}
-
-Balas HANYA JSON array: [{ "id": "...", "words": ["..."], "alternatives": [["..."]], "distractors": ["..."] }]`;
+Balas HANYA JSON array, format PERSIS: [{ "id": "...", "strings": ["...(inggris)...", ...] }]`;
   const raw = await callLadiz(prompt, 4500);
   return JSON.parse(cleanJson(raw));
 }
 
-// Bangun content_en soal susun kata dari hasil AI; null kalau hasilnya tidak layak.
-export function buildWordOrderEn(content, res) {
-  if (!res || !Array.isArray(res.words)) return null;
-  const words = res.words.map((w) => String(w || "").trim()).filter(Boolean);
-  if (words.length < 1 || words.length > 12 || words.some(hasArabic)) return null;
-  const origDistractors = distractorsOf(content);
-  let dist = Array.isArray(res.distractors) ? res.distractors.map((w) => String(w || "").trim()) : [];
-  if (dist.length !== origDistractors.length) return null; // 1:1 supaya jumlah ubin sama
-  const lowerWords = new Set(words.map((w) => w.toLowerCase().replace(/[.,!?]/g, "")));
+// ============================================================
+// Susun kata arah ke Indonesia -> versi Inggris dari KALIMAT UTUH
+// ============================================================
+const PUNCT = /^[.,!?;:"“”()¿¡]+|[.,!?;:"“”()¿¡]+$/g;
+export const splitTiles = (sentence) =>
+  String(sentence || "").split(/\s+/).map((t) => t.replace(PUNCT, "")).filter(Boolean);
+const norm = (s) => String(s).toLowerCase().trim();
+
+// Kata bank Indonesia yang BUKAN bagian dari jawaban benar (multiset): itulah pengecoh.
+export function findDistractors(content) {
+  const pool = (content.correctWords || []).map(norm);
+  const out = [];
+  for (const w of content.wordBank || []) {
+    const k = norm(w);
+    const i = pool.indexOf(k);
+    if (i >= 0) pool.splice(i, 1);
+    else out.push(w);
+  }
+  return out;
+}
+
+const multisetHas = (bank, tiles) => {
+  const pool = bank.map(norm);
+  for (const t of tiles) {
+    const i = pool.indexOf(norm(t));
+    if (i < 0) return false;
+    pool.splice(i, 1);
+  }
+  return true;
+};
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+// sentencesEn[0] = kalimat jawaban benar; sentencesEn[1..] = urutan alternatif (acceptedOrders[1..]).
+// distractorsEn = terjemahan 1 kata untuk pengecoh (urutan sama dengan findDistractors).
+// Kembalikan { correctWords, acceptedOrders, wordBank } atau lempar Error bila hasil tidak layak.
+export function buildEnglishWordOrder(sentencesEn, distractorsEn) {
+  const correct = splitTiles(sentencesEn[0]);
+  if (correct.length < 2) throw new Error("kalimat jawaban Inggris terlalu pendek / kosong");
+  const correctKeys = new Set(correct.map(norm));
   const seen = new Set();
-  dist = dist.filter((d) => {
-    const k = d.toLowerCase().replace(/[.,!?]/g, "");
-    if (!d || hasArabic(d) || lowerWords.has(k) || seen.has(k)) return false; // buang pengecoh yang bocor/ganda
+  const distractors = [];
+  for (const d of distractorsEn || []) {
+    const w = splitTiles(d)[0];
+    if (!w) continue;
+    const k = norm(w);
+    if (correctKeys.has(k) || seen.has(k)) continue; // pengecoh sama dengan tile jawaban -> buang
     seen.add(k);
-    return true;
-  });
-  const bank = [...words, ...dist];
-  const byLower = new Map();
-  for (const b of bank) if (!byLower.has(b.toLowerCase())) byLower.set(b.toLowerCase(), b);
-  const accepted = [words];
-  for (const alt of Array.isArray(res.alternatives) ? res.alternatives : []) {
-    if (!Array.isArray(alt)) continue;
-    const mapped = alt.map((w) => byLower.get(String(w || "").trim().toLowerCase()));
-    if (mapped.some((w) => !w) || mapped.length === 0) continue;
-    // tiap kata tidak boleh dipakai lebih sering dari jumlahnya di bank
-    const need = new Map(); mapped.forEach((w) => need.set(w, (need.get(w) || 0) + 1));
-    const have = new Map(); bank.forEach((w) => have.set(w, (have.get(w) || 0) + 1));
-    if ([...need].some(([w, n]) => n > (have.get(w) || 0))) continue;
-    if (accepted.some((a) => a.join(" ") === mapped.join(" "))) continue;
-    accepted.push(mapped);
-    if (accepted.length >= 4) break;
+    distractors.push(w);
   }
-  let shuffled = shuffle(bank);
-  for (let i = 0; i < 5 && bank.length > 1 && shuffled.join("|") === words.join("|"); i++) shuffled = shuffle(bank);
-  return { ...content, correctWords: words, acceptedOrders: accepted, wordBank: shuffled };
-}
-
-// Pengecoh Indonesia = isi wordBank dikurangi correctWords (hitung per kemunculan).
-function distractorsOf(content) {
-  const left = [...(content.wordBank || [])];
-  for (const w of content.correctWords || []) {
-    const i = left.indexOf(w);
-    if (i >= 0) left.splice(i, 1);
+  const wordBank = shuffle([...correct, ...distractors]);
+  const accepted = [correct];
+  const sig = new Set([correct.map(norm).join(" ")]);
+  for (const s of sentencesEn.slice(1)) {
+    const tiles = splitTiles(s);
+    const key = tiles.map(norm).join(" ");
+    if (tiles.length < 2 || sig.has(key)) continue;
+    if (!multisetHas(wordBank, tiles)) continue; // alternatif memakai tile yang tidak ada di bank -> buang
+    sig.add(key);
+    accepted.push(tiles);
   }
-  return left;
+  if (!multisetHas(wordBank, correct)) throw new Error("tile jawaban tidak lengkap di bank"); // seharusnya mustahil
+  return { correctWords: correct, acceptedOrders: accepted, wordBank };
 }
 
-function wordOrderJob(row) {
-  const c = row.content;
-  return {
-    id: row.id,
-    content: c,
-    arabic: c.text,
-    indonesian: (c.correctWords || []).join(" "),
-    distractors: distractorsOf(c),
-  };
-}
+// ============================================================
+// Ekstraksi string yang perlu diterjemahkan
+// ============================================================
+// Kembalikan daftar { get, set, ctx } (ctx = teks Arab pendukung, hanya untuk dibaca AI).
+function extractTranslatable(type, content) {
+  const paths = [];
+  const add = (getFn, setFn, ctx = "") => paths.push({ get: getFn, set: setFn, ctx });
 
-async function translateWordOrderRows(rows) {
-  const jobs = rows.map(wordOrderJob);
-  let ok = 0, bad = 0;
-  try {
-    const results = await translateWordOrderBatch(jobs.map((j) => ({ id: j.id, arabic: j.arabic, indonesian: j.indonesian, distractors: j.distractors })));
-    const byId = new Map((Array.isArray(results) ? results : []).map((r) => [r.id, r]));
-    for (const j of jobs) {
-      const en = buildWordOrderEn(j.content, byId.get(j.id));
-      if (!en) { bad++; console.warn(`  ⚠ Soal susun-kata ${String(j.id).slice(0, 8)}: terjemahan tidak layak -- dilewati.`); continue; }
-      const { error: updErr } = await supabase.from("exercises").update({ content_en: en }).eq("id", j.id);
-      if (updErr) { bad++; continue; }
-      ok++;
+  if (type === "translate_choice") {
+    const right = content.options?.[content.correctIndex]?.text || "";
+    if (typeof content.promptText === "string") add(() => content.promptText, (v) => (content.promptText = v), right);
+  } else if (type === "translate_write") {
+    if (typeof content.text === "string") add(() => content.text, (v) => (content.text = v), content.correctAnswer || "");
+  } else if (type === "listen_choose" || type === "reading_comprehension") {
+    if (type === "reading_comprehension" && typeof content.question === "string") {
+      add(() => content.question, (v) => (content.question = v), content.passageText || "");
     }
-  } catch (err) {
-    bad += jobs.length;
-    console.warn(`  ⚠ Batch susun-kata gagal total: ${err.message}`);
+    (content.options || []).forEach((opt, i) => {
+      // TANPA "latin" = opsinya makna Indonesia (bukan kata Arab).
+      if (opt && typeof opt.text === "string" && !opt.latin) {
+        add(() => content.options[i].text, (v) => (content.options[i].text = v), content.passageText || content.audioText || "");
+      }
+    });
+  } else if (type === "matching_pairs") {
+    (content.pairs || []).forEach((p, i) => {
+      if (typeof p.right === "string") add(() => content.pairs[i].right, (v) => (content.pairs[i].right = v), p.left || "");
+    });
+  } else if (type === "word_order" && content.direction === "to_arabic") {
+    if (typeof content.text === "string") add(() => content.text, (v) => (content.text = v), (content.correctWords || []).join(" "));
   }
-  return { ok, bad };
+
+  // Arti kalimat (Indonesia) dari generator Intermediate — berlaku untuk SEMUA tipe.
+  if (typeof content.meaning === "string" && content.meaning.trim()) {
+    const full = [content.beforeBlank?.text, content.options?.[content.correctIndex]?.text, content.afterBlank?.text].filter(Boolean).join(" ");
+    add(() => content.meaning, (v) => (content.meaning = v), full || content.audioText || content.passageText || "");
+  }
+  if (typeof content.passageMeaning === "string" && content.passageMeaning.trim()) {
+    add(() => content.passageMeaning, (v) => (content.passageMeaning = v), content.passageText || "");
+  }
+  (content.dialogueLines || []).forEach((l, i) => {
+    if (l && typeof l.meaning === "string" && l.meaning.trim()) {
+      add(() => content.dialogueLines[i].meaning, (v) => (content.dialogueLines[i].meaning = v), l.text && l.text !== "___" ? l.text : "");
+    }
+  });
+  return paths;
 }
 
-// --fix-word-order: ulangi terjemahan SEMUA soal susun-kata to_indonesian yang sudah punya content_en
-// (versi lama menerjemahkan per kata, hasilnya mis. "he old").
-async function fixExistingWordOrder(limit) {
-  console.log("\n=== Perbaiki content_en soal susun-kata (to_indonesian) ===");
-  let done = 0, failed = 0;
-  const all = [];
-  for (let from = 0; ; from += 1000) {
-    const { data, error } = await supabase.from("exercises").select("id, type, content").eq("type", "word_order").order("id").range(from, from + 999);
-    if (error) throw error;
-    all.push(...(data || []));
-    if (!data || data.length < 1000) break;
+function makeJob(row) {
+  const cloned = JSON.parse(JSON.stringify(row.content));
+  const job = { id: row.id, type: row.type, original: row.content, cloned, paths: [], wo: null };
+  job.paths = extractTranslatable(row.type, cloned).filter((p) => typeof p.get() === "string" && p.get().trim());
+  if (row.type === "word_order" && cloned.direction === "to_indonesian" && Array.isArray(cloned.correctWords) && cloned.correctWords.length) {
+    const sentences = [cloned.correctWords.join(" ")];
+    // acceptedOrders[0] = correctWords (aturan generator); sisanya alternatif
+    (cloned.acceptedOrders || []).forEach((o, i) => { if (Array.isArray(o) && !(i === 0 && o.join(" ") === sentences[0])) sentences.push(o.join(" ")); });
+    job.wo = { sentences, distractors: findDistractors(cloned), ar: cloned.text || cloned.audioText || "" };
   }
-  const targets = all.filter((r) => r.content?.direction === "to_indonesian").slice(0, limit === Infinity ? undefined : limit);
-  console.log(`  ${targets.length} soal akan diterjemahkan ulang.`);
-  for (let i = 0; i < targets.length; i += 10) {
-    const r = await translateWordOrderRows(targets.slice(i, i + 10));
-    done += r.ok; failed += r.bad;
-    console.log(`  Progres: ${done} berhasil, ${failed} gagal`);
-  }
-  return { done, failed };
+  return job;
 }
 
-async function translateVocab(limit) {
+// Pemeriksaan hasil: opsi / pasangan yang jadi kembar -> gagal.
+function validateResult(job) {
+  const c = job.cloned;
+  const dup = (arr) => new Set(arr.map(norm)).size !== arr.length;
+  if (job.type === "listen_choose" || job.type === "reading_comprehension") {
+    const opts = (c.options || []).filter((o) => o && !o.latin).map((o) => o.text);
+    if (opts.length > 1 && dup(opts)) throw new Error("opsi jawaban jadi kembar setelah diterjemahkan");
+  }
+  if (job.type === "matching_pairs") {
+    const rights = (c.pairs || []).map((p) => p.right);
+    if (rights.length > 1 && dup(rights)) throw new Error("pasangan matching jadi kembar setelah diterjemahkan");
+  }
+  for (const p of job.paths) if (typeof p.get() !== "string" || !p.get().trim()) throw new Error("terjemahan kosong");
+}
+
+// ============================================================
+// VOCAB
+// ============================================================
+async function translateVocab(limit, preview) {
   console.log("\n=== Terjemahin arti vocab_items ke Inggris (arti_en) ===");
-  let done = 0, failed = 0;
+  let done = 0, failed = 0, lastId = null;
   while (done + failed < limit) {
-    const { data: rows, error } = await supabase
-      .from("vocab_items")
-      .select("id, arti")
-      .is("arti_en", null)
-      .limit(Math.min(30, limit - done - failed));
+    let q = scoped(db().from("vocab_items").select("id, arti, kata_arab, latin").is("arti_en", null)).order("id").limit(Math.min(30, limit - done - failed));
+    if (lastId !== null) q = q.gt("id", lastId);
+    const { data: rows, error } = await q;
     if (error) throw error;
     if (!rows || rows.length === 0) break;
-
+    lastId = rows[rows.length - 1].id;
     try {
-      const results = await translateBatch(rows.map((r) => ({ id: r.id, strings: [r.arti] })));
-      const resultById = new Map(results.map((r) => [r.id, r.strings]));
-      for (const r of rows) {
-        const translated = resultById.get(r.id)?.[0];
-        if (!translated) { failed++; continue; }
-        const { error: updErr } = await supabase.from("vocab_items").update({ arti_en: translated }).eq("id", r.id);
+      const results = await translateBatch([{
+        id: "vocab",
+        strings: rows.map((r) => r.arti),
+        context_ar: rows.map((r) => `${r.kata_arab} (${r.latin})`),
+      }]);
+      const out = results.find((r) => r.id === "vocab")?.strings;
+      if (!out || out.length !== rows.length) throw new Error(`jumlah terjemahan tidak cocok (${out?.length ?? 0}/${rows.length})`);
+      for (let i = 0; i < rows.length; i++) {
+        const tr = typeof out[i] === "string" ? out[i].trim() : "";
+        if (!tr) { failed++; continue; }
+        if (preview) { console.log(`  ${rows[i].kata_arab} | ${rows[i].arti}  →  ${tr}`); done++; continue; }
+        const { error: updErr } = await db().from("vocab_items").update({ arti_en: tr }).eq("id", rows[i].id);
         if (updErr) { failed++; continue; }
         done++;
       }
       console.log(`  ✓ Batch ${rows.length} kata diproses (total ${done} berhasil, ${failed} gagal)`);
     } catch (err) {
       failed += rows.length;
-      console.warn(`  ⚠ Batch gagal total: ${err.message}`);
+      console.warn(`  ⚠ Batch vocab gagal: ${err.message}`);
       if (failed >= 150 && done === 0) { console.error("Terlalu banyak gagal beruntun tanpa 1 pun berhasil, berhenti."); break; }
     }
   }
   return { done, failed };
 }
 
-async function translateExercises(limit) {
+// ============================================================
+// EXERCISES
+// ============================================================
+async function translateExercises(limit, preview) {
   console.log("\n=== Terjemahin isi soal ke Inggris (content_en) ===");
-  let done = 0, failed = 0;
+  let done = 0, failed = 0, lastId = null;
   while (done + failed < limit) {
-    const doneBefore = done;
-    const { data: rows, error } = await supabase
-      .from("exercises")
-      .select("id, type, content")
-      .is("content_en", null)
-      .limit(Math.min(20, limit - done - failed));
+    let q = scoped(db().from("exercises").select("id, type, content").is("content_en", null)).order("id").limit(Math.min(12, limit - done - failed));
+    if (lastId !== null) q = q.gt("id", lastId);
+    const { data: rows, error } = await q;
     if (error) throw error;
     if (!rows || rows.length === 0) break;
+    lastId = rows[rows.length - 1].id;
 
-    const woRows = rows.filter((r) => r.type === "word_order" && r.content?.direction === "to_indonesian");
-    if (woRows.length > 0) {
-      const r = await translateWordOrderRows(woRows);
-      done += r.ok; failed += r.bad;
-    }
-    rows.splice(0, rows.length, ...rows.filter((r) => !woRows.includes(r)));
+    const jobs = rows.map(makeJob);
 
-    const jobs = rows.map((r) => {
-      const cloned = JSON.parse(JSON.stringify(r.content));
-      const paths = extractTranslatable(r.type, cloned);
-      return { id: r.id, cloned, paths, strings: paths.map((p) => p.get()).filter((s) => typeof s === "string" && s.trim()) };
-    });
-
-    const jobsWithText = jobs.filter((j) => j.strings.length > 0);
-    const jobsWithoutText = jobs.filter((j) => j.strings.length === 0);
-
-    // Tipe 100% Arab (fill_blank, dialogue_complete) -- salin langsung,
-    // gak perlu tanya AI sama sekali.
-    for (const j of jobsWithoutText) {
-      const { error: updErr } = await supabase.from("exercises").update({ content_en: j.cloned }).eq("id", j.id);
-      if (updErr) { failed++; continue; }
-      done++;
+    // Tipe tanpa teks Indonesia sama sekali: salin langsung (tanpa AI).
+    const copyJobs = jobs.filter((j) => j.paths.length === 0 && !j.wo);
+    for (const j of copyJobs) {
+      if (preview) { done++; continue; }
+      const { error: updErr } = await db().from("exercises").update({ content_en: j.cloned }).eq("id", j.id);
+      if (updErr) failed++; else done++;
     }
 
-    if (jobsWithText.length > 0) {
+    const aiJobs = jobs.filter((j) => j.paths.length > 0 || j.wo);
+    if (aiJobs.length > 0) {
+      const items = [];
+      for (const j of aiJobs) {
+        if (j.paths.length) items.push({ id: j.id, strings: j.paths.map((p) => p.get()), context_ar: j.paths.map((p) => p.ctx) });
+        if (j.wo) {
+          items.push({ id: `${j.id}#s`, strings: j.wo.sentences, context_ar: j.wo.sentences.map(() => j.wo.ar) });
+          if (j.wo.distractors.length) items.push({ id: `${j.id}#w`, single_word: true, strings: j.wo.distractors, context_ar: j.wo.distractors.map(() => j.wo.ar) });
+        }
+      }
+      let byId;
       try {
-        const results = await translateBatch(jobsWithText.map((j) => ({ id: j.id, strings: j.strings })));
-        const resultById = new Map(results.map((r) => [r.id, r.strings]));
-        for (const j of jobsWithText) {
-          const translatedStrings = resultById.get(j.id);
-          if (!translatedStrings || translatedStrings.length !== j.paths.length) {
-            failed++;
-            console.warn(`  ⚠ Exercise ${j.id}: jumlah terjemahan gak cocok (dapat ${translatedStrings?.length ?? 0}, butuh ${j.paths.length}) -- dilewati, coba lagi run berikutnya.`);
+        byId = new Map((await translateBatch(items)).map((r) => [String(r.id), r.strings]));
+      } catch (err) {
+        failed += aiJobs.length;
+        console.warn(`  ⚠ Batch soal gagal total: ${err.message}`);
+        if (failed >= 150 && done === 0) { console.error("Terlalu banyak gagal beruntun tanpa 1 pun berhasil, berhenti."); break; }
+        continue;
+      }
+      for (const j of aiJobs) {
+        try {
+          if (j.paths.length) {
+            const tr = byId.get(String(j.id));
+            if (!tr || tr.length !== j.paths.length) throw new Error(`jumlah terjemahan tidak cocok (dapat ${tr?.length ?? 0}, butuh ${j.paths.length})`);
+            j.paths.forEach((p, i) => p.set(String(tr[i]).trim()));
+          }
+          if (j.wo) {
+            const s = byId.get(`${j.id}#s`);
+            const w = j.wo.distractors.length ? byId.get(`${j.id}#w`) : [];
+            if (!s || s.length !== j.wo.sentences.length) throw new Error("terjemahan kalimat susun-kata tidak cocok");
+            if (j.wo.distractors.length && (!w || w.length !== j.wo.distractors.length)) throw new Error("terjemahan pengecoh tidak cocok");
+            const built = buildEnglishWordOrder(s.map(String), (w || []).map(String));
+            j.cloned.correctWords = built.correctWords;
+            j.cloned.acceptedOrders = built.acceptedOrders;
+            j.cloned.wordBank = built.wordBank;
+          }
+          validateResult(j);
+          if (preview) {
+            console.log(`  [${j.type}] ${j.id}`);
+            if (j.wo) console.log(`     ${j.original.correctWords.join(" ")}  →  ${j.cloned.correctWords.join(" ")}   | bank: ${j.cloned.wordBank.join(", ")}`);
+            for (const p of j.paths) console.log(`     ${p.ctx ? `(${p.ctx.slice(0, 30)}) ` : ""}→ ${p.get()}`);
+            done++;
             continue;
           }
-          j.paths.forEach((p, i) => p.set(translatedStrings[i]));
-          const { error: updErr } = await supabase.from("exercises").update({ content_en: j.cloned }).eq("id", j.id);
-          if (updErr) { failed++; continue; }
+          const { error: updErr } = await db().from("exercises").update({ content_en: j.cloned }).eq("id", j.id);
+          if (updErr) throw new Error(updErr.message);
           done++;
+        } catch (err) {
+          failed++;
+          console.warn(`  ⚠ Exercise ${j.id} (${j.type}) dilewati: ${err.message} — dicoba lagi di run berikutnya.`);
         }
-      } catch (err) {
-        failed += jobsWithText.length;
-        console.warn(`  ⚠ Batch gagal total: ${err.message}`);
       }
     }
     console.log(`  Progres: ${done} berhasil, ${failed} gagal`);
-    // Tidak ada kemajuan sama sekali di putaran ini -> baris yang sama akan terambil lagi terus; berhenti.
-    if (done === doneBefore) { console.warn("  Tidak ada soal yang berhasil di putaran ini, berhenti (jalankan lagi nanti)."); break; }
     if (failed >= 150 && done === 0) { console.error("Terlalu banyak gagal beruntun tanpa 1 pun berhasil, berhenti."); break; }
   }
   return { done, failed };
 }
 
+// ============================================================
+// --redo : kosongkan terjemahan lama supaya dibuat ulang
+// ============================================================
+async function redo(list) {
+  for (const what of list) {
+    if (what === "vocab") {
+      const { count, error } = await scoped(db().from("vocab_items").update({ arti_en: null }, { count: "exact" }).not("arti_en", "is", null));
+      if (error) throw error;
+      console.log(`--redo vocab: ${count ?? "?"} arti_en dikosongkan.`);
+    } else {
+      const { count, error } = await scoped(db().from("exercises").update({ content_en: null }, { count: "exact" }).eq("type", what).not("content_en", "is", null));
+      if (error) throw error;
+      console.log(`--redo ${what}: ${count ?? "?"} content_en dikosongkan.`);
+    }
+  }
+}
+
 async function main() {
   const args = process.argv.slice(2);
-  const limitIdx = args.indexOf("--limit");
-  const limit = limitIdx >= 0 ? Number(args[limitIdx + 1]) : Infinity;
+  const val = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
+  const previewN = val("--preview") ? Number(val("--preview")) : 0;
+  const limit = previewN || (val("--limit") ? Number(val("--limit")) : Infinity);
+  const preview = previewN > 0;
 
-  if (args.includes("--fix-word-order")) {
-    const fx = await fixExistingWordOrder(limit);
-    console.log(`\nSelesai: ${fx.done} diperbaiki, ${fx.failed} gagal.`);
-    return;
+  if (val("--bagian")) {
+    const list = val("--bagian").split(",").map((x) => Number(x.trim())).filter((n) => Number.isInteger(n) && n > 0);
+    if (!list.length) throw new Error("--bagian harus angka, mis. --bagian 12 atau --bagian 11,12");
+    SCOPE = await resolveScope(list);
+  }
+  if (val("--redo") && !SCOPE) console.warn("⚠ --redo tanpa --bagian akan mengosongkan SEMUA Bagian.");
+
+  if (val("--redo")) {
+    if (preview) throw new Error("--redo tidak bisa digabung dengan --preview.");
+    await redo(val("--redo").split(",").map((s) => s.trim()).filter(Boolean));
   }
 
-  const vocabResult = await translateVocab(limit);
-  const exResult = await translateExercises(limit);
+  const vocabResult = await translateVocab(preview ? Math.min(previewN, 10) : limit, preview);
+  const exResult = await translateExercises(limit, preview);
 
-  console.log(`\n=== SELESAI ===`);
+  console.log(`\n=== SELESAI${preview ? " (PREVIEW — tidak ada yang disimpan)" : ""} ===`);
   console.log(`Vocab (arti_en): ${vocabResult.done} berhasil, ${vocabResult.failed} gagal.`);
   console.log(`Exercises (content_en): ${exResult.done} berhasil, ${exResult.failed} gagal.`);
 }
@@ -377,11 +434,8 @@ async function main() {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main().catch((err) => {
     console.error("Gagal:", err);
-    // [FIX WINDOWS] JANGAN process.exit(1) di sini: di Windows, exit paksa selagi
-    // koneksi fetch/Supabase masih menutup bikin Node crash dengan pesan
-    // 'Assertion failed: !(handle->flags & UV_HANDLE_CLOSING) ... async.c' --
-    // pesan itu MENIMPA/menyembunyikan error asli di atasnya. exitCode = 1
-    // tetap menandai gagal, tapi biarkan Node menutup koneksi dengan rapi.
+    // [FIX WINDOWS] JANGAN process.exit(1): exit paksa selagi koneksi masih menutup bikin Node crash
+    // ('Assertion failed: !(handle->flags & UV_HANDLE_CLOSING)') dan menimpa error asli.
     process.exitCode = 1;
   });
 }

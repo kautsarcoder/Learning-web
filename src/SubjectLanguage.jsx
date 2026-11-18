@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo, useRef } from "react";
+import SkillOverview from "./SkillOverview";
 import { sfx, SoundToggle, useCountUp, fxCardClass, CountUp, Celebrate } from "./fx";
 import { SUBJECT_COURSES, LESSON_KINDS, LANG_SKILLS, REVIEW_CATEGORIES } from "./subjectLanguageData";
 
@@ -587,7 +588,7 @@ function ExerciseView({ ex: rawEx, lang, s, C, tx, langName, onAnswered, onNext,
         <div className="ls-enter" style={{ fontWeight: 700, fontSize: 17, marginBottom: 10, color: "#1a2421" }}>{ex.prompt}</div>
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 18 }}>
           <Chip><Icon name="globe" size={12} /> {tx("Bahasa", "Language")}: {langName(ex.lang)}</Chip>
-          <Chip bg="#fdf3dc" color="#8a6a1c"><Icon name="book" size={12} /> {tx("Materi", "Subject")}: {ex.subj}</Chip>
+          {ex.subj && <Chip bg="#fdf3dc" color="#8a6a1c"><Icon name="book" size={12} /> {tx("Materi", "Subject")}: {ex.subj}</Chip>}
         </div>
 
         {ex.type === "reading" && (
@@ -973,7 +974,7 @@ export default function SubjectLanguage({
         ...st,
         done: run.mode === "lesson" ? { ...st.done, [ex.id]: true } : st.done,
         answers: { ...st.answers, [ex.id]: { attempts: prev.attempts + 1, correct: Math.round((prev.correct + score) * 100) / 100, last: ok, lastScore: score } },
-        skills: { language: bump(st.skills.language, ex.lang), subject: bump(st.skills.subject, ex.subj) },
+        skills: { language: bump(st.skills.language, ex.lang), subject: ex.subj ? bump(st.skills.subject, ex.subj) : st.skills.subject },
         review,
         xp: st.xp + Math.round(XP_CORRECT * score),
         streak,
@@ -1383,40 +1384,16 @@ export default function SubjectLanguage({
           )}
         </div>
 
-        {/* Performa: bahasa vs materi dipisah */}
-        <div style={card}>
-          <div style={{ fontWeight: "bold", marginBottom: 10 }}>{tx("Performa Bahasa", "Language Performance")}</div>
-          {Object.keys(LANG_SKILLS).map((k) => {
-            const v = state.skills.language[k];
-            const p = v && v.t ? Math.round((v.c / v.t) * 100) : null;
-            return (
-              <div key={k} style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8, fontSize: 13 }}>
-                <span style={{ width: 130 }}>
-                  {langName(k)}
-                  {p !== null && p < 70 && <span style={{ display: "block", fontSize: 10.5, fontWeight: 700, color: "#c2504b" }}>{tx("PERLU DIULANG", "NEEDS REVISION")}</span>}
-                </span>
-                <Bar value={p || 0} color={p !== null && p < 70 ? "#E0746F" : C.GREEN} />
-                <span style={{ width: 38, textAlign: "right", color: "#666" }}>{p === null ? "—" : `${p}%`}</span>
-              </div>
-            );
-          })}
-          <div style={{ fontWeight: "bold", margin: "14px 0 10px" }}>{tx("Pemahaman Materi", "Subject Knowledge")}</div>
-          {Object.keys(state.skills.subject).length === 0 && <div style={{ fontSize: 13, color: "#888" }}>—</div>}
-          {Object.entries(state.skills.subject)
-            .map(([k, v]) => [k, v, Math.round((v.c / v.t) * 100)])
-            .sort((x, y) => x[2] - y[2]) // yang paling banyak salah di atas
-            .map(([k, v, p]) => (
-              <div key={k} style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8, fontSize: 13 }}>
-                <span style={{ width: 130 }}>
-                  {subjLabel(k)}
-                  {p < 70 && <span style={{ display: "block", fontSize: 10.5, fontWeight: 700, color: "#c2504b" }}>{tx("PERLU DIULANG", "NEEDS REVISION")}</span>}
-                </span>
-                <Bar value={p} color={p < 70 ? "#E0746F" : "#E0B23D"} />
-                <span style={{ width: 38, textAlign: "right", color: "#666" }}>{p}%</span>
-              </div>
-            ))}
-          {diagnosis && <div style={{ marginTop: 12, fontSize: 13, color: "#555", background: "#f5f8f7", padding: "10px 12px", borderRadius: 10 }}>{diagnosis}</div>}
-        </div>
+        {/* Ringkasan pemahaman: gambaran besar (cincin + area lemah), rincian di <details> */}
+        <SkillOverview
+          skills={state.skills}
+          langKeys={Object.keys(LANG_SKILLS)}
+          langName={langName}
+          subjLabel={subjLabel}
+          tx={tx}
+          C={C}
+          diagnosis={diagnosis}
+        />
       </div>
     );
   }

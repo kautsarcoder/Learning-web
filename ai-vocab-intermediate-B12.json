@@ -863,6 +863,18 @@
       "latin": "muddeh",
       "arti": "durasi",
       "contoh_kalimat": "قديش مدة الاستعارة لكل طالب"
+    },
+    {
+      "kata_arab": "قسيمة",
+      "latin": "goseme",
+      "arti": "(n) voucher diskon",
+      "contoh_kalimat": "قسيمة خصم للمدربين"
+    },
+    {
+      "kata_arab": "عضوية",
+      "latin": "'udwiyyeh",
+      "arti": "keanggotaan (pr)",
+      "contoh_kalimat": "كيف بقدر اعمل عضوية جديدة هون؟"
     }
   ],
   "Masjid & Tempat Ibadah": [
@@ -1723,6 +1735,30 @@
       "latin": "kam shakhs",
       "arti": "berapa orang",
       "contoh_kalimat": "بدي اعرف كم شخص رح يجوا"
+    },
+    {
+      "kata_arab": "ملغي",
+      "latin": "malghi",
+      "arti": "dibatalkan",
+      "contoh_kalimat": "طلع حجزي ملغي وما حدا خبرني"
+    },
+    {
+      "kata_arab": "باسم مين",
+      "latin": "bi-isem meen",
+      "arti": "atas nama siapa",
+      "contoh_kalimat": "الحجز مسجل باسم مين لو سمحت؟"
+    },
+    {
+      "kata_arab": "على الوقت",
+      "latin": "'al-wa'et",
+      "arti": "tepat waktu",
+      "contoh_kalimat": "لازم تيجوا على الوقت بالزبط"
+    },
+    {
+      "kata_arab": "قدم",
+      "latin": "qaddam",
+      "arti": "memajukan (jadwal)",
+      "contoh_kalimat": "بقدر اقدم الحجز لساعة ابكر؟"
     }
   ],
   "Keluhan & Komplain": [
