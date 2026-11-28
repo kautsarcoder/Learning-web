@@ -377,7 +377,39 @@ async function generateUnit(chunk, no, total, meta, hint, cacheFile) {
   return buildUnit(mergeRawUnits(raws), no);
 }
 
+// Upload ke tabel subject_courses (TANPA AI). Pakai SUBJECT_SUPABASE_* kalau ada, kalau tidak
+// jatuh ke SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY (project yang sama dengan Levantine).
+// Default published=false (draft); tambahkan --publish untuk langsung tayang.
+async function uploadCourse(course) {
+  const url = process.env.SUBJECT_SUPABASE_URL || process.env.SUPABASE_URL;
+  const key = process.env.SUBJECT_SUPABASE_SERVICE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) throw new Error("Set SUBJECT_SUPABASE_URL + SUBJECT_SUPABASE_SERVICE_KEY (atau SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY) di .env");
+  if (!course || !course.id || !Array.isArray(course.units) || course.units.length === 0) throw new Error("JSON tidak valid: butuh `id` dan `units` (array tidak kosong).");
+  const published = !!args.publish;
+  const res = await fetch(`${url.replace(/\/$/, "")}/rest/v1/subject_courses?on_conflict=id`, {
+    method: "POST",
+    headers: { apikey: key, Authorization: `Bearer ${key}`, "content-type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" },
+    body: JSON.stringify({ id: course.id, title: course.title, language: course.language, published, content: course }),
+  });
+  if (!res.ok) throw new Error(`Upload gagal ${res.status}: ${await res.text()}`);
+  console.log(`Terupload: ${course.id} (${course.units.length} unit) → ${url} — ${published ? "PUBLISHED" : "DRAFT (published=false)"}.`);
+}
+
 async function main() {
+  // --upload-only: unggah JSON yang sudah jadi, tanpa AI.
+  //   --id <id>  (membaca out/<id>.json)   atau   --json path/ke/file.json   atau   --dir-json folder (semua *.json)
+  if (args["upload-only"]) {
+    let files = [];
+    if (args.json) files = [args.json];
+    else if (args["dir-json"]) files = fs.readdirSync(args["dir-json"]).filter((f) => f.endsWith(".json") && !f.endsWith(".parts.json")).map((f) => path.join(args["dir-json"], f));
+    else if (args.id) files = [path.join("out", `${args.id}.json`)];
+    else throw new Error("--upload-only butuh --id <id>, --json <file>, atau --dir-json <folder>");
+    for (const f of files) {
+      if (!fs.existsSync(f)) throw new Error(`File tidak ada: ${f}`);
+      await uploadCourse(JSON.parse(fs.readFileSync(f, "utf8")));
+    }
+    return;
+  }
   if (args.translate) {
     if (!args.id) throw new Error("--translate butuh --id <course-id>");
     const f = path.join("out", `${args.id}.json`);
@@ -481,19 +513,7 @@ async function main() {
   save();
   console.log(`Selesai. Tersimpan: ${outFile} (REVIEW dulu sebelum di-publish)`);
 
-  if (args.upload) {
-    // Supabase KEDUA (khusus Subject Language). Sengaja BEDA nama dari env Levantine
-    // supaya tidak tertukar dengan SUPABASE_URL / service key milik Levantine.
-    const url = process.env.SUBJECT_SUPABASE_URL, key = process.env.SUBJECT_SUPABASE_SERVICE_KEY;
-    if (!url || !key) throw new Error("Set SUBJECT_SUPABASE_URL dan SUBJECT_SUPABASE_SERVICE_KEY (Supabase kedua) untuk --upload");
-    const res = await fetch(`${url}/rest/v1/subject_courses`, {
-      method: "POST",
-      headers: { apikey: key, Authorization: `Bearer ${key}`, "content-type": "application/json", Prefer: "resolution=merge-duplicates" },
-      body: JSON.stringify({ id: course.id, title: course.title, language: course.language, published: false, content: course }),
-    });
-    if (!res.ok) throw new Error(`Upload gagal ${res.status}: ${await res.text()}`);
-    console.log("Terupload sebagai DRAFT (published=false).");
-  }
+  if (args.upload) await uploadCourse(course);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) main().catch((e) => { console.error(e.message); process.exit(1); });
