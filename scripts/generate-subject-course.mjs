@@ -108,7 +108,7 @@ Balas HANYA dengan JSON valid (tanpa markdown) berbentuk:
  "sections": [{"title": "...", "en": {"title": "..."}, "lessons": [{"kind": "vocab|context|academic|practice|review", "exercises": [EX, ...]}]}]}
 Gunakan section seperti: Pengertian, Kosakata, Syarat/Isi inti, Bahasa Ujian, Latihan Ujian (sesuaikan dengan isi).
 Setiap EX WAJIB punya:
- "type": "mcq" | "tf" | "fill" | "match" | "translate" | "reading",
+ "type": "mcq" | "tf" | "fill" | "match" | "reading"  (JANGAN buat type "translate"/terjemah ketik; soal menerjemahkan = mcq dengan "dir"),
  "prompt": instruksi singkat dalam bahasa Indonesia,
  "category": "vocabulary" | "academic" | "exam" | "question",
  "lang": "vocabulary" | "academic" | "exam" | "reading"   (skill BAHASA yang dilatih),
@@ -121,11 +121,13 @@ Field per type:
  mcq/fill : "promptAr" (teks asli bahasa materi; fill pakai ______), "options" (4 string), "answer" (indeks 0-3 dari opsi benar)
  tf       : "promptAr", "answer" true/false
  match    : "pairs": [[kata_asli, arti_indonesia], ...] (3-6 pasang)
- translate: "promptAr", "answers": [terjemahan Indonesia yang diterima, ...]
+ TERJEMAHAN (pilihan ganda, 2 arah) = type "mcq" + "dir":
+   "dir":"ar-id": "promptAr" = kata/kalimat Arab, "options" = 4 arti Indonesia (1 benar, 3 pengecoh masuk akal)
+   "dir":"id-ar": "promptId" = kata/kalimat Indonesia, "promptAr" = JANGAN diisi dengan Arab lain selain jawaban (isi sama dengan opsi benar), "options" = 4 teks ARAB (1 benar). Buat kedua arah bergantian.
  reading  : "passage" (bacaan asli), "passageTranslation" (Indonesia), "promptAr" (pertanyaan), "options", "answer"
 TERJEMAHAN INGGRIS (wajib): tiap EX punya "en": {"prompt": terjemahan prompt, "explain": terjemahan explain (jika ada), "subj": terjemahan subj,
    "options": terjemahan SEMUA opsi jika opsi berbahasa Indonesia (jumlah & URUTAN sama; JANGAN sertakan jika opsi berbahasa Arab),
-   "pairs": array terjemahan Inggris untuk kolom KANAN pairs saja (urutan sama), "answers": jawaban terjemahan dalam Inggris (hanya type translate),
+   "pairs": array terjemahan Inggris untuk kolom KANAN pairs saja (urutan sama), "promptId": terjemahan Inggris dari promptId (hanya dir id-ar),
    "passageTranslation": terjemahan Inggris bacaan (hanya type reading)}.
 Unit dan tiap section juga punya "en": {"title": judul Inggris}.
 Aturan: untuk soal MATERI gunakan HANYA istilah/fakta yang ada di potongan buku; jangan mengarang. Pilihan salah harus masuk akal. Sertakan: kosakata, ungkapan akademik (mis. بناءً على ما سبق), pola bahasa ujian (أي مما يلي، ما عدا، ما المقصود بـ ...), dan soal gaya ujian. Jumlah soal: buat SEBANYAK mungkin yang masih bermutu, targetnya sekitar __PERPART__ soal untuk potongan ini. Tiap konsep/istilah/syarat/hukum penting di teks harus punya minimal 1-2 soal, dengan variasi tipe (mcq, tf, fill, match, translate, reading). Jangan berhenti di 15 soal. Untuk kategori kosakata, JANGAN hanya kata benda/istilah umum: gabungkan juga KATA KERJA (focus "verb"), KOSAKATA YANG TIDAK FAMILIAR/jarang dijumpai (focus "word") dan KALIMAT-KALIMAT ASING/pola kalimat yang sulit (focus "sentence") dari potongan buku, dengan variasi tipe soal.
@@ -180,7 +182,7 @@ const FOCUS = ["verb", "word", "sentence"];
 const LANGS = ["vocabulary", "academic", "exam", "reading"];
 const nonEmpty = (v) => typeof v === "string" && v.trim().length > 0;
 
-const EN_KEYS = ["prompt", "explain", "subj", "options", "answers", "pairs", "passageTranslation"];
+const EN_KEYS = ["prompt", "explain", "subj", "options", "answers", "pairs", "passageTranslation", "promptId"];
 // Validasi terjemahan: bentuk harus cocok dengan versi Indonesia (jumlah opsi/pasangan sama),
 // supaya indeks jawaban tidak bergeser. Terjemahan yang tidak valid dibuang (soal tetap jalan, hanya tanpa Inggris).
 export function cleanEn(en, out) {
@@ -188,6 +190,7 @@ export function cleanEn(en, out) {
   const e = {};
   for (const k of EN_KEYS) if (en[k] !== undefined) e[k] = en[k];
   const ok = (v) => nonEmpty(v);
+  if (e.promptId !== undefined && !(ok(e.promptId) && out.promptId)) delete e.promptId;
   for (const k of ["prompt", "explain", "subj", "passageTranslation"]) if (e[k] !== undefined && !ok(e[k])) delete e[k];
   if (e.options !== undefined && !(Array.isArray(e.options) && out.options && e.options.length === out.options.length && e.options.every(ok))) delete e.options;
   if (e.pairs !== undefined && !(Array.isArray(e.pairs) && out.pairs && e.pairs.length === out.pairs.length && e.pairs.every(ok))) delete e.pairs;
@@ -215,6 +218,19 @@ export function normalizeExercise(ex, id) {
       if (new Set(ex.options).size !== ex.options.length) bad("options duplikat");
       if (!Number.isInteger(ex.answer) || ex.answer < 0 || ex.answer >= ex.options.length) bad("answer di luar jangkauan");
       Object.assign(out, { promptAr: ex.promptAr, options: ex.options, answer: ex.answer });
+      if (ex.type === "mcq" && (ex.dir === "ar-id" || ex.dir === "id-ar")) {
+        const hasAr = (t) => /[\u0600-\u06FF]/.test(t);
+        if (ex.dir === "ar-id") {
+          if (!hasAr(ex.promptAr)) bad("ar-id: promptAr harus Arab");
+          if (ex.options.some(hasAr)) bad("ar-id: opsi harus Indonesia");
+        } else {
+          if (!nonEmpty(ex.promptId)) bad("id-ar: promptId kosong");
+          if (!ex.options.every(hasAr)) bad("id-ar: opsi harus Arab");
+          out.promptId = ex.promptId.trim();
+          out.promptAr = ex.options[ex.answer];
+        }
+        out.dir = ex.dir;
+      }
       if (ex.type === "reading") {
         if (!nonEmpty(ex.passage)) bad("passage kosong");
         out.passage = ex.passage;
@@ -230,10 +246,6 @@ export function normalizeExercise(ex, id) {
       if (!Array.isArray(ex.pairs) || ex.pairs.length < 2 || !ex.pairs.every((p) => Array.isArray(p) && p.length === 2 && p.every(nonEmpty))) bad("pairs tidak valid");
       if (new Set(ex.pairs.map((p) => p[1])).size !== ex.pairs.length) bad("arti pada pairs duplikat");
       out.pairs = ex.pairs;
-      break;
-    case "translate":
-      if (!nonEmpty(ex.promptAr) || !Array.isArray(ex.answers) || !ex.answers.length || !ex.answers.every(nonEmpty)) bad("translate tidak valid");
-      Object.assign(out, { promptAr: ex.promptAr, answers: ex.answers });
       break;
     default:
       bad(`type tidak dikenal (${ex.type})`);
@@ -253,12 +265,16 @@ export function buildUnit(raw, unitNo) {
       const lid = `${sid}-l${li + 1}`;
       if (!KINDS.includes(l.kind)) throw new Error(`${lid}: kind tidak valid (${l.kind})`);
       if (!Array.isArray(l.exercises) || !l.exercises.length) throw new Error(`${lid}: lesson tanpa soal`);
-      return { id: lid, kind: l.kind, exercises: l.exercises.map((e, ei) => normalizeExercise(e, `${lid}-e${ei + 1}`)) };
-    });
+      // soal "translate" (ketik) sudah dihapus: dibuang, bukan membatalkan unit
+      const exs = l.exercises.filter((e) => e && e.type !== "translate");
+      if (!exs.length) return null;
+      return { id: lid, kind: l.kind, exercises: exs.map((e, ei) => normalizeExercise(e, `${lid}-e${ei + 1}`)) };
+    }).filter(Boolean);
+    if (!lessons.length) return null;
     const secOut = { id: sid, title: sec.title.trim(), lessons };
     if (sec.en && nonEmpty(sec.en.title)) secOut.en = { title: sec.en.title.trim() };
     return secOut;
-  });
+  }).filter(Boolean);
   const unitOut = { id: uid, title: raw.title.trim(), sections };
   if (raw.en && nonEmpty(raw.en.title)) unitOut.en = { title: raw.en.title.trim() };
   return unitOut;

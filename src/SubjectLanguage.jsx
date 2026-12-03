@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo, useRef } from "react";
+import SkillOverview from "./SkillOverview";
 import { sfx, SoundToggle, useCountUp, fxCardClass, CountUp, Celebrate } from "./fx";
 import { SUBJECT_COURSES, LESSON_KINDS, LANG_SKILLS, REVIEW_CATEGORIES } from "./subjectLanguageData";
-import SkillOverview from "./SkillOverview";
 
 // ============================================================
 // Subject Language Learning
@@ -22,8 +22,73 @@ const XP_CORRECT = 10;
 // Sumber konten: tabel `subject_courses` (course yang sudah di-publish admin,
 // hasil generate AI). Kalau tabel kosong/belum ada/offline -> pakai data contoh.
 let _coursesCache = null;
+
+// ---------- soal "terjemah ketik" -> pilihan ganda (Arab->Indo / Indo->Arab) ----------
+// Soal type "translate" (ketik) sudah dihapus. Data lama yang masih bertipe translate
+// diubah otomatis saat dimuat: arah bergantian; pengecoh diambil dari soal terjemah lain
+// di course yang sama. Course hasil generate baru sudah langsung berbentuk mcq + dir.
+function pickDistractors(pool, selfIdx, n, key) {
+  const out = [], seen = new Set([key(pool[selfIdx])]);
+  for (let k = 1; k < pool.length && out.length < n; k++) {
+    const c = pool[(selfIdx + k * 3 + 1) % pool.length];
+    const t = key(c);
+    if (t && !seen.has(t)) { seen.add(t); out.push(c); }
+  }
+  return out;
+}
+function convertCourse(course) {
+  const pool = [];
+  course.units.forEach((u) => (u.sections || []).forEach((sec) => (sec.lessons || []).forEach((l) => (l.exercises || []).forEach((e) => {
+    if (e.type === "translate" && e.promptAr && Array.isArray(e.answers) && e.answers[0]) pool.push(e);
+  }))));
+  if (!pool.length) return course;
+  const idxOf = new Map(pool.map((e, i) => [e, i]));
+  const conv = (e) => {
+    const i = idxOf.get(e);
+    if (i === undefined) return null; // translate rusak -> dibuang
+    const arId = i % 2 === 0;
+    const ds = pickDistractors(pool, i, 3, (x) => (arId ? x.answers[0] : x.promptAr));
+    if (ds.length < 3) return null;
+    const answer = i % 4; // letakkan jawaban benar di posisi bervariasi (acak lagi saat tampil)
+    const mk = (own, others) => { const a = others.slice(); a.splice(answer, 0, own); return a; };
+    const out = { ...e, type: "mcq", dir: arId ? "ar-id" : "id-ar", answer };
+    delete out.answers;
+    if (arId) {
+      out.options = mk(e.answers[0], ds.map((d) => d.answers[0]));
+      out.prompt = "Apa arti kalimat ini?";
+      const enAns = [e, ...ds].map((x) => x.en && x.en.answers && x.en.answers[0]);
+      if (enAns.every(Boolean)) out.en = { ...(e.en || {}), prompt: "What does this sentence mean?", options: mk(enAns[0], enAns.slice(1)) };
+      else if (e.en) { out.en = { ...e.en, prompt: "What does this sentence mean?" }; delete out.en.options; }
+      if (out.en) delete out.en.answers;
+    } else {
+      out.promptId = e.answers[0];
+      out.options = mk(e.promptAr, ds.map((d) => d.promptAr));
+      out.promptAr = e.promptAr;
+      out.prompt = "Pilih terjemahan Arab yang tepat";
+      out.en = { ...(e.en || {}), prompt: "Choose the correct Arabic translation" };
+      if (e.en && e.en.answers && e.en.answers[0]) out.en.promptId = e.en.answers[0];
+      delete out.en.answers; delete out.en.options;
+    }
+    return out;
+  };
+  return {
+    ...course,
+    units: course.units.map((u) => ({
+      ...u,
+      sections: (u.sections || []).map((sec) => ({
+        ...sec,
+        lessons: (sec.lessons || []).map((l) => ({
+          ...l,
+          exercises: (l.exercises || []).map((e) => (e.type === "translate" ? conv(e) : e)).filter(Boolean),
+        })).filter((l) => l.exercises.length),
+      })).filter((sec) => sec.lessons.length),
+    })),
+  };
+}
+const convertAll = (cs) => cs.map(convertCourse);
+
 export function loadSubjectCourses() {
-  return _coursesCache || SUBJECT_COURSES; // sinkron: cache kalau sudah ada
+  return _coursesCache || (_coursesCache = convertAll(SUBJECT_COURSES)); // sinkron: cache kalau sudah ada
 }
 export async function fetchSubjectCourses(supabase) {
   if (_coursesCache) return _coursesCache;
@@ -34,12 +99,12 @@ export async function fetchSubjectCourses(supabase) {
       .eq("published", true)
       .order("created_at", { ascending: true });
     if (!error && data && data.length > 0) {
-      _coursesCache = data.map((r) => r.content).filter((c) => c && c.id && Array.isArray(c.units));
+      _coursesCache = convertAll(data.map((r) => r.content).filter((c) => c && c.id && Array.isArray(c.units)));
       if (_coursesCache.length > 0) return _coursesCache;
       _coursesCache = null;
     }
   } catch (e) { /* jatuh ke data contoh */ }
-  _coursesCache = SUBJECT_COURSES;
+  _coursesCache = convertAll(SUBJECT_COURSES);
   return _coursesCache;
 }
 
@@ -50,7 +115,7 @@ export async function fetchSubjectCourses(supabase) {
 export function localizeExercise(ex, lang) {
   if (lang !== "en" || !ex.en) return ex;
   const out = { ...ex };
-  ["prompt", "explain", "subj", "options", "answers", "passageTranslation"].forEach((k) => {
+  ["prompt", "explain", "subj", "options", "answers", "passageTranslation", "promptId"].forEach((k) => {
     if (ex.en[k] !== undefined) out[k] = ex.en[k];
   });
   if (ex.en.pairs && ex.pairs) out.pairs = ex.pairs.map((p, i) => [p[0], ex.en.pairs[i] !== undefined ? ex.en.pairs[i] : p[1]]);
@@ -588,7 +653,7 @@ function ExerciseView({ ex: rawEx, lang, s, C, tx, langName, onAnswered, onNext,
         <div className="ls-enter" style={{ fontWeight: 700, fontSize: 17, marginBottom: 10, color: "#1a2421" }}>{ex.prompt}</div>
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 18 }}>
           <Chip><Icon name="globe" size={12} /> {tx("Bahasa", "Language")}: {langName(ex.lang)}</Chip>
-          <Chip bg="#fdf3dc" color="#8a6a1c"><Icon name="book" size={12} /> {tx("Materi", "Subject")}: {ex.subj}</Chip>
+          {ex.subj && <Chip bg="#fdf3dc" color="#8a6a1c"><Icon name="book" size={12} /> {tx("Materi", "Subject")}: {ex.subj}</Chip>}
         </div>
 
         {ex.type === "reading" && (
@@ -598,7 +663,12 @@ function ExerciseView({ ex: rawEx, lang, s, C, tx, langName, onAnswered, onNext,
           </div>
         )}
 
-        {ex.promptAr && (
+        {ex.promptId && (
+          <div dir="ltr" style={{ fontSize: 22, lineHeight: 1.5, marginBottom: 20, textAlign: "left", color: "#1a1a1a", fontWeight: 600 }}>
+            {ex.promptId}
+          </div>
+        )}
+        {ex.promptAr && !ex.promptId && (
           <div dir="rtl" style={{ fontSize: 26, lineHeight: 1.7, marginBottom: 20, textAlign: "right", color: "#1a1a1a" }}>
             {ex.promptAr}
           </div>
@@ -974,7 +1044,7 @@ export default function SubjectLanguage({
         ...st,
         done: run.mode === "lesson" ? { ...st.done, [ex.id]: true } : st.done,
         answers: { ...st.answers, [ex.id]: { attempts: prev.attempts + 1, correct: Math.round((prev.correct + score) * 100) / 100, last: ok, lastScore: score } },
-        skills: { language: bump(st.skills.language, ex.lang), subject: bump(st.skills.subject, ex.subj) },
+        skills: { language: bump(st.skills.language, ex.lang), subject: ex.subj ? bump(st.skills.subject, ex.subj) : st.skills.subject },
         review,
         xp: st.xp + Math.round(XP_CORRECT * score),
         streak,
@@ -1384,40 +1454,16 @@ export default function SubjectLanguage({
           )}
         </div>
 
-        {/* Performa: bahasa vs materi dipisah */}
-        <div style={card}>
-          <div style={{ fontWeight: "bold", marginBottom: 10 }}>{tx("Performa Bahasa", "Language Performance")}</div>
-          {Object.keys(LANG_SKILLS).map((k) => {
-            const v = state.skills.language[k];
-            const p = v && v.t ? Math.round((v.c / v.t) * 100) : null;
-            return (
-              <div key={k} style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8, fontSize: 13 }}>
-                <span style={{ width: 130 }}>
-                  {langName(k)}
-                  {p !== null && p < 70 && <span style={{ display: "block", fontSize: 10.5, fontWeight: 700, color: "#c2504b" }}>{tx("PERLU DIULANG", "NEEDS REVISION")}</span>}
-                </span>
-                <Bar value={p || 0} color={p !== null && p < 70 ? "#E0746F" : C.GREEN} />
-                <span style={{ width: 38, textAlign: "right", color: "#666" }}>{p === null ? "—" : `${p}%`}</span>
-              </div>
-            );
-          })}
-          <div style={{ fontWeight: "bold", margin: "14px 0 10px" }}>{tx("Pemahaman Materi", "Subject Knowledge")}</div>
-          {Object.keys(state.skills.subject).length === 0 && <div style={{ fontSize: 13, color: "#888" }}>—</div>}
-          {Object.entries(state.skills.subject)
-            .map(([k, v]) => [k, v, Math.round((v.c / v.t) * 100)])
-            .sort((x, y) => x[2] - y[2]) // yang paling banyak salah di atas
-            .map(([k, v, p]) => (
-              <div key={k} style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8, fontSize: 13 }}>
-                <span style={{ width: 130 }}>
-                  {subjLabel(k)}
-                  {p < 70 && <span style={{ display: "block", fontSize: 10.5, fontWeight: 700, color: "#c2504b" }}>{tx("PERLU DIULANG", "NEEDS REVISION")}</span>}
-                </span>
-                <Bar value={p} color={p < 70 ? "#E0746F" : "#E0B23D"} />
-                <span style={{ width: 38, textAlign: "right", color: "#666" }}>{p}%</span>
-              </div>
-            ))}
-          {diagnosis && <div style={{ marginTop: 12, fontSize: 13, color: "#555", background: "#f5f8f7", padding: "10px 12px", borderRadius: 10 }}>{diagnosis}</div>}
-        </div>
+        {/* Ringkasan pemahaman: gambaran besar (cincin + area lemah), rincian di <details> */}
+        <SkillOverview
+          skills={state.skills}
+          langKeys={Object.keys(LANG_SKILLS)}
+          langName={langName}
+          subjLabel={subjLabel}
+          tx={tx}
+          C={C}
+          diagnosis={diagnosis}
+        />
       </div>
     );
   }

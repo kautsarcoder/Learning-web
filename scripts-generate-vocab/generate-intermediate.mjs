@@ -79,7 +79,7 @@ import {
   planNewWordPlacement,
   recordCurriculumVersionIfChanged,
 } from "../lib/curriculum-engine.mjs";
-import { shuffleAnswerPositions } from "../lib/exercise-validator.mjs";
+import { shuffleAnswerPositions, judgeChoiceAmbiguity, isPureArabic, hasArabicLetters } from "../lib/exercise-validator.mjs";
 
 // ============================================================
 // KURIKULUM INTERMEDIATE — 5 Bagian x 10 topik. Bebas kamu ubah nama/hint-nya,
@@ -164,29 +164,64 @@ export const INTERMEDIATE_CURRICULUM = {
   },
 };
 
-// Struktur unit Intermediate: 4 bulatan pelajaran + 1 bulatan review (static, 1 sesi).
-const INTERMEDIATE_PLAN = [
+// Struktur unit Intermediate: 5 bulatan.
+//   1 lesson        pelajaran (4 sesi soal, kata baru)
+//   2 conversation  PERCAKAPAN + CERITA seperti di Beginner (1 sesi, STATIS, dari kata pelajaran 1 & 3)
+//   3 lesson        pelajaran (4 sesi soal, kata baru)
+//   4 practice      LATIHAN KONSEP dari unit-unit SEBELUMNYA (1 sesi, STATIS; kata diambil dari unit sebelumnya)
+//   5 review        REVIEW unit ini (1 sesi, STATIS; soal baru dari kata pelajaran 1 & 3)
+const PLAN_NEW = [
+  { order_index: 1, node_type: "lesson" },
+  { order_index: 2, node_type: "conversation" },
+  { order_index: 3, node_type: "lesson" },
+  { order_index: 4, node_type: "practice" },
+  { order_index: 5, node_type: "review" },
+];
+// Struktur LAMA (4 pelajaran + 1 review) — dipakai Bagian yang SUDAH terlanjur dibuat dengan struktur itu (default: Bagian 12),
+// supaya melanjutkan Bagian itu tidak bentrok. Bagian lain memakai struktur 5 bulatan baru.
+const PLAN_LEGACY = [
   { order_index: 1, node_type: "lesson" },
   { order_index: 2, node_type: "lesson" },
   { order_index: 3, node_type: "lesson" },
   { order_index: 4, node_type: "lesson" },
   { order_index: 5, node_type: "review" },
 ];
-const INTERMEDIATE_SLOTS = INTERMEDIATE_PLAN.filter((p) => p.node_type === "lesson");
+const LEGACY_STRUCTURE_BAGIAN = new Set([12]);
+// --structure new|legacy memaksa salah satu; tanpa flag: Bagian 12 = legacy, selain itu = new.
+function planFor(bagianNo, forced) {
+  if (forced === "legacy") return PLAN_LEGACY;
+  if (forced === "new") return PLAN_NEW;
+  return LEGACY_STRUCTURE_BAGIAN.has(bagianNo) ? PLAN_LEGACY : PLAN_NEW;
+}
 
-async function ensureIntermediateLevels(topicId) {
+async function ensureIntermediateLevels(topicId, plan) {
   const rows = [];
-  for (const step of INTERMEDIATE_PLAN) {
+  for (const step of plan) {
     const { data: existing } = await supabase.from("levels").select("*").eq("topic_id", topicId).eq("level_number", step.order_index).maybeSingle();
-    if (existing) { rows.push(existing); continue; }
+    if (existing) {
+      if (existing.node_type !== step.node_type) {
+        // Level lama dari struktur sebelumnya (mis. 4 pelajaran + 1 review). Kalau sudah berisi soal, jangan ditimpa diam-diam.
+        const { count } = await supabase.from("exercises").select("id", { count: "exact", head: true }).eq("level_id", existing.id);
+        if (count > 0) {
+          const err = new Error(`level ${step.order_index} bertipe "${existing.node_type}" dan sudah berisi ${count} soal, padahal struktur baru butuh "${step.node_type}". Reset dulu topik ini (lihat SQL reset) lalu jalankan lagi.`);
+          err.structure = true;
+          throw err;
+        }
+        const { error: upErr } = await supabase.from("levels").update({ node_type: step.node_type }).eq("id", existing.id);
+        if (upErr) throw upErr;
+        existing.node_type = step.node_type;
+      }
+      rows.push(existing);
+      continue;
+    }
     const { data, error } = await supabase.from("levels").insert({ topic_id: topicId, level_number: step.order_index, node_type: step.node_type }).select().single();
     if (error) throw error;
     rows.push(data);
   }
   // Peringatan bila topik ini masih punya level lama (struktur 12 bulatan).
   const { data: all } = await supabase.from("levels").select("level_number").eq("topic_id", topicId);
-  const extra = (all || []).filter((l) => l.level_number > INTERMEDIATE_PLAN.length);
-  if (extra.length) console.warn(`  ⚠ Topik ini masih punya ${extra.length} level lama (nomor > 5, struktur 12 bulatan). Reset dulu supaya unit hanya 4+1 bulatan.`);
+  const extra = (all || []).filter((l) => l.level_number > plan.length);
+  if (extra.length) console.warn(`  ⚠ Topik ini masih punya ${extra.length} level lama (nomor > 5, struktur 12 bulatan). Reset dulu supaya unit hanya ${plan.length} bulatan.`);
   return rows;
 }
 
@@ -365,6 +400,196 @@ export function sanitizeScenes(list, report) {
 }
 
 // ------------------------------------------------------------
+// SOAL GAYA DUOLINGO: beberapa pertanyaan dalam SATU halaman + arti kata dalam kalimat.
+//   fill_pick     "Pilih kata yang hilang"     3 kalimat, 2-3 opsi dipakai bersama
+//   fill_bank     "Lengkapi kalimat ini"       1 kalimat, 2-3 rumpang, bank kata (ketuk)
+//   picture_type  "Terjemahkan kata-kata ini"  3 kartu bergambar planet, user mengetik kata Arab
+//   fill_wheel    "Isi bagian yang kosong"     3 kalimat, tiap kalimat 3 opsi (roda gulir)
+//   word_context  "“kata” artinya…"            kalimat + kata tersorot + 3 arti Indonesia
+// AI menulis bentuk SEDERHANA (kalimat dengan "___"); program yang memecah, mengacak, dan memetakan
+// jawaban -> indeks, supaya kunci jawaban tidak bisa salah dipetakan oleh AI.
+// ------------------------------------------------------------
+export const STACK_TYPES = ["fill_pick", "fill_bank", "picture_type", "fill_wheel"];
+const shuf = (arr) => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const keyAr = (t) => String(t || "").replace(/[ً-ٰٟـ]/g, "").replace(/[آأإ]/g, "ا").replace(/\s+/g, " ").trim();
+const validScene = (sc) => !!sc && typeof sc === "object" && SCENE_MOODS.includes(sc.mood) && SCENE_PROPS.includes(sc.prop)
+  && (!sc.accessory || SCENE_ACCESSORIES.includes(sc.accessory)) && (!sc.color || SCENE_COLORS.includes(sc.color));
+const optObj = (o) => (typeof o === "string" ? { text: o.trim(), latin: "" } : { text: String(o?.text || "").trim(), latin: String(o?.latin || "").trim() });
+
+function splitBlank(sentence, latin) {
+  const parts = String(sentence || "").split("___");
+  if (parts.length !== 2) return null;
+  const lp = String(latin || "").split("___");
+  const mk = (t, l) => ({ text: t.trim(), latin: (l || "").trim() });
+  const before = mk(parts[0], lp.length === 2 ? lp[0] : ""), after = mk(parts[1], lp.length === 2 ? lp[1] : "");
+  if (!before.text && !after.text) return null;
+  if (!isPureArabic(before.text + after.text)) return null;
+  return { before, after };
+}
+
+// Kembalikan string alasan bila soal tidak layak; null bila lolos (content sudah diubah ke bentuk aplikasi).
+function normalizeStackExercise(ex) {
+  const c = ex.content || {};
+  const T = ex.type;
+
+  if (T === "word_context") {
+    const sent = String(c.sentence?.text || "").trim(), target = String(c.target || "").trim();
+    if (!isPureArabic(sent)) return "word_context: kalimat bukan Arab murni";
+    if (!target || !sent.includes(target)) return "word_context: target bukan potongan persis dari kalimat";
+    const opts = (c.options || []).map(optObj);
+    if (opts.length < 3 || opts.length > 4 || typeof c.correctIndex !== "number" || !opts[c.correctIndex]) return "word_context: opsi/correctIndex tidak valid";
+    if (opts.some((o) => !o.text || hasArabicLetters(o.text))) return "word_context: opsi harus arti Indonesia (tanpa huruf Arab)";
+    if (new Set(opts.map((o) => o.text.toLowerCase())).size !== opts.length) return "word_context: opsi ganda";
+    ex.prompt = `“${target}” artinya…`;
+    ex.content = { sentence: { text: sent, latin: String(c.sentence?.latin || "").trim() }, target, options: opts.map((o) => ({ text: o.text })), correctIndex: c.correctIndex };
+    return null;
+  }
+
+  if (T === "fill_pick") {
+    const opts = (c.options || []).map(optObj);
+    if (opts.length < 2 || opts.length > 3 || opts.some((o) => !isPureArabic(o.text))) return "fill_pick: opsi harus 2-3 kata Arab murni";
+    if (new Set(opts.map((o) => keyAr(o.text))).size !== opts.length) return "fill_pick: opsi ganda";
+    const rawItems = (c.items || []).slice(0, 3);
+    if (rawItems.length < 2) return "fill_pick: butuh minimal 2 kalimat";
+    const perm = shuf(opts.map((_, i) => i)), newOpts = perm.map((i) => opts[i]);
+    const items = [];
+    for (const it of rawItems) {
+      const sp = splitBlank(it.sentence, it.latin);
+      if (!sp) return "fill_pick: kalimat harus punya TEPAT satu ___ dan Arab murni";
+      const ci = newOpts.findIndex((o) => keyAr(o.text) === keyAr(it.answer));
+      if (ci < 0) return "fill_pick: answer bukan salah satu opsi";
+      items.push({ beforeBlank: sp.before, afterBlank: sp.after, correctIndex: ci, meaning: String(it.meaning || "").trim() });
+    }
+    if (new Set(items.map((i) => i.correctIndex)).size < 2) return "fill_pick: jawaban benar sama untuk semua kalimat (harus bervariasi)";
+    ex.content = { options: newOpts, items, correctAnswer: items.map((i) => newOpts[i.correctIndex].text).join(" | ") };
+    return null;
+  }
+
+  if (T === "fill_wheel") {
+    const rawItems = (c.items || []).slice(0, 3);
+    if (rawItems.length < 2) return "fill_wheel: butuh minimal 2 kalimat";
+    const items = [];
+    for (const it of rawItems) {
+      const sp = splitBlank(it.sentence, it.latin);
+      if (!sp) return "fill_wheel: kalimat harus punya TEPAT satu ___ dan Arab murni";
+      const opts = (it.options || []).map(optObj);
+      if (opts.length !== 3 || opts.some((o) => !isPureArabic(o.text))) return "fill_wheel: tiap kalimat butuh TEPAT 3 opsi Arab murni";
+      if (new Set(opts.map((o) => keyAr(o.text))).size !== 3) return "fill_wheel: opsi ganda";
+      if (!opts.some((o) => keyAr(o.text) === keyAr(it.answer))) return "fill_wheel: answer bukan salah satu opsi";
+      const newOpts = shuf(opts);
+      const item = { beforeBlank: sp.before, afterBlank: sp.after, options: newOpts, correctIndex: newOpts.findIndex((o) => keyAr(o.text) === keyAr(it.answer)), meaning: String(it.meaning || "").trim() };
+      if (validScene(it.scene)) item.scene = it.scene;
+      items.push(item);
+    }
+    ex.content = { items, correctAnswer: items.map((i) => i.options[i.correctIndex].text).join(" | ") };
+    return null;
+  }
+
+  if (T === "fill_bank") {
+    const blanks = (c.blanks || []).map((b) => String(typeof b === "string" ? b : b?.answer || "").trim());
+    const dis = (c.distractors || []).map((d) => String(d || "").trim()).filter(Boolean);
+    if (blanks.length < 2 || blanks.length > 3) return "fill_bank: butuh 2-3 rumpang";
+    if (blanks.some((b) => !isPureArabic(b) || /\s/.test(b))) return "fill_bank: tiap jawaban rumpang harus SATU kata Arab murni";
+    if (dis.length < 1 || dis.length > 2 || dis.some((d) => !isPureArabic(d) || /\s/.test(d))) return "fill_bank: butuh 1-2 pengecoh (satu kata Arab murni)";
+    const all = [...blanks, ...dis];
+    if (new Set(all.map(keyAr)).size !== all.length) return "fill_bank: kata ganda di antara jawaban/pengecoh";
+    const parts = String(c.sentence || "").split("___");
+    if (parts.length !== blanks.length + 1) return "fill_bank: jumlah ___ harus sama dengan jumlah blanks";
+    if (!isPureArabic(parts.join(" "))) return "fill_bank: kalimat harus Arab murni";
+    const segments = [];
+    parts.forEach((part, i) => { if (part.trim()) segments.push({ text: part.trim() }); if (i < blanks.length) segments.push({ blank: i }); });
+    let bank = shuf(all);
+    for (let t = 0; t < 6 && bank.slice(0, blanks.length).join("|") === blanks.join("|"); t++) bank = shuf(all);
+    ex.content = { segments, blanks: blanks.map((b) => ({ answer: b })), bank: bank.map((text) => ({ text })), latin: String(c.latin || ""), meaning: String(c.meaning || "").trim(), correctAnswer: blanks.join(" | ") };
+    return null;
+  }
+
+  if (T === "picture_type") {
+    const raw = (c.items || []).slice(0, 3);
+    if (raw.length < 2) return "picture_type: butuh minimal 2 kartu";
+    const items = [];
+    for (const it of raw) {
+      if (!validScene(it.scene)) return "picture_type: scene gambar tidak valid (pakai HANYA nilai dari daftar)";
+      const answer = String(it.answer || "").trim(), meaning = String(it.meaning || "").trim(), latin = String(it.latin || "").trim();
+      if (!isPureArabic(answer) || answer.split(/\s+/).length > 3) return "picture_type: answer harus Arab murni (maks 3 kata)";
+      if (!meaning || hasArabicLetters(meaning)) return "picture_type: meaning harus arti Indonesia";
+      if (!latin) return "picture_type: latin wajib (user boleh mengetik latin)";
+      items.push({ scene: it.scene, meaning, answer, latin });
+    }
+    if (new Set(items.map((i) => keyAr(i.answer))).size !== items.length) return "picture_type: jawaban ganda antar kartu";
+    ex.content = { items, correctAnswer: items.map((i) => i.answer).join(" | ") };
+    return null;
+  }
+  return null;
+}
+
+export function normalizeStackTypes(list, report) {
+  return list.filter((ex) => {
+    if (![...STACK_TYPES, "word_context"].includes(ex.type)) return true;
+    let why;
+    try { why = normalizeStackExercise(ex); } catch (e) { why = `bentuk tidak terbaca (${e.message})`; }
+    if (!why) return true;
+    report.dropped.push(`${why} — ${ex.type}`);
+    return false;
+  });
+}
+
+// Satu panggilan judge untuk SEMUA item pilihan dari soal gaya baru (hemat kuota). Soal yang punya item ambigu dibuang;
+// variasi gender/jumlah yang sama-sama benar dimasukkan sebagai jawaban diterima.
+async function judgeStackItems(list, report) {
+  const jobs = []; // { key, exIdx, kind, itemIdx, sentence, options }
+  list.forEach((ex, exIdx) => {
+    const c = ex.content || {};
+    const full = (it, word) => [it.beforeBlank?.text, word ?? "___", it.afterBlank?.text].filter(Boolean).join(" ");
+    if (ex.type === "fill_pick" || ex.type === "fill_wheel") {
+      (c.items || []).forEach((it, i) => {
+        const opts = ex.type === "fill_pick" ? c.options : it.options;
+        jobs.push({ key: `${exIdx}:${i}`, exIdx, kind: ex.type, itemIdx: i, sentence: full(it), options: opts.map((o) => o.text) });
+      });
+    } else if (ex.type === "fill_bank") {
+      (c.blanks || []).forEach((b, bi) => {
+        const sentence = (c.segments || []).map((sg) => (sg.blank == null ? sg.text : sg.blank === bi ? "___" : c.blanks[sg.blank].answer)).join(" ");
+        jobs.push({ key: `${exIdx}:${bi}`, exIdx, kind: "fill_bank", itemIdx: bi, sentence, options: (c.bank || []).map((o) => o.text) });
+      });
+    } else if (ex.type === "word_context") {
+      jobs.push({ key: `${exIdx}:0`, exIdx, kind: "word_context", itemIdx: 0, sentence: `Arti kata "${c.target}" dalam kalimat: ${c.sentence.text}`, options: c.options.map((o) => o.text) });
+    }
+  });
+  if (!jobs.length) return list;
+  let result = null;
+  try {
+    result = await judgeChoiceAmbiguity(callLadiz, cleanJson, jobs.map((j) => ({ key: j.key, sentence: j.sentence, options: j.options })));
+  } catch (err) {
+    if (err.quotaExceeded) throw err;
+    console.warn(`  ⚠ Gagal menilai soal gaya baru (dilewati, soal TETAP disimpan): ${err.message}`);
+    return list;
+  }
+  if (!result) return list;
+  const bad = new Set();
+  for (const j of jobs) {
+    const r = result.get(j.key);
+    if (!r) continue;
+    const ex = list[j.exIdx], c = ex.content;
+    if (r.verdict === "bad_ambiguous") { bad.add(j.exIdx); report.dropped.push(`${ex.type}: ada kalimat dengan >1 jawaban masuk akal — ${summarizeExercise(ex)}`); continue; }
+    if (r.verdict === "accept_variants" && r.validIndices.length >= 2) {
+      if (j.kind === "fill_pick" || j.kind === "fill_wheel") (c.items[j.itemIdx]).acceptedIndices = r.validIndices;
+      else if (j.kind === "fill_bank") {
+        const own = c.blanks[j.itemIdx].answer;
+        c.blanks[j.itemIdx].accepted = r.validIndices.map((i) => c.bank[i]?.text).filter((t) => t && keyAr(t) !== keyAr(own));
+      } else if (j.kind === "word_context") c.acceptedIndices = r.validIndices;
+    } else if (r.verdict === "ok" && Array.isArray(r.validIndices) && r.validIndices.length === 1) {
+      // penguji tidak setuju dengan kunci jawaban -> buang (kunci salah lebih merugikan daripada kehilangan 1 soal)
+      const key = j.kind === "fill_bank" ? c.bank.findIndex((o) => keyAr(o.text) === keyAr(c.blanks[j.itemIdx].answer))
+        : j.kind === "fill_pick" ? c.items[j.itemIdx].correctIndex
+        : j.kind === "fill_wheel" ? c.items[j.itemIdx].correctIndex : c.correctIndex;
+      if (key !== r.validIndices[0]) { bad.add(j.exIdx); report.dropped.push(`${ex.type}: kunci jawaban tidak cocok dengan penilaian penguji — ${summarizeExercise(ex)}`); }
+    }
+  }
+  if (bad.size) console.warn(`  🧹 ${bad.size} soal gaya-baru dibuang (ambigu / kunci diragukan).`);
+  return list.filter((_, i) => !bad.has(i));
+}
+
+// ------------------------------------------------------------
 // KATA TAMBAHAN di luar CSV: harus ammiyah Yordania. Diperiksa AI judge; soal yang memakai kata
 // ditolak dibuang. Kata yang disetujui dicatat supaya bisa kamu cek / masukkan ke CSV.
 // ------------------------------------------------------------
@@ -477,7 +702,33 @@ FORMAT SOAL PILIHAN:
  { "type": "translate_write", "prompt": "Tulis terjemahannya", "has_person_name": false, "vocab_used": ["..."],
    "content": { "text": "...(Indonesia, sebutkan gender bila perlu)...", "correctAnswer": "...arab...", "acceptedAnswers": ["...arab (sama dengan correctAnswer)...", "...variasi lain yang sama-sama benar..."] } }
  { "type": "listen_choose", "prompt": "Dengarkan lalu pilih jawaban yang benar", "has_person_name": false, "vocab_used": ["..."],
-   "content": { "hasAudio": true, "options": [{ "latin": "...", "text": "..." }, ...4 opsi], "correctIndex": 0, "acceptedIndices": [0] } }`;
+   "content": { "hasAudio": true, "options": [{ "latin": "...", "text": "..." }, ...4 opsi], "correctIndex": 0, "acceptedIndices": [0] } }
+
+FORMAT SOAL GAYA DUOLINGO (satu halaman berisi beberapa pertanyaan). Tulis kalimat dengan SATU penanda "___" di tempat rumpang;
+"latin" = transliterasi kalimat yang SAMA dengan "___" di posisi yang sama. Program yang memecah & mengacak, jadi JANGAN menulis
+beforeBlank/afterBlank/correctIndex untuk tipe-tipe ini. Teks Arab murni (tanpa huruf Latin), kalimat 4-8 kata.
+ (E) fill_pick — "Pilih kata yang hilang": 3 kalimat berbeda, 2-3 opsi DIPAKAI BERSAMA (pasangan yang mudah tertukar: beda gender/jumlah/kala),
+     jawaban benar harus BERVARIASI antar kalimat dan tiap kalimat hanya cocok dengan SATU opsi.
+ { "type": "fill_pick", "prompt": "Pilih kata yang hilang", "has_person_name": false, "vocab_used": ["..."], "extra_words": [],
+   "content": { "options": [{ "text": "...", "latin": "..." }, ...2-3], "items": [
+     { "sentence": "... ___ ...", "latin": "... ___ ...", "meaning": "arti Indonesia kalimat lengkap", "answer": "teks opsi yang benar (persis sama dengan salah satu options.text)" }, ...3 kalimat] } }
+ (F) fill_bank — "Lengkapi kalimat ini": SATU kalimat dengan 2 rumpang; tiap rumpang SATU kata; 1 pengecoh. Tidak boleh ada kata (jawaban/pengecoh)
+     yang juga masuk akal di rumpang lain.
+ { "type": "fill_bank", "prompt": "Lengkapi kalimat ini", "has_person_name": false, "vocab_used": ["..."], "extra_words": [],
+   "content": { "sentence": "... ___ ... ___ ...", "latin": "... ___ ... ___ ...", "meaning": "arti Indonesia kalimat lengkap",
+   "blanks": ["kata untuk rumpang 1", "kata untuk rumpang 2"], "distractors": ["kata pengecoh"] } }
+ (G) picture_type — "Terjemahkan kata-kata ini": 3 kartu bergambar planet (3 kata BERBEDA yang jelas bisa digambarkan), user mengetik kata Arabnya.
+ { "type": "picture_type", "prompt": "Terjemahkan kata-kata ini", "has_person_name": false, "vocab_used": ["..."], "extra_words": [],
+   "content": { "items": [ { "scene": { "mood": "...", "accessory": "...", "color": "...", "prop": "..." }, "meaning": "arti Indonesia 1-2 kata",
+   "answer": "kata Arab (bentuk dasar dari daftar)", "latin": "transliterasi" }, ...3 kartu] } }
+ (H) fill_wheel — "Isi bagian yang kosong": 3 kalimat, tiap kalimat 3 opsi sendiri (1 benar, 2 pengecoh yang jelas salah).
+ { "type": "fill_wheel", "prompt": "Isi bagian yang kosong", "has_person_name": false, "vocab_used": ["..."], "extra_words": [],
+   "content": { "items": [ { "sentence": "... ___ ...", "latin": "... ___ ...", "meaning": "arti Indonesia kalimat lengkap",
+   "options": [{ "text": "...", "latin": "..." }, ...3], "answer": "teks opsi yang benar" }, ...3 kalimat] } }
+ (I) word_context — arti kata dalam kalimat: "target" = SATU kata yang ada PERSIS di sentence.text; opsi = arti Indonesia singkat (tanpa huruf Arab);
+     pengecoh masuk akal tetapi jelas salah untuk kata itu di kalimat tersebut. (Field "prompt" akan diisi program.)
+ { "type": "word_context", "prompt": "-", "has_person_name": false, "vocab_used": ["..."], "extra_words": [],
+   "content": { "sentence": { "text": "...arab...", "latin": "..." }, "target": "...", "options": [{ "text": "arti" }, ...3], "correctIndex": 0 } }`;
 
 // Komposisi meniru contoh Duolingo: susun kalimat (dua arah + suara), ketuk pasangan, lengkapi kalimat,
 // arti kata, bacaan pendek, dialog pendek, dan soal bergambar.
@@ -490,6 +741,8 @@ const MIXED_SHAPE = (n, wo, mp, extra) => `Balas HANYA JSON array berisi ${n} so
  - translate_choice: minimal 1 soal (arti kata / "arti gambar" dengan content.scene bila ada kata yang bisa digambarkan).
  - reading_comprehension: 1 soal dengan bacaan pendek 2-3 kalimat Levantine + pertanyaan (format di bawah).
  - dialogue_complete: 1 soal dengan dialog pendek 2-3 baris, tokoh A/B tanpa nama (format di bawah).
+ - GAYA DUOLINGO BARU (format E-I di atas), masing-masing 1 soal per batch: fill_pick, fill_bank, fill_wheel, dan 2 soal word_context.
+   picture_type 1 soal HANYA bila ada minimal 3 kata fokus yang jelas bisa digambarkan (benda/aksi/kondisi); bila tidak, lewati.
 ${extra}
  Format reading_comprehension dan dialogue_complete:
  { "type": "reading_comprehension", "prompt": "Bacalah dan jawab pertanyaannya", "has_person_name": false, "vocab_used": ["..."],
@@ -507,6 +760,27 @@ const SHAPES = {
   // Bulatan REVIEW: soal BARU (kalimat/konteks lain) dari kata-kata 4 pelajaran di unit yang sama.
   review: MIXED_SHAPE("10-13", 4, 2, ` - Ini bulatan REVIEW: pakai kata dari daftar secara merata (sebar semua kata, jangan hanya beberapa), dengan kalimat
    dan konteks BARU yang berbeda dari soal yang sudah ada (lihat daftar "SOAL INI SUDAH ADA").`),
+
+  // Bulatan 2 (statis): SATU dialog + SATU cerita pendek dari kata-kata unit ini, seperti bulatan percakapan & cerita di Beginner.
+  storyDialog: `Buat SATU dialog 2 orang (A & B, 4-6 baris, tokoh TANPA nama) DAN SATU cerita pendek (3-4 kalimat, tokoh TANPA nama) yang
+merangkai kosakata di atas (keduanya satu topik, situasi nyata). Dari keduanya buat 13-16 soal TOTAL:
+ - 3 dialogue_complete (dialogueLines SAMA PERSIS di tiga soal itu; baris yang dikosongkan "blank": true BEDA-BEDA)
+ - 3 reading_comprehension tentang CERITA (passageText SAMA PERSIS; pertanyaan beda: apa/siapa/kenapa/kapan-di mana)
+ - 3 word_order dari kalimat dialog/cerita: minimal 1 varian (A), 1 varian (B), 1 varian suara (C atau D)
+ - 1-2 matching_pairs (5 pasang kosakata dari daftar)
+ - 1 fill_blank dari kalimat cerita, 1 translate_choice (arti kata), 1 word_context (kata dari cerita/dialog)
+ { "type": "dialogue_complete", "prompt": "Lengkapi percakapannya", "has_person_name": false, "vocab_used": ["..."], "extra_words": [],
+   "cek_opsi_salah": ["..."], "content": { "hasAudio": true, "dialogueLines": [
+   { "speaker": "A", "latin": "...", "text": "...", "meaning": "..." }, { "speaker": "B", "latin": "___", "text": "___", "blank": true } ],
+   "options": [{ "latin": "...", "text": "..." }, ...3], "correctIndex": 0, "acceptedIndices": [0] } }
+ { "type": "reading_comprehension", "prompt": "Bacalah ceritanya, lalu jawab", "has_person_name": false, "vocab_used": ["..."], "extra_words": [],
+   "cek_opsi_salah": ["..."], "content": { "hasAudio": true, "passageLatin": "...", "passageText": "...arab...", "passageMeaning": "...",
+   "question": "...(Indonesia)...", "options": [{ "text": "..." }, ...3], "correctIndex": 0, "acceptedIndices": [0] } }
+ Ini bulatan PERCAKAPAN & CERITA: hindari soal yang sudah ada (lihat daftar "SOAL INI SUDAH ADA").`,
+
+  // Bulatan 4 (statis): latihan ulang KONSEP dari unit-unit SEBELUMNYA.
+  carryover: MIXED_SHAPE("10-13", 4, 2, ` - Ini bulatan LATIHAN KONSEP dari unit-unit SEBELUMNYA. Kosakata di daftar berasal dari unit lain (bukan unit topik ini).
+   Sebar kata secara merata; buat kalimat BARU yang menggabungkan kata dari unit yang berbeda bila bisa; jangan menyalin soal lama.`),
 
   story: `Buat SATU cerita pendek (3-4 kalimat Levantine, tokoh TANPA nama bila bisa) yang merangkai kosakata di atas.
 Dari cerita itu buat 8-13 soal TOTAL:
@@ -617,9 +891,11 @@ async function generateOnce({ bagianNo, topicName, nodeType, shape, vocabList, a
   // Soal cerita/dialog (reading_comprehension, dialogue_complete) ikut aturan nama maks 3 per batch.
   let pool = limitNarrativeNames(parsed, report);
   pool = sanitizeScenes(pool, report);
+  pool = normalizeStackTypes(pool, report); // fill_pick / fill_bank / picture_type / fill_wheel / word_context
   pool = await judgeExtraWords(pool, report, `B${bagianNo}`);
   // refineExerciseQuality memeriksa dengan aturan "lesson" (review memakai aturan yang sama).
-  return await refineExerciseQuality(pool, nodeType === "review" ? "lesson" : nodeType, report);
+  const refined = await refineExerciseQuality(pool, nodeType === "review" ? "lesson" : nodeType, report);
+  return await judgeStackItems(refined, report);
 }
 
 // Tiap putaran = 1 panggilan AI besar + pemeriksaan (judge) AI. 2 putaran cukup; 3 putaran memboroskan kuota.
@@ -634,7 +910,7 @@ const MAX_PER_SEGMENT = 13;
 //   3 susun kalimat (word_order) — varian suara terakhir
 //   4 tulis terjemahan (translate_write)
 // ------------------------------------------------------------
-const TYPE_RANK = { matching_pairs: 0, translate_choice: 1, listen_choose: 1, fill_blank: 2, dialogue_complete: 2, reading_comprehension: 2, word_order: 3, translate_write: 4 };
+const TYPE_RANK = { matching_pairs: 0, word_context: 1, picture_type: 1, translate_choice: 1, listen_choose: 1, fill_pick: 2, fill_wheel: 2, fill_bank: 2, fill_blank: 2, dialogue_complete: 2, reading_comprehension: 2, word_order: 3, translate_write: 4 };
 export function orderExercises(list) {
   const rank = (e) => {
     const r = TYPE_RANK[e.type] ?? 2;
@@ -650,8 +926,12 @@ export function orderExercises(list) {
 // kata Arab di opsi tetap bisa diketuk untuk didengar lewat fitur ketuk-kata.
 // ------------------------------------------------------------
 export function attachAudioText(list) {
+  let matchingSeen = 0;
   for (const e of list) {
     const c = e.content || (e.content = {});
+    // "Ketuk pasangan yang cocok" versi SUARA: sisi kiri berupa tombol suara (kata Arab didengar, tidak ditulis).
+    // Selang-seling supaya setengah soal matching tetap berupa teks.
+    if (e.type === "matching_pairs") { c.leftAudio = matchingSeen % 2 === 0; matchingSeen++; }
     if (e.type === "word_order" && !c.audioOnly && c.direction === "to_indonesian" && /[\u0600-\u06FF]/.test(c.text || "")) {
       c.hasAudio = true; c.audioText = c.audioText || c.text;
     } else if (e.type === "fill_blank" && !c.passageText && c.beforeBlank && c.afterBlank && Array.isArray(c.options)) {
@@ -769,13 +1049,36 @@ async function topUpVocab({ groups, topics, tag, target, known, onlyTopic }) {
 }
 
 // ============================================================
-// REVIEW LEVEL (level 5, static, 1 sesi)
+// BULATAN STATIS (1 sesi): 2 percakapan+cerita, 4 latihan unit sebelumnya, 5 review
 // ============================================================
-async function reviewIsMissing(topicId) {
-  const { data: lv } = await supabase.from("levels").select("id").eq("topic_id", topicId).eq("level_number", 5).maybeSingle();
-  if (!lv) return false; // level belum dibuat -> ditangani ensureIntermediateLevels
+const STATIC_KIND = { 2: "conversation", 4: "carryover", 5: "review" };
+
+async function staticLevelMissing(levelRows, n) {
+  const lv = levelRows.find((l) => l.level_number === n);
+  if (!lv) return false;
   const counts = await getSegmentExerciseCounts(lv.id);
   return (counts[1] || 0) < TARGET_MIN_PER_SEGMENT;
+}
+
+// Kata dari unit-unit SEBELUMNYA untuk bulatan 4: topik sebelumnya di Bagian yang sama; bila kurang dari 3 topik,
+// ditambah topik terakhir dari Bagian sebelumnya (Beginner atau Intermediate). null bila belum ada apa pun.
+async function carryoverSource(unitId, topicOrder, bagianNo) {
+  const { data: earlier } = await supabase.from("topics").select("id, order_index").eq("unit_id", unitId).lt("order_index", topicOrder).order("order_index");
+  let topicIds = (earlier || []).map((t) => t.id);
+  if (topicIds.length < 3) {
+    const { data: prevUnits } = await supabase.from("units").select("id, order_index").lt("order_index", bagianNo).order("order_index", { ascending: false }).limit(1);
+    if (prevUnits && prevUnits[0]) {
+      const { data: pt } = await supabase.from("topics").select("id, order_index").eq("unit_id", prevUnits[0].id).order("order_index", { ascending: false }).limit(5 - topicIds.length);
+      topicIds = [...topicIds, ...(pt || []).map((t) => t.id)];
+    }
+  }
+  if (!topicIds.length) return null;
+  const { data: lv } = await supabase.from("levels").select("id").in("topic_id", topicIds);
+  const levelIds = (lv || []).map((l) => l.id);
+  if (!levelIds.length) return null;
+  const { data: vocab } = await supabase.from("vocab_items").select("kata_arab, latin, arti, contoh_kalimat").in("level_id", levelIds);
+  if (!vocab || !vocab.length) return null;
+  return { levelIds, vocab };
 }
 
 // Simpan soal review. TIDAK menambah vocab_items (kata sudah milik 4 level pelajaran); exercise_vocab
@@ -808,25 +1111,22 @@ async function saveReviewContent(reviewLevel, lessonLevelIds, exercises, useAudi
   }
 }
 
-async function buildReviewLevel({ bagianNo, topicName, levelRows, useAudio }) {
-  const reviewLevel = levelRows.find((l) => l.level_number === 5);
-  const lessonLevels = levelRows.filter((l) => l.level_number <= 4);
-  if (!reviewLevel) return;
-  const counts = await getSegmentExerciseCounts(reviewLevel.id);
-  if ((counts[1] || 0) >= TARGET_MIN_PER_SEGMENT) { console.log(`  (lewati, review lengkap: ${counts[1]} soal)`); return; }
-  const { data: vocab } = await supabase.from("vocab_items").select("kata_arab, latin, arti, contoh_kalimat").in("level_id", lessonLevels.map((l) => l.id));
-  const all = vocab || [];
-  if (all.length === 0) { console.warn("  ⚠ Review: belum ada kosakata di 4 pelajaran — dilewati."); return; }
+async function buildStaticCircle({ kind, bagianNo, topicName, level, sourceLevelIds, vocabList, avoidLevelIds, useAudio }) {
+  const label = { conversation: "PERCAKAPAN & CERITA (level 2)", carryover: "LATIHAN UNIT SEBELUMNYA (level 4)", review: "REVIEW (level 5)" }[kind];
+  const counts = await getSegmentExerciseCounts(level.id);
+  if ((counts[1] || 0) >= TARGET_MIN_PER_SEGMENT) { console.log(`  (lewati, ${label} lengkap: ${counts[1]} soal)`); return; }
+  if (!vocabList.length) { console.warn(`  ⚠ ${label}: tidak ada kosakata sumber — dilewati.`); return; }
   // Acak, maksimal 40 kata supaya prompt tidak membengkak; run berikutnya mengacak ulang.
-  const vocabList = [...all].sort(() => Math.random() - 0.5).slice(0, 40);
-  // Hindari soal yang sudah ada di 4 pelajaran + soal review yang sudah ada.
+  const words = [...vocabList].sort(() => Math.random() - 0.5).slice(0, 40);
   const avoidList = [];
-  for (const l of [...lessonLevels, reviewLevel]) avoidList.push(...(await getExistingExerciseSummaries(l.id)));
+  for (const id of [...avoidLevelIds, level.id]) avoidList.push(...(await getExistingExerciseSummaries(id)));
   if (avoidList.length > 40) avoidList.splice(0, avoidList.length - 40);
-  console.log(`  Generating REVIEW (level 5) dari ${vocabList.length} kata...`);
-  const exercises = await generateExercises({ bagianNo, topicName, nodeType: "review", shape: "review", vocabList, avoidList });
+  console.log(`  Generating ${label} dari ${words.length} kata...`);
+  const shape = kind === "conversation" ? "storyDialog" : kind;
+  const nodeType = kind === "conversation" ? "conversation" : "review";
+  const exercises = await generateExercises({ bagianNo, topicName, nodeType, shape, vocabList: words, avoidList });
   console.log(`    → ${exercises.length} soal lolos: ${JSON.stringify(countByType(exercises))}`);
-  await saveReviewContent(reviewLevel, lessonLevels.map((l) => l.id), exercises, useAudio);
+  await saveReviewContent(level, sourceLevelIds, exercises, useAudio);
 }
 
 // ============================================================
@@ -844,6 +1144,9 @@ async function main() {
   const minWords = arg("--min-words") ? Number(arg("--min-words")) : DEFAULT_MIN_WORDS_PER_UNIT;
   const targetWords = arg("--target-words") ? Number(arg("--target-words")) : DEFAULT_TARGET_WORDS_PER_UNIT;
   const aiVocab = !args.includes("--no-ai-vocab");
+  const plan = planFor(bagianNo, arg("--structure"));
+  const slots = plan.filter((p) => p.node_type === "lesson");
+  const lessonNumbers = slots.map((p) => p.order_index);
 
   const cur = INTERMEDIATE_CURRICULUM[bagianNo];
   if (!cur) {
@@ -855,7 +1158,8 @@ async function main() {
     throw new Error("--audio butuh ELEVENLABS_API_KEY & ELEVENLABS_VOICE_ID di .env");
   }
   const topics = cur.topics;
-  console.log(`=== INTERMEDIATE — Bagian ${bagianNo}: ${cur.title} (${topics.length} topik) ${commit ? "[COMMIT]" : "[PREVIEW]"} ===\n`);
+  console.log(`=== INTERMEDIATE — Bagian ${bagianNo}: ${cur.title} (${topics.length} topik) ${commit ? "[COMMIT]" : "[PREVIEW]"} ===`);
+  console.log(`Struktur unit: ${plan === PLAN_LEGACY ? "LAMA (4 pelajaran + 1 review)" : "BARU (pelajaran, percakapan+cerita, pelajaran, latihan unit sebelumnya, review)"}\n`);
 
   const tag = `B${bagianNo}`;
   const curationFile = `curation-intermediate-${tag}.json`;
@@ -905,7 +1209,7 @@ async function main() {
     const g = groups[name];
     const n = g ? g.words.length : 0;
     const ok = n >= minWords;
-    if (ok) estCalls += 16 * 2 * 3 + 2 * 3; // 16 segmen x ~2 putaran x (1 generate + ~2 judge) + review
+    if (ok) estCalls += (slots.length * 4 + (plan.length - slots.length) * 1) * 2 * 3; // sesi x ~2 putaran x (1 generate + ~2 judge)
     const nAi = g ? g.words.filter((w) => w.source === "ai").length : 0;
     console.log(`  Unit ${String(topicNo(name)).padStart(2)} ${name}: ${n} kata${nAi ? ` (${nAi} dari AI, cek di ai-vocab-intermediate-${tag}.json)` : ""}${n === 0 ? "  ← BELUM ADA KOSAKATA" : ok ? "" : `  ← DILEWATI (kurang dari ${minWords} kata)`}`);
   }
@@ -928,21 +1232,28 @@ async function main() {
     const topic = await ensureTopic(unit.id, g.unitNumber, g.topicName);
     const newSignature = computeVocabSignature(g.words);
     if (topic.vocab_signature === newSignature) {
-      if (!(await topicHasIncompleteSegments(topic.id)) && !(await reviewIsMissing(topic.id))) {
+      const lvRows = (await supabase.from("levels").select("id, level_number").eq("topic_id", topic.id)).data || [];
+      let staticMissing = false;
+      for (const st of plan.filter((p) => p.node_type !== "lesson")) if (await staticLevelMissing(lvRows, st.order_index)) staticMissing = true;
+      if (!(await topicHasIncompleteSegments(topic.id)) && !staticMissing) {
         console.log("  (lewati — kosakata sama persis & semua segmen sudah lengkap)");
         continue;
       }
       console.log("  (kosakata sama, tapi ada segmen belum lengkap — lanjut top-up)");
     }
 
-    const levels = await ensureIntermediateLevels(topic.id);
-    const plan = INTERMEDIATE_PLAN;
-    const vocabByLevel = await planNewWordPlacement(supabase, callLadiz, cleanJson, INTERMEDIATE_SLOTS, topic.id, g.topicName, g.words);
+    let levels;
+    try {
+      levels = await ensureIntermediateLevels(topic.id, plan);
+    } catch (err) {
+      if (err.structure) { console.error(`  ✗ Unit ${g.unitNumber} DILEWATI: ${err.message}`); continue; }
+      throw err;
+    }
+    const vocabByLevel = await planNewWordPlacement(supabase, callLadiz, cleanJson, slots, topic.id, g.topicName, g.words);
 
-    for (let i = 0; i < levels.length; i++) {
-      const step = plan[i];
-      const levelRow = levels[i];
-      if (step.node_type === "review") continue; // dikerjakan sesudah 4 pelajaran selesai (lihat di bawah)
+    for (const step of plan) {
+      if (step.node_type !== "lesson") continue; // bulatan statis (2, 4, 5) dikerjakan sesudah kedua pelajaran selesai (lihat di bawah)
+      const levelRow = levels.find((l) => l.level_number === step.order_index);
       const vocabForLevel = vocabByLevel[step.order_index] || [];
       let fallbackVocab = null;
       const getVocab = async () => {
@@ -988,15 +1299,31 @@ async function main() {
         }
       }
     }
-    // ---- Bulatan REVIEW (level 5): 1 sesi soal BARU dari kata-kata 4 pelajaran ----
+    // ---- Bulatan STATIS (percakapan+cerita / latihan unit sebelumnya / review) sesuai struktur Bagian ini ----
     try {
-      await buildReviewLevel({ bagianNo, topicName: g.topicName, levelRows: levels, useAudio });
+      const lessonLevels = levels.filter((l) => lessonNumbers.includes(l.level_number));
+      const lessonIds = lessonLevels.map((l) => l.id);
+      const { data: lessonVocab } = await supabase.from("vocab_items").select("kata_arab, latin, arti, contoh_kalimat").in("level_id", lessonIds);
+      const own = lessonVocab || [];
+      const alreadyIds = [...lessonIds];
+      for (const st of plan.filter((p) => p.node_type !== "lesson")) {
+        const level = levels.find((l) => l.level_number === st.order_index);
+        if (st.node_type === "practice") {
+          const src = await carryoverSource(unit.id, topic.order_index, bagianNo);
+          if (!src) { console.warn("  ⚠ Belum ada unit sebelumnya — bulatan latihan unit sebelumnya dilewati sampai unit sebelumnya dibuat."); continue; }
+          await buildStaticCircle({ kind: "carryover", bagianNo, topicName: g.topicName, level, sourceLevelIds: src.levelIds, vocabList: src.vocab, avoidLevelIds: [], useAudio });
+        } else {
+          if (!own.length) { console.warn(`  ⚠ Belum ada kosakata di bulatan pelajaran — bulatan ${st.order_index} dilewati.`); continue; }
+          await buildStaticCircle({ kind: st.node_type === "conversation" ? "conversation" : "review", bagianNo, topicName: g.topicName, level, sourceLevelIds: lessonIds, vocabList: own, avoidLevelIds: [...alreadyIds], useAudio });
+        }
+        alreadyIds.push(level.id);
+      }
     } catch (err) {
       if (err.quotaExceeded) {
-        console.warn(`\n⚠ Quota/koneksi AI habis saat membuat REVIEW (Unit ${g.unitNumber}). Yang sudah diproses TERSIMPAN. Jalankan lagi perintah yang sama.\n`);
+        console.warn(`\n⚠ Quota/koneksi AI habis saat membuat bulatan statis (Unit ${g.unitNumber}). Yang sudah diproses TERSIMPAN. Jalankan lagi perintah yang sama.\n`);
         return;
       }
-      console.error(`\n⚠ Review Unit ${g.unitNumber} gagal & DILEWATI: ${err.message}\n`);
+      console.error(`\n⚠ Bulatan statis Unit ${g.unitNumber} gagal & DILEWATI: ${err.message}\n`);
     }
     changedTopicNames.push(g.topicName);
     const { error } = await supabase.from("topics").update({ vocab_signature: newSignature }).eq("id", topic.id);
