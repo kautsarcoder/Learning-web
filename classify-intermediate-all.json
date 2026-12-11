@@ -16140,5 +16140,1055 @@
     "arti": "dan saya memahami",
     "contoh_kalimat": "بصير احكي وافهم",
     "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "قدرت",
+    "latin": "2edert",
+    "arti": "saya mampu",
+    "contoh_kalimat": "اذا ما قدرت",
+    "topic_name": "Menceritakan Pengalaman"
+  },
+  {
+    "kata_arab": "بخسر",
+    "latin": "bakhsar",
+    "arti": "saya rugi",
+    "contoh_kalimat": "عم بخسر وقت",
+    "topic_name": "Bisnis & Perdagangan"
+  },
+  {
+    "kata_arab": "حظي",
+    "latin": "ha88i",
+    "arti": "keberuntunganku",
+    "contoh_kalimat": "حظي حلو",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "خصوصيه",
+    "latin": "khousousiyye",
+    "arti": "privasi",
+    "contoh_kalimat": "شويه خصوصيه بالبيت",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "بتسمعوه",
+    "latin": "bitesma'ouh",
+    "arti": "kalian mendengarnya",
+    "contoh_kalimat": "اذا بتسمعوه كل يوم",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "يساعدكم",
+    "latin": "ysa'edkon",
+    "arti": "membantu kalian",
+    "contoh_kalimat": "راح يساعدكم",
+    "topic_name": "Meminta & Menawarkan Bantuan"
+  },
+  {
+    "kata_arab": "بهدي",
+    "latin": "b-hadi",
+    "arti": "dengan ini",
+    "contoh_kalimat": "نسمع شيء بهدي اللغه",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "عملتو",
+    "latin": "'amaltou",
+    "arti": "kalian melakukan",
+    "contoh_kalimat": "اذا ما عملتو هيك",
+    "topic_name": "Menceritakan Pengalaman"
+  },
+  {
+    "kata_arab": "اطول",
+    "latin": "atwal",
+    "arti": "lebih lama",
+    "contoh_kalimat": "وقت اطول",
+    "topic_name": "Membandingkan Hal"
+  },
+  {
+    "kata_arab": "بلشوا",
+    "latin": "ballasho",
+    "arti": "mereka mulai",
+    "contoh_kalimat": "بلشوا يشتغلوا من البيت",
+    "topic_name": "Menceritakan Pengalaman"
+  },
+  {
+    "kata_arab": "تخلص",
+    "latin": "tkhalles",
+    "arti": "selesai (f)",
+    "contoh_kalimat": "ايمتى راح تخلص",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "اختي",
+    "latin": "ekhti",
+    "arti": "saudariku",
+    "contoh_kalimat": "اختي كانت تشتغل",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "جمعيه",
+    "latin": "jam'iyye",
+    "arti": "organisasi/lembaga (indef.)",
+    "contoh_kalimat": "تشتغل بجمعيه",
+    "topic_name": "Pendidikan & Masyarakat"
+  },
+  {
+    "kata_arab": "وصارت",
+    "latin": "w-saret",
+    "arti": "dan dia menjadi (f)",
+    "contoh_kalimat": "وصارت تشتغل من البيت",
+    "topic_name": "Menceritakan Pengalaman"
+  },
+  {
+    "kata_arab": "أربعه",
+    "latin": "arb'a",
+    "arti": "empat",
+    "contoh_kalimat": "للساعه أربعه بعد الظهر",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "بيروح",
+    "latin": "byrou7",
+    "arti": "dia pergi",
+    "contoh_kalimat": "ما حدا عم بيروح",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "والجمعيه",
+    "latin": "w-ij-jam'iyye",
+    "arti": "dan organisasi itu",
+    "contoh_kalimat": "والجمعيه كانت مسكره",
+    "topic_name": "Pendidikan & Masyarakat"
+  },
+  {
+    "kata_arab": "مسكره",
+    "latin": "meskara",
+    "arti": "tutup (f)",
+    "contoh_kalimat": "كانت مسكره",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "يفوت",
+    "latin": "yfout",
+    "arti": "dia masuk",
+    "contoh_kalimat": "ما حدا بيقدر يفوت",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "لجوا",
+    "latin": "la-jowwa",
+    "arti": "ke dalam",
+    "contoh_kalimat": "يفوت عليها لجوا",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "نفس",
+    "latin": "nafs",
+    "arti": "sama",
+    "contoh_kalimat": "نفس الشي",
+    "topic_name": "Membandingkan Hal"
+  },
+  {
+    "kata_arab": "صديق",
+    "latin": "sadi2",
+    "arti": "teman (lk, indef.)",
+    "contoh_kalimat": "عندي صديق",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "صديقي",
+    "latin": "sadi2i",
+    "arti": "temanku",
+    "contoh_kalimat": "صديقي كمان",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "بمعهد",
+    "latin": "b-ma'had",
+    "arti": "di institut",
+    "contoh_kalimat": "بيشتغل بمعهد",
+    "topic_name": "Pendidikan & Masyarakat"
+  },
+  {
+    "kata_arab": "بالمعهد",
+    "latin": "bil-ma'had",
+    "arti": "di institut itu",
+    "contoh_kalimat": "تلاميذ بالمعهد",
+    "topic_name": "Pendidikan & Masyarakat"
+  },
+  {
+    "kata_arab": "وبوقت",
+    "latin": "w-b-wa2et",
+    "arti": "dan pada masa",
+    "contoh_kalimat": "وبوقت الكورونا",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "يعطي",
+    "latin": "ye'ti",
+    "arti": "dia memberi",
+    "contoh_kalimat": "بلش يعطي دروس",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "اونلاين",
+    "latin": "online",
+    "arti": "daring",
+    "contoh_kalimat": "دروس اونلاين",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "للطلاب",
+    "latin": "lil-tollab",
+    "arti": "untuk siswa-siswa",
+    "contoh_kalimat": "دروس اونلاين للطلاب",
+    "topic_name": "Pendidikan & Masyarakat"
+  },
+  {
+    "kata_arab": "للتلاميذ",
+    "latin": "lil-talamiz",
+    "arti": "untuk murid-murid",
+    "contoh_kalimat": "للطلاب يعني للتلاميذ",
+    "topic_name": "Pendidikan & Masyarakat"
+  },
+  {
+    "kata_arab": "المعهد",
+    "latin": "il-ma'had",
+    "arti": "institut itu",
+    "contoh_kalimat": "لانه المعهد كمان كان مسكر",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "الصفوف",
+    "latin": "is-sofouf",
+    "arti": "kelas-kelas itu",
+    "contoh_kalimat": "وكل الصفوف كانت فاضيه",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "بيتهم",
+    "latin": "beiton",
+    "arti": "rumah mereka",
+    "contoh_kalimat": "يدرسوا من بيتهم",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "يروحوا",
+    "latin": "yrou7o",
+    "arti": "mereka pergi",
+    "contoh_kalimat": "ما كانوا عم يروحوا",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "ورجعت",
+    "latin": "w-rej'et",
+    "arti": "dan kembali (f)",
+    "contoh_kalimat": "وبعد ما رجعت الناس",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "ضلت",
+    "latin": "dallet",
+    "arti": "tetap (f)",
+    "contoh_kalimat": "في شركات ضلت تشتغل",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "وباقي",
+    "latin": "w-ba2i",
+    "arti": "dan sisa",
+    "contoh_kalimat": "وباقي الايام بالمكتب",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "فبعد",
+    "latin": "fa-ba'ed",
+    "arti": "maka setelah",
+    "contoh_kalimat": "فبعد الكورونا",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "نختار",
+    "latin": "nekhter",
+    "arti": "kita memilih",
+    "contoh_kalimat": "فينا نحنا فينا نختار",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "ومبسوطه",
+    "latin": "w-mabsoute",
+    "arti": "dan senang (f)",
+    "contoh_kalimat": "الحمد لله ومبسوطه كثير",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "حريه",
+    "latin": "7orriyye",
+    "arti": "kebebasan",
+    "contoh_kalimat": "في كثير حريه",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "حره",
+    "latin": "7orra",
+    "arti": "bebas (f)",
+    "contoh_kalimat": "انا حره اشتغل",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "واخذ",
+    "latin": "w-akhod",
+    "arti": "dan mengambil",
+    "contoh_kalimat": "واخذ معي الكمبيوتر",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "الحريه",
+    "latin": "il-7orriyye",
+    "arti": "kebebasan itu",
+    "contoh_kalimat": "وهيدي الحريه",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "بظهر",
+    "latin": "bezhar",
+    "arti": "saya keluar/tampil",
+    "contoh_kalimat": "لانه انا ما عم بظهر",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "بوفر",
+    "latin": "bwaffer",
+    "arti": "saya menghemat",
+    "contoh_kalimat": "فعم بوفر وقت",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "لاشتغل",
+    "latin": "la-eshteghel",
+    "arti": "untuk saya bekerja",
+    "contoh_kalimat": "وقت اكثر لاشتغل",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "اكثرلإلي",
+    "latin": "aktar la-eli",
+    "arti": "lebih banyak untuk diriku",
+    "contoh_kalimat": "وقت اكثرلإلي",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "وبيقدروا",
+    "latin": "w-by2edro",
+    "arti": "dan mereka bisa",
+    "contoh_kalimat": "وهيدا الخيار وبيقدروا يشتغلوا",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "فحكينا",
+    "latin": "fa-7akeina",
+    "arti": "maka kita bicara",
+    "contoh_kalimat": "فحكينا هلا",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "الحلوه",
+    "latin": "il-7elwe",
+    "arti": "yang bagus (f)",
+    "contoh_kalimat": "الاشياء الحلوه",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "قديم",
+    "latin": "2adim",
+    "arti": "lama/tua",
+    "contoh_kalimat": "الكمبيوتر كان قديم",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "بالواي",
+    "latin": "bil-wifi",
+    "arti": "dengan wifi",
+    "contoh_kalimat": "مشكله بالواي فاي",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "بالانترنت",
+    "latin": "bil-internet",
+    "arti": "dengan internet",
+    "contoh_kalimat": "او بالانترنت",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "الانترنت",
+    "latin": "il-internet",
+    "arti": "internet itu",
+    "contoh_kalimat": "الانترنت بلبنان معروف",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "معروف",
+    "latin": "ma'rouf",
+    "arti": "terkenal (lk)",
+    "contoh_kalimat": "الانترنت بلبنان معروف",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "انترنت",
+    "latin": "internet",
+    "arti": "internet",
+    "contoh_kalimat": "لازم يكون في انترنت منيح",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "اسمعهم",
+    "latin": "esma'on",
+    "arti": "saya mendengar mereka",
+    "contoh_kalimat": "ما بقدر اسمعهم منيح",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "اشوفهم",
+    "latin": "eshoufon",
+    "arti": "saya melihat mereka",
+    "contoh_kalimat": "وما بقدر اشوفهم",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "وثالث",
+    "latin": "w-talet",
+    "arti": "dan ketiga",
+    "contoh_kalimat": "وثالث شيء",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "رواق",
+    "latin": "raw2",
+    "arti": "tenang/santai",
+    "contoh_kalimat": "لنقدر نشتغل على رواق",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "غرفه",
+    "latin": "ghorfe",
+    "arti": "kamar",
+    "contoh_kalimat": "يكون في غرفه او مكتب",
+    "topic_name": "Hotel & Penginapan"
+  },
+  {
+    "kata_arab": "مكتب",
+    "latin": "maktab",
+    "arti": "kantor/ruang kerja",
+    "contoh_kalimat": "او مكتب او شي محل",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "اسكر",
+    "latin": "askor",
+    "arti": "saya menutup",
+    "contoh_kalimat": "بقدر اسكر الباب",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "الباب",
+    "latin": "il-beb",
+    "arti": "pintu itu",
+    "contoh_kalimat": "اسكر الباب",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "عيله",
+    "latin": "'eile",
+    "arti": "keluarga (indef.)",
+    "contoh_kalimat": "اذا حدا عنده عيله",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "مثلي",
+    "latin": "misli",
+    "arti": "seperti saya",
+    "contoh_kalimat": "عيله مثلي",
+    "topic_name": "Membandingkan Hal"
+  },
+  {
+    "kata_arab": "رابع",
+    "latin": "rabe'",
+    "arti": "keempat",
+    "contoh_kalimat": "رابع شيء",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "تنتين",
+    "latin": "tintein",
+    "arti": "dua",
+    "contoh_kalimat": "للساعه تنتين",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "ودرس",
+    "latin": "w-dars",
+    "arti": "dan pelajaran",
+    "contoh_kalimat": "بين درس ودرس",
+    "topic_name": "Pendidikan & Masyarakat"
+  },
+  {
+    "kata_arab": "بالدرس",
+    "latin": "bid-dars",
+    "arti": "dalam pelajaran",
+    "contoh_kalimat": "ما بحب اكل بالدرس",
+    "topic_name": "Pendidikan & Masyarakat"
+  },
+  {
+    "kata_arab": "ببقى",
+    "latin": "bab2a",
+    "arti": "saya tetap",
+    "contoh_kalimat": "ببقى بلا اكل",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "لاخلص",
+    "latin": "la-akhalles",
+    "arti": "sampai saya selesai",
+    "contoh_kalimat": "بلا اكل لاخلص شغل",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "الخاصه",
+    "latin": "il-khasse",
+    "arti": "pribadiku",
+    "contoh_kalimat": "تجربتي انا الخاصه",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "وان",
+    "latin": "w-in",
+    "arti": "dan jika",
+    "contoh_kalimat": "وان شاء الله",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "تكونوا",
+    "latin": "tkounou",
+    "arti": "kalian menjadi",
+    "contoh_kalimat": "تكونوا حبيتوا هذا الموضوع",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "هدف",
+    "latin": "hadaf",
+    "arti": "tujuan (indef.)",
+    "contoh_kalimat": "لازم يكون في عندكم هدف",
+    "topic_name": "Rencana & Niat"
+  },
+  {
+    "kata_arab": "احط",
+    "latin": "e7ott",
+    "arti": "saya meletakkan/menetapkan",
+    "contoh_kalimat": "بقدر احط هدف",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "تعرفوا",
+    "latin": "te'rfo",
+    "arti": "kalian tahu",
+    "contoh_kalimat": "لازم تعرفوا كيف",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "بتحبوه",
+    "latin": "bit7ebbouh",
+    "arti": "kalian menyukainya",
+    "contoh_kalimat": "المحتوى انتم بتحبوه",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "كنتم",
+    "latin": "kentou",
+    "arti": "kalian dulu",
+    "contoh_kalimat": "خاصه اذا كنتم عم تتعلموا",
+    "topic_name": "Menceritakan Pengalaman"
+  },
+  {
+    "kata_arab": "لتقدروا",
+    "latin": "la-te2dro",
+    "arti": "agar kalian bisa",
+    "contoh_kalimat": "راح يساعدوكم لتقدروا تحكوا",
+    "topic_name": "Alasan & Sebab Akibat"
+  },
+  {
+    "kata_arab": "يساعدوكم",
+    "latin": "ysa'edoukon",
+    "arti": "membantu kalian",
+    "contoh_kalimat": "راح يساعدوكم",
+    "topic_name": "Meminta & Menawarkan Bantuan"
+  },
+  {
+    "kata_arab": "منقولها",
+    "latin": "mno2olha",
+    "arti": "kita mengucapkannya",
+    "contoh_kalimat": "الكلمات يلي منقولها كل يوم",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "نوقف",
+    "latin": "no2af",
+    "arti": "kita berhenti",
+    "contoh_kalimat": "وما لازم نوقف",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "لحالكم",
+    "latin": "la-7alkon",
+    "arti": "untuk diri kalian sendiri",
+    "contoh_kalimat": "تدرسوا لحالكم",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "لهذا",
+    "latin": "la-hayda",
+    "arti": "untuk ini",
+    "contoh_kalimat": "مواقع لهذا الشيء",
+    "topic_name": "Alasan & Sebab Akibat"
+  },
+  {
+    "kata_arab": "توقفوا",
+    "latin": "tou2fo",
+    "arti": "kalian berhenti",
+    "contoh_kalimat": "انتم ما لازم توقفوا",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "ستب",
+    "latin": "step",
+    "arti": "langkah",
+    "contoh_kalimat": "ستب باي ستب",
+    "topic_name": "Memberi Saran & Instruksi"
+  },
+  {
+    "kata_arab": "خاصه",
+    "latin": "khassatan",
+    "arti": "terutama",
+    "contoh_kalimat": "خاصه اذا كنتم",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "تبلشوا",
+    "latin": "teballesho",
+    "arti": "kalian mulai",
+    "contoh_kalimat": "من وين لازم تبلشوا",
+    "topic_name": "Memberi Saran & Instruksi"
+  },
+  {
+    "kata_arab": "اعطيكم",
+    "latin": "a'tikon",
+    "arti": "saya beri kalian",
+    "contoh_kalimat": "راح اعطيكم شويه tips",
+    "topic_name": "Meminta & Menawarkan Bantuan"
+  },
+  {
+    "kata_arab": "تسالوا",
+    "latin": "tes2alo",
+    "arti": "kalian bertanya",
+    "contoh_kalimat": "لازم تسالوا حالكم سؤال",
+    "topic_name": "Meminta & Menawarkan Bantuan"
+  },
+  {
+    "kata_arab": "لاحكي",
+    "latin": "la-e7ke",
+    "arti": "agar saya bicara",
+    "contoh_kalimat": "لاحكي معه ومع عيلته",
+    "topic_name": "Alasan & Sebab Akibat"
+  },
+  {
+    "kata_arab": "نصهم",
+    "latin": "nossson",
+    "arti": "setengah mereka",
+    "contoh_kalimat": "هن نصهم لبناني",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "قرايبهم",
+    "latin": "2araybon",
+    "arti": "kerabat mereka",
+    "contoh_kalimat": "يحكوا مع قرايبهم",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "بالعيله",
+    "latin": "bil-'eile",
+    "arti": "dalam keluarga",
+    "contoh_kalimat": "قرايبهم بالعيله",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "نحط",
+    "latin": "ne7ott",
+    "arti": "kita meletakkan/menetapkan",
+    "contoh_kalimat": "لازم نحط هدف",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "زملائي",
+    "latin": "zomala2i",
+    "arti": "rekan-rekanku",
+    "contoh_kalimat": "بدي اقدر احكي مع زملائي",
+    "topic_name": "Proyek & Tenggat"
+  },
+  {
+    "kata_arab": "المدير",
+    "latin": "il-mudir",
+    "arti": "manajer itu",
+    "contoh_kalimat": "بدي احكي مع المدير",
+    "topic_name": "Proyek & Tenggat"
+  },
+  {
+    "kata_arab": "وبنفس",
+    "latin": "w-b-nafs",
+    "arti": "dan pada saat yang sama",
+    "contoh_kalimat": "وبنفس الوقت",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "ندرس",
+    "latin": "nedros",
+    "arti": "kita belajar",
+    "contoh_kalimat": "لازم ندرس شوي كل يوم",
+    "topic_name": "Pendidikan & Masyarakat"
+  },
+  {
+    "kata_arab": "النوتس",
+    "latin": "in-notes",
+    "arti": "catatan itu",
+    "contoh_kalimat": "اقرا النوتس",
+    "topic_name": "Pendidikan & Masyarakat"
+  },
+  {
+    "kata_arab": "بكتبهم",
+    "latin": "bektobon",
+    "arti": "saya menulis mereka",
+    "contoh_kalimat": "يلي انا عم بكتبهم",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "اغنيه",
+    "latin": "ghenye",
+    "arti": "lagu (indef.)",
+    "contoh_kalimat": "اسمع شي اغنيه",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "لهدفي",
+    "latin": "la-hadafi",
+    "arti": "ke tujuanku",
+    "contoh_kalimat": "راح اوصل لهدفي",
+    "topic_name": "Rencana & Niat"
+  },
+  {
+    "kata_arab": "الابليكيشن",
+    "latin": "il-application",
+    "arti": "aplikasi itu",
+    "contoh_kalimat": "لازم ادرس من الابليكيشن",
+    "topic_name": "Penelitian & Penemuan"
+  },
+  {
+    "kata_arab": "بمصاري",
+    "latin": "b-masari",
+    "arti": "dengan uang",
+    "contoh_kalimat": "وفي شغلات بمصاري",
+    "topic_name": "Bisnis & Perdagangan"
+  },
+  {
+    "kata_arab": "وببلاش",
+    "latin": "w-b-balesh",
+    "arti": "dan gratis",
+    "contoh_kalimat": "على اليوتيوب وببلاش",
+    "topic_name": "Bisnis & Perdagangan"
+  },
+  {
+    "kata_arab": "بحبهم",
+    "latin": "ba7ebbon",
+    "arti": "saya menyukai mereka",
+    "contoh_kalimat": "انا مش كثير بحبهم",
+    "topic_name": "Keinginan & Kebutuhan"
+  },
+  {
+    "kata_arab": "بحسهم",
+    "latin": "ba7esson",
+    "arti": "saya merasakan mereka",
+    "contoh_kalimat": "وما بحسهم كثير بيساعدونا",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "بيساعدونا",
+    "latin": "by-sa'edouna",
+    "arti": "mereka membantu kita",
+    "contoh_kalimat": "ما بحسهم كثير بيساعدونا",
+    "topic_name": "Meminta & Menawarkan Bantuan"
+  },
+  {
+    "kata_arab": "بدل",
+    "latin": "badel",
+    "arti": "daripada",
+    "contoh_kalimat": "بدل ما نخسر وقت",
+    "topic_name": "Membandingkan Hal"
+  },
+  {
+    "kata_arab": "وبتفهموا",
+    "latin": "w-bit-fahmo",
+    "arti": "dan kalian memahami",
+    "contoh_kalimat": "وبتفهموا كثير منيح",
+    "topic_name": "Pendidikan & Masyarakat"
+  },
+  {
+    "kata_arab": "وبتحكوا",
+    "latin": "w-bit7ko",
+    "arti": "dan kalian bicara",
+    "contoh_kalimat": "وبتحكوا كثير منيح",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "تشتروا",
+    "latin": "teshtrou",
+    "arti": "kalian membeli",
+    "contoh_kalimat": "فيكم تشتروا كمان كتب",
+    "topic_name": "Bisnis & Perdagangan"
+  },
+  {
+    "kata_arab": "لتعليم",
+    "latin": "la-ta'lim",
+    "arti": "untuk mengajarkan",
+    "contoh_kalimat": "كتب لتعليم العربي",
+    "topic_name": "Pendidikan & Masyarakat"
+  },
+  {
+    "kata_arab": "حسيتو",
+    "latin": "hasseitou",
+    "arti": "kalian merasa",
+    "contoh_kalimat": "اذا انتو حسيتو العربي صعب",
+    "topic_name": "Menceritakan Pengalaman"
+  },
+  {
+    "kata_arab": "فاحسن",
+    "latin": "fa-ahsan",
+    "arti": "maka yang terbaik",
+    "contoh_kalimat": "فاحسن شي انه تشوفوا",
+    "topic_name": "Memberi Saran & Instruksi"
+  },
+  {
+    "kata_arab": "ليساعدوكم",
+    "latin": "la-ysa'edoukon",
+    "arti": "untuk membantu kalian",
+    "contoh_kalimat": "استاذ ليساعدوكم بالعربي",
+    "topic_name": "Meminta & Menawarkan Bantuan"
+  },
+  {
+    "kata_arab": "ويب",
+    "latin": "web",
+    "arti": "web",
+    "contoh_kalimat": "في كثير ويب سايت",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "سايت",
+    "latin": "site",
+    "arti": "situs",
+    "contoh_kalimat": "ويب سايت",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "اساتذه",
+    "latin": "asatze",
+    "arti": "guru-guru",
+    "contoh_kalimat": "فيهم كثير اساتذه",
+    "topic_name": "Pendidikan & Masyarakat"
+  },
+  {
+    "kata_arab": "ومعلمات",
+    "latin": "w-mu'allimet",
+    "arti": "dan guru-guru (pr)",
+    "contoh_kalimat": "اساتذه ومعلمات",
+    "topic_name": "Pendidikan & Masyarakat"
+  },
+  {
+    "kata_arab": "وفيهم",
+    "latin": "w-fihon",
+    "arti": "dan di dalamnya",
+    "contoh_kalimat": "ومعلمات وفيهم",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "ايتتوكي",
+    "latin": "italki",
+    "arti": "iTalki",
+    "contoh_kalimat": "مثل بريبلي مثل ايتتوكي",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "نقرا",
+    "latin": "ne2ra",
+    "arti": "kita membaca",
+    "contoh_kalimat": "فينا نقرا كتاب",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "نفتش",
+    "latin": "nfattesh",
+    "arti": "kita mencari",
+    "contoh_kalimat": "فينا نفتش على اي شيء",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "نتعود",
+    "latin": "net'awad",
+    "arti": "kita terbiasa",
+    "contoh_kalimat": "عشان نتعود عليها",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "ومنحس",
+    "latin": "w-mnehess",
+    "arti": "dan kita merasa",
+    "contoh_kalimat": "ومنحس انه كل شيء اسهل",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "واسهل",
+    "latin": "w-as-hal",
+    "arti": "dan lebih mudah",
+    "contoh_kalimat": "اسهل واسهل",
+    "topic_name": "Membandingkan Hal"
+  },
+  {
+    "kata_arab": "محتوى",
+    "latin": "mo7tawa",
+    "arti": "konten",
+    "contoh_kalimat": "محتوى كثير حلو",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "ترجمه",
+    "latin": "tarjame",
+    "arti": "terjemahan (indef.)",
+    "contoh_kalimat": "مع ترجمه",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "سب",
+    "latin": "sub",
+    "arti": "sub (subtitle)",
+    "contoh_kalimat": "او مع سب تايتلز",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "تايتلز",
+    "latin": "titles",
+    "arti": "subtitle",
+    "contoh_kalimat": "سب تايتلز",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "تحبوا",
+    "latin": "te7ebbo",
+    "arti": "kalian suka",
+    "contoh_kalimat": "لازم انتم تحبوا المحتوى",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "وتكونوا",
+    "latin": "w-tkounou",
+    "arti": "dan kalian menjadi",
+    "contoh_kalimat": "تقدروا تتعلموا منيح وتكونوا",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "وخامس",
+    "latin": "w-khemes",
+    "arti": "dan kelima",
+    "contoh_kalimat": "وخامس شيء",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "جربوا",
+    "latin": "jarrbou",
+    "arti": "cobalah",
+    "contoh_kalimat": "جربوا احكوا",
+    "topic_name": "Memberi Saran & Instruksi"
+  },
+  {
+    "kata_arab": "حاولوا",
+    "latin": "7awlou",
+    "arti": "cobalah",
+    "contoh_kalimat": "حاولوا احكوا",
+    "topic_name": "Memberi Saran & Instruksi"
+  },
+  {
+    "kata_arab": "تتحسنوا",
+    "latin": "tet7asanou",
+    "arti": "kalian membaik",
+    "contoh_kalimat": "ما راح تتحسنوا",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "تصيروا",
+    "latin": "tsirou",
+    "arti": "kalian menjadi",
+    "contoh_kalimat": "ما راح تصيروا تحكوا احسن",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "رفيق",
+    "latin": "rfi2",
+    "arti": "teman",
+    "contoh_kalimat": "مثل صديق رفيق",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "زميل",
+    "latin": "zmil",
+    "arti": "rekan",
+    "contoh_kalimat": "او زميل",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "بلغتكم",
+    "latin": "b-loghetkon",
+    "arti": "dengan bahasa kalian",
+    "contoh_kalimat": "بيقدر يحكي معكم بلغتكم",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "انجلش",
+    "latin": "english",
+    "arti": "bahasa Inggris",
+    "contoh_kalimat": "بده يتعلم انجلش",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "بالانجلش",
+    "latin": "bil-english",
+    "arti": "dalam bahasa Inggris",
+    "contoh_kalimat": "بيحكي معكم بالانجلش",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "بتساعدوا",
+    "latin": "bitse'do",
+    "arti": "kalian membantu",
+    "contoh_kalimat": "انتم بتساعدوا بعض",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "بحالكم",
+    "latin": "b-7alkon",
+    "arti": "pada diri kalian",
+    "contoh_kalimat": "ثقه اكثر بحالكم",
+    "topic_name": "TIDAK_COCOK"
+  },
+  {
+    "kata_arab": "بتصيروا",
+    "latin": "betsirou",
+    "arti": "kalian menjadi",
+    "contoh_kalimat": "وشوي شوي بتصيروا تحكوا صح",
+    "topic_name": "TIDAK_COCOK"
   }
 ]

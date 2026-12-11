@@ -2784,7 +2784,7 @@ function renderNodeIcon(type, status) {
             // bawah dari user_progress.
             levels: sortedLevels.map((l) => {
               const exerciseCount = l.exercises?.[0]?.count ?? 0;
-              const isAdaptiveType = l.node_type === "practice" || l.node_type === "review";
+              const isAdaptiveType = (l.node_type === "practice" || l.node_type === "review") && levelOfBagian(bagian.orderIndex) !== "intermediate";
               let status;
               if (isAdaptiveType) {
                 status = hasAnyStaticContentSoFar ? "current" : "locked";
@@ -2862,7 +2862,7 @@ function renderNodeIcon(type, status) {
       // (yang isinya statis, disiapkan generate-vocab-v2.mjs). Butuh user
       // login (personalisasi berbasis progress); guest/local dev gak bisa
       // dapat konten practice/review (gak ada yang bisa dipersonalisasi).
-      if (level.type === "practice" || level.type === "review") {
+      if ((level.type === "practice" || level.type === "review") && !level.staticCircle) {
         if (!currentUser?.id) {
           // Tamu (belum login): tidak ada personalisasi, jadi practice/review disusun dari
           // soal statis level lesson/story/conversation di topik yang sama (acak, maks 10).
@@ -2914,7 +2914,9 @@ function renderNodeIcon(type, status) {
       // selesai jalan di server. Cache BARU (dengan _v2) udah pasti include
       // contentEn dari awal, jadi gak perlu bump lagi ke depannya kecuali
       // bentuk datanya berubah lagi.
-      const cacheKey = `ls_exercises_cache_v2_${level.id}_seg${segmentNumber}`;
+      // [REVIEW] review Intermediate (user login) dipersonalisasi tiap dimainkan -> jangan dipakai cache sesi.
+      const personalizedReview = !!(level.staticCircle && level.type === "review" && currentUser?.id);
+      const cacheKey = `ls_exercises_cache_v2_${level.id}_seg${segmentNumber}${personalizedReview ? "_p" + Date.now() : ""}`;
       if (typeof window !== "undefined") {
         try {
           const cached = window.sessionStorage.getItem(cacheKey);
@@ -2922,7 +2924,19 @@ function renderNodeIcon(type, status) {
         } catch (e) { /* cache rusak, lanjut fetch biasa */ }
       }
 
-      const rows = await apiGet(`/api/exercises?level_id=${level.id}&segment_number=${segmentNumber}`);
+      let rows = await apiGet(`/api/exercises?level_id=${level.id}&segment_number=${segmentNumber}`);
+      if (personalizedReview) {
+        try {
+          const weak = await apiGet(`/api/unit-mistakes?user_id=${currentUser.id}&level_ids=${(level.unitLevelIds || [level.id]).join(",")}&limit=8`);
+          if (Array.isArray(weak) && weak.length > 0) {
+            const base = rows || [];
+            const weakIds = new Set(weak.map((w) => w.id));
+            const total = Math.max(base.length, weak.length);
+            // paling sering salah dulu (order_index negatif), sisanya soal review bawaan sampai jumlah sesi tetap
+            rows = [...weak.map((w, i) => ({ ...w, order_index: -1000 + i })), ...base.filter((r) => !weakIds.has(r.id))].slice(0, total);
+          }
+        } catch (e) { console.warn("unit-mistakes gagal, pakai soal review bawaan:", e.message); }
+      }
       const result = (rows || [])
         .sort((a, b) => a.order_index - b.order_index)
         .map((r) => ({
@@ -2935,7 +2949,7 @@ function renderNodeIcon(type, status) {
           vocabIds: r.vocab_ids || [], // dipakai buat lapor ke /api/answer pas user jawab
         }));
 
-      if (typeof window !== "undefined") {
+      if (typeof window !== "undefined" && !personalizedReview) {
         try { window.sessionStorage.setItem(cacheKey, JSON.stringify(result)); } catch (e) { /* storage penuh, gak masalah */ }
       }
       return result;
@@ -4345,8 +4359,11 @@ function renderNodeIcon(type, status) {
     // practice/review (adaptif) gak punya struktur segmen — biarkan
     // segmentNumber default 1 dari getExercisesForLevel. Lesson/story/
     // conversation (statis) WAJIB tau segmen mana yang mau dimainkan.
-    const segmentNumber = (level.type === "practice" || level.type === "review") ? undefined : nextSegmentFor(level);
+    // [REVIEW] Intermediate: practice (bulatan 4) & review (bulatan 5) STATIS, 1 segmen.
+    const staticCircle = !!bagian && levelOfBagian(bagian.orderIndex) === "intermediate" && (level.type === "practice" || level.type === "review");
+    const segmentNumber = staticCircle ? 1 : ((level.type === "practice" || level.type === "review") ? undefined : nextSegmentFor(level));
     let levelWithSegment = segmentNumber ? { ...level, segmentNumber } : level;
+    if (staticCircle) levelWithSegment = { ...levelWithSegment, staticCircle: true, unitLevelIds: ((unit && unit.levels) || []).map((l) => l.id) };
     if (!segmentNumber && unit && Array.isArray(unit.levels)) {
       // dipakai practice/review untuk tamu (lihat getExercisesForLevel)
       levelWithSegment = { ...level, siblingLevels: unit.levels.filter((l) => ["lesson", "story", "conversation"].includes(l.type) && l.id !== level.id).map((l) => ({ id: l.id, type: l.type })) };

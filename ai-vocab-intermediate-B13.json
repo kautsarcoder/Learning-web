@@ -1,0 +1,312 @@
+{
+  "Bisnis & Perdagangan": [
+    {
+      "kata_arab": "تاجر جملة",
+      "latin": "taajir jumleh",
+      "arti": "pedagang grosir",
+      "contoh_kalimat": "بنجيب كل البضاعة من تاجر جملة بعمان"
+    },
+    {
+      "kata_arab": "توريد",
+      "latin": "tawreed",
+      "arti": "pasokan / suplai barang",
+      "contoh_kalimat": "صار في تأخير بتوريد البضاعة للمحل"
+    },
+    {
+      "kata_arab": "جرد",
+      "latin": "jard",
+      "arti": "penghitungan stok (stock opname)",
+      "contoh_kalimat": "المحل مسكر اليوم عشان نعمل جرد"
+    },
+    {
+      "kata_arab": "بضاعة مكدسة",
+      "latin": "bdaa'a mkaddaseh",
+      "arti": "stok barang menumpuk",
+      "contoh_kalimat": "عندنا بضاعة مكدسة بالمستودع من الشتوية"
+    },
+    {
+      "kata_arab": "مقطوع من السوق",
+      "latin": "maqtou' mn is-souq",
+      "arti": "kosong / langka di pasaran",
+      "contoh_kalimat": "هاد المنتج صار مقطوع من السوق"
+    },
+    {
+      "kata_arab": "بضاعة ماشية",
+      "latin": "bdaa'a maashyeh",
+      "arti": "barang yang laris manis",
+      "contoh_kalimat": "بصراحة هاي بضاعة ماشية كثير عنا"
+    },
+    {
+      "kata_arab": "راس مال",
+      "latin": "raas maal",
+      "arti": "modal usaha",
+      "contoh_kalimat": "المشروع الجديد بده راس مال كبير"
+    },
+    {
+      "kata_arab": "كسر السوق",
+      "latin": "kasar is-souq",
+      "arti": "banting harga / merusak harga pasar",
+      "contoh_kalimat": "المحل الجديد كسر السوق بالعروض القوية"
+    },
+    {
+      "kata_arab": "ركود",
+      "latin": "rukoud",
+      "arti": "kelesuan pasar / sepi pembeli",
+      "contoh_kalimat": "السوق هالأيام فيه ركود مش طبيعي"
+    },
+    {
+      "kata_arab": "زبون دايم",
+      "latin": "zboun daayim",
+      "arti": "pelanggan tetap",
+      "contoh_kalimat": "أكيد بنعملك خصم لأنك زبون دايم"
+    },
+    {
+      "kata_arab": "بفاصل",
+      "latin": "bifaasil",
+      "arti": "menawar harga",
+      "contoh_kalimat": "هالزبون دايما بفاصل على كل إشي"
+    },
+    {
+      "kata_arab": "براعي",
+      "latin": "biraa'i",
+      "arti": "memberi keringanan harga",
+      "contoh_kalimat": "صاحب المحل دايما براعي الناس الطيبة"
+    },
+    {
+      "kata_arab": "على الحساب",
+      "latin": "'al-hsaab",
+      "arti": "secara kredit / dicatat dulu",
+      "contoh_kalimat": "خليهم على الحساب لآخر الشهر لو سمحت"
+    }
+  ],
+  "Kontrak & Perjanjian": [
+    {
+      "kata_arab": "بند",
+      "latin": "band",
+      "arti": "klausul / pasal",
+      "contoh_kalimat": "هاد البند مش واضح في العقد"
+    },
+    {
+      "kata_arab": "شروط جزائية",
+      "latin": "shuruuT jazaa'iyye",
+      "arti": "syarat denda / penalti",
+      "contoh_kalimat": "العقد فيه شروط جزائية صعبة كتير"
+    },
+    {
+      "kata_arab": "تفاهم",
+      "latin": "tafaahum",
+      "arti": "kesepahaman",
+      "contoh_kalimat": "وصلنا لتفاهم مبدئي قبل التوقيع الرسمي"
+    },
+    {
+      "kata_arab": "مسودة",
+      "latin": "muswadde",
+      "arti": "draf / rancangan",
+      "contoh_kalimat": "بعتلك مسودة العقد عشان تراجعها منيح"
+    },
+    {
+      "kata_arab": "مفاوضات",
+      "latin": "mufaawaDaat",
+      "arti": "negosiasi",
+      "contoh_kalimat": "المفاوضات مع المالك أخدت وقت طويل"
+    },
+    {
+      "kata_arab": "تنازلات",
+      "latin": "tanaazulaat",
+      "arti": "konsesi / kelonggaran",
+      "contoh_kalimat": "لازم نقدم شوية تنازلات عشان نتفق"
+    },
+    {
+      "kata_arab": "طرف تاني",
+      "latin": "Taraf taani",
+      "arti": "pihak kedua",
+      "contoh_kalimat": "الطرف التاني لسا ما رد علينا"
+    },
+    {
+      "kata_arab": "ملزم",
+      "latin": "mulzim",
+      "arti": "mengikat (secara hukum)",
+      "contoh_kalimat": "هاد الاتفاق ملزم للجميع قدام القانون"
+    },
+    {
+      "kata_arab": "ساري المفعول",
+      "latin": "saari l-maf'uul",
+      "arti": "berlaku efektif",
+      "contoh_kalimat": "العقد بضل ساري المفعول لسنة كاملة"
+    },
+    {
+      "kata_arab": "باطل",
+      "latin": "baaTil",
+      "arti": "batal / tidak sah",
+      "contoh_kalimat": "أي اتفاق بدون توقيع بكون باطل"
+    },
+    {
+      "kata_arab": "ثغرة قانونية",
+      "latin": "thaghra qaanuuniyye",
+      "arti": "celah hukum",
+      "contoh_kalimat": "المحامي لقى ثغرة قانونية بالعقد القديم"
+    },
+    {
+      "kata_arab": "صيغة",
+      "latin": "Siigha",
+      "arti": "redaksi / rumusan",
+      "contoh_kalimat": "بدنا نعدل صيغة العقد قبل الطباعة"
+    },
+    {
+      "kata_arab": "توقيع",
+      "latin": "tawqii'",
+      "arti": "tanda tangan",
+      "contoh_kalimat": "محتاجين توقيعك هون عشان نمشي المعاملة"
+    },
+    {
+      "kata_arab": "ختم",
+      "latin": "khitm",
+      "arti": "stempel / cap",
+      "contoh_kalimat": "الورقة ناقصها ختم الشركة الرسمي من تحت"
+    },
+    {
+      "kata_arab": "مصادقة",
+      "latin": "muSaadaqa",
+      "arti": "pengesahan / legalisasi",
+      "contoh_kalimat": "المعاملة بدها مصادقة من كاتب العدل"
+    },
+    {
+      "kata_arab": "توثيق",
+      "latin": "tawthiiq",
+      "arti": "pendokumentasian / notarisasi",
+      "contoh_kalimat": "توثيق الاتفاق بحمي حقوق الطرفين دايما"
+    },
+    {
+      "kata_arab": "كفيل",
+      "latin": "kafiil",
+      "arti": "penjamin",
+      "contoh_kalimat": "البنك طلب كفيل عشان يوافق عالقرض"
+    },
+    {
+      "kata_arab": "وكالة",
+      "latin": "wakaale",
+      "arti": "surat kuasa",
+      "contoh_kalimat": "عملت وكالة لأخوي عشان يخلص المعاملة"
+    },
+    {
+      "kata_arab": "مفوض",
+      "latin": "mufawwaD",
+      "arti": "berwenang / diberi kuasa",
+      "contoh_kalimat": "هو الشخص المفوض بالتوقيع عن الشركة"
+    },
+    {
+      "kata_arab": "مدة",
+      "latin": "mudde",
+      "arti": "durasi / jangka waktu",
+      "contoh_kalimat": "مدة العقد سنتين قابلين للتجديد بعدها"
+    },
+    {
+      "kata_arab": "تجديد تلقائي",
+      "latin": "tajdiid tilqaa'i",
+      "arti": "perpanjangan otomatis",
+      "contoh_kalimat": "الاشتراك فيه تجديد تلقائي كل سنة"
+    },
+    {
+      "kata_arab": "بجدد",
+      "latin": "bijaddid",
+      "arti": "memperpanjang / memperbarui",
+      "contoh_kalimat": "شكلي رح أجدد عقد الإيجار كمان سنة"
+    },
+    {
+      "kata_arab": "فسخ",
+      "latin": "fasakh",
+      "arti": "membatalkan (kontrak)",
+      "contoh_kalimat": "المستأجر فسخ العقد قبل ما يخلص الشهر"
+    },
+    {
+      "kata_arab": "مهلة",
+      "latin": "muhle",
+      "arti": "masa tenggang",
+      "contoh_kalimat": "أعطونا مهلة أسبوع عشان نرد عالعرض"
+    },
+    {
+      "kata_arab": "إشعار مسبق",
+      "latin": "ish'aar musbaq",
+      "arti": "pemberitahuan sebelumnya",
+      "contoh_kalimat": "لازم تعطيهم إشعار مسبق قبل ما تترك"
+    },
+    {
+      "kata_arab": "فترة تجريبية",
+      "latin": "fatra tajriibiyye",
+      "arti": "masa percobaan",
+      "contoh_kalimat": "أول تلات شهور بكونوا فترة تجريبية بالشغل"
+    },
+    {
+      "kata_arab": "مستحقات",
+      "latin": "mustaHaqqaat",
+      "arti": "hak keuangan / tunggakan hak",
+      "contoh_kalimat": "أخدت كل مستحقاتي المالية بس استقلت"
+    },
+    {
+      "kata_arab": "صلاحيات",
+      "latin": "SalaaHiyyaat",
+      "arti": "wewenang / hak akses",
+      "contoh_kalimat": "المدير الجديد عنده صلاحيات واسعة كتير"
+    },
+    {
+      "kata_arab": "تعويض",
+      "latin": "ta'wiiD",
+      "arti": "kompensasi / ganti rugi",
+      "contoh_kalimat": "طالبنا بتعويض مالي عن التأخير بالتسليم"
+    },
+    {
+      "kata_arab": "إخلال",
+      "latin": "ikhlaal",
+      "arti": "pelanggaran (perjanjian)",
+      "contoh_kalimat": "هاد التصرف يعتبر إخلال واضح بشروط العقد"
+    },
+    {
+      "kata_arab": "بيتحمل المسؤولية",
+      "latin": "bitHammal il-mas'uuliyye",
+      "arti": "menanggung tanggung jawab",
+      "contoh_kalimat": "كل واحد بيتحمل مسؤولية قراراته بالشغل"
+    },
+    {
+      "kata_arab": "بيتراجع عن",
+      "latin": "bitraaja' 'an",
+      "arti": "menarik kembali / membatalkan",
+      "contoh_kalimat": "ما بصير يتراجع عن كلامه بعد التوقيع"
+    },
+    {
+      "kata_arab": "بضمن",
+      "latin": "biDman",
+      "arti": "menjamin",
+      "contoh_kalimat": "مين بضمن حقنا إذا صارت مشكلة؟"
+    },
+    {
+      "kata_arab": "على مسؤوليتي",
+      "latin": "'ala mas'uuliyyti",
+      "arti": "atas tanggung jawab saya",
+      "contoh_kalimat": "وقع الورقة على مسؤوليتي وما تقلق"
+    },
+    {
+      "kata_arab": "ما في رجعة",
+      "latin": "maa fii raj'a",
+      "arti": "tidak bisa dibatalkan / sudah final",
+      "contoh_kalimat": "القرار نهائي وما في رجعة فيه أبدا"
+    },
+    {
+      "kata_arab": "حبر على ورق",
+      "latin": "Hibr 'ala waraq",
+      "arti": "hanya di atas kertas (tidak terlaksana)",
+      "contoh_kalimat": "كل الوعود طلعت حبر على ورق للأسف"
+    },
+    {
+      "kata_arab": "كلمة شرف",
+      "latin": "kilmet sharaf",
+      "arti": "janji kehormatan",
+      "contoh_kalimat": "بيناتنا كلمة شرف وما في داعي للعقود"
+    },
+    {
+      "kata_arab": "شروط تعجيزية",
+      "latin": "shuruut ta'jiiziyye",
+      "arti": "syarat-syarat yang memberatkan / mustahil dipenuhi",
+      "contoh_kalimat": "حطوا شروط تعجيزية عشان ما نكمل معهم"
+    }
+  ]
+}

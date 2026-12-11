@@ -1,0 +1,563 @@
+{
+  "Bisnis & Perdagangan": {
+    "seen": [
+      "الاعمال",
+      "التجارية",
+      "التموينية",
+      "ببيعو",
+      "بتسكر",
+      "بيع",
+      "وببيعوها",
+      "يزة",
+      "الأسواق",
+      "صناعة",
+      "منتجات",
+      "وكيلو",
+      "السعر",
+      "ببلاش",
+      "كسبانين",
+      "الاسعار",
+      "غالية",
+      "مقبولة",
+      "ادفع",
+      "نخسر",
+      "متوفرين",
+      "متوفرة",
+      "اخسر",
+      "وبتريون",
+      "واسواق",
+      "بيشتري",
+      "بخسر",
+      "بمصاري",
+      "وببلاش",
+      "تشتروا"
+    ],
+    "kept": [
+      {
+        "kata_arab": "الاعمال",
+        "latin": "al-a'maal",
+        "arti": "usaha-usaha/bisnis itu",
+        "contoh_kalimat": "وزي ما إنتو كلكم عارفين منيح، نصحتنا الحكومة إنو نعمل الدور الصغير المطلوب منا عشان نحافظ على سلامة الناس التانيين بعد الحظر الكلي للكوفيد .19 ولهلق الاعمال التجارية بعمان عم بتعاني من آثار الحظر الكلي اللي كتير ضر بإقتصادنا, وصار كل اللي بنتمناه هلق إنو نرجع نطلع جع الحياة لبلدنا.",
+        "topic_name": "Bisnis & Perdagangan"
+      },
+      {
+        "kata_arab": "التجارية",
+        "latin": "at-tijaariyyah",
+        "arti": "komersial/dagang",
+        "contoh_kalimat": "وزي ما إنتو كلكم عارفين منيح، نصحتنا الحكومة إنو نعمل الدور الصغير المطلوب منا عشان نحافظ على سلامة الناس التانيين بعد الحظر الكلي للكوفيد .19 ولهلق الاعمال التجارية بعمان عم بتعاني من آثار الحظر الكلي اللي كتير ضر بإقتصادنا, وصار كل اللي بنتمناه هلق إنو نرجع نطلع جع الحياة لبلدنا.",
+        "topic_name": "Bisnis & Perdagangan"
+      },
+      {
+        "kata_arab": "التموينية",
+        "latin": "at-tamwiiniyyah",
+        "arti": "sembako/kebutuhan pokok",
+        "contoh_kalimat": "وعشان هيك، ما في حي سكني في الأردن بيخلا من محلات بيع المواد التموينية أو محلات بيع الخضرة والفواكة.",
+        "topic_name": "Bisnis & Perdagangan"
+      },
+      {
+        "kata_arab": "ببيعو",
+        "latin": "bi-biy'u",
+        "arti": "mereka jual",
+        "contoh_kalimat": "وكمان، منتشر عنا كتير خيم بالشوارع ببيعو جواتها خضار وفواكه.",
+        "topic_name": "Bisnis & Perdagangan"
+      },
+      {
+        "kata_arab": "بتسكر",
+        "latin": "bitsakkir",
+        "arti": "tutup (toko)",
+        "contoh_kalimat": "قلبي بوجعني لما أشوف المحلات عم بتسكر لإنها مش قادرة تغطي تكاليفها وتضل بالسوق.",
+        "topic_name": "Bisnis & Perdagangan"
+      },
+      {
+        "kata_arab": "بيع",
+        "latin": "bay'",
+        "arti": "jual/penjualan",
+        "contoh_kalimat": "وعشان هيك، ما في حي سكني في الأردن بيخلا من محلات بيع المواد التموينية أو محلات بيع الخضرة والفواكة.",
+        "topic_name": "Bisnis & Perdagangan"
+      },
+      {
+        "kata_arab": "وببيعوها",
+        "latin": "wa-bibiy'uuha",
+        "arti": "dan mereka menjualnya",
+        "contoh_kalimat": "وبالنسبة للمنتجات المصنوعة من الحليب، ممكن نشتريها يا إما معلبة من السوبرماركت أو من محلات مخصصة لبيع هاي المنتجات أو من البدو الي بصنعوها في بيوتهم ومزارعهم وببيعوها.",
+        "topic_name": "Bisnis & Perdagangan"
+      },
+      {
+        "kata_arab": "يزة",
+        "latin": "yiza (dari 'niezha')",
+        "arti": "menguntungkan/bermanfaat",
+        "contoh_kalimat": "والشغل من البيت صرنا نعتبره يزة، لإنو بيشغل وقتنا، ولإنو ألهمنا إنو نفكر ونكتب عن الوعي التام.",
+        "topic_name": "Bisnis & Perdagangan"
+      },
+      {
+        "kata_arab": "الأسواق",
+        "latin": "al-aswaaq",
+        "arti": "pasar-pasar itu",
+        "contoh_kalimat": "لازم نستكشف الأسواق المحلية، ونطلع",
+        "topic_name": "Bisnis & Perdagangan"
+      },
+      {
+        "kata_arab": "صناعة",
+        "latin": "sinaa'ah",
+        "arti": "buatan/industri",
+        "contoh_kalimat": "عضوي والجميد صناعة محلية. وبقدموا",
+        "topic_name": "Bisnis & Perdagangan"
+      },
+      {
+        "kata_arab": "منتجات",
+        "latin": "muntajaat",
+        "arti": "produk-produk",
+        "contoh_kalimat": "وبحب كمان منتجات الألبان زي",
+        "topic_name": "Bisnis & Perdagangan"
+      },
+      {
+        "kata_arab": "وكيلو",
+        "latin": "wa-kiilo",
+        "arti": "dan sekilo",
+        "contoh_kalimat": "وعلبة كوكيز، وكيلو مكسرات مشكلة،",
+        "topic_name": "Bisnis & Perdagangan"
+      },
+      {
+        "kata_arab": "السعر",
+        "latin": "as-si'r",
+        "arti": "harga itu",
+        "contoh_kalimat": "إياه بنص السعر كمان. روح",
+        "topic_name": "Bisnis & Perdagangan"
+      },
+      {
+        "kata_arab": "ببلاش",
+        "latin": "biblaash",
+        "arti": "gratis",
+        "contoh_kalimat": "الاكل مني ببلاش شو ضايل",
+        "topic_name": "Bisnis & Perdagangan"
+      },
+      {
+        "kata_arab": "كسبانين",
+        "latin": "kasbaaniin",
+        "arti": "menang/beruntung",
+        "contoh_kalimat": "بكل الأحوال كسبانين فيفا الجديدة",
+        "topic_name": "Bisnis & Perdagangan"
+      },
+      {
+        "kata_arab": "الاسعار",
+        "latin": "il-as'ar",
+        "arti": "harga-harga",
+        "contoh_kalimat": "شوف الاسعار",
+        "topic_name": "Bisnis & Perdagangan"
+      },
+      {
+        "kata_arab": "غالية",
+        "latin": "ghalye",
+        "arti": "mahal",
+        "contoh_kalimat": "اسعاره غالية",
+        "topic_name": "Bisnis & Perdagangan"
+      },
+      {
+        "kata_arab": "مقبولة",
+        "latin": "ma2boule",
+        "arti": "terjangkau",
+        "contoh_kalimat": "منيحة مقبولة",
+        "topic_name": "Bisnis & Perdagangan"
+      },
+      {
+        "kata_arab": "ادفع",
+        "latin": "edfa'",
+        "arti": "saya bayar",
+        "contoh_kalimat": "ما راح ادفع",
+        "topic_name": "Bisnis & Perdagangan"
+      },
+      {
+        "kata_arab": "نخسر",
+        "latin": "nekhsar",
+        "arti": "kita rugi",
+        "contoh_kalimat": "بنكون عم نخسر",
+        "topic_name": "Bisnis & Perdagangan"
+      },
+      {
+        "kata_arab": "متوفرين",
+        "latin": "metwaffrin",
+        "arti": "tersedia (jamak)",
+        "contoh_kalimat": "دائما لازم نكون متوفرين",
+        "topic_name": "Bisnis & Perdagangan"
+      },
+      {
+        "kata_arab": "متوفرة",
+        "latin": "metwaffra",
+        "arti": "tersedia (f)",
+        "contoh_kalimat": "موجودة ومتوفرة",
+        "topic_name": "Bisnis & Perdagangan"
+      },
+      {
+        "kata_arab": "اخسر",
+        "latin": "ekhsar",
+        "arti": "saya rugi",
+        "contoh_kalimat": "رح اخسر",
+        "topic_name": "Bisnis & Perdagangan"
+      },
+      {
+        "kata_arab": "وبتريون",
+        "latin": "w-Patreon",
+        "arti": "dan patreon",
+        "contoh_kalimat": "بريبلي وبتريون",
+        "topic_name": "Bisnis & Perdagangan"
+      },
+      {
+        "kata_arab": "واسواق",
+        "latin": "w-aswa2",
+        "arti": "dan pasar-pasar",
+        "contoh_kalimat": "ومطاعم واسواق",
+        "topic_name": "Bisnis & Perdagangan"
+      },
+      {
+        "kata_arab": "بيشتري",
+        "latin": "byeshtri",
+        "arti": "dia membeli",
+        "contoh_kalimat": "بيشتري بقلاوه",
+        "topic_name": "Bisnis & Perdagangan"
+      },
+      {
+        "kata_arab": "بخسر",
+        "latin": "bakhsar",
+        "arti": "saya rugi",
+        "contoh_kalimat": "عم بخسر وقت",
+        "topic_name": "Bisnis & Perdagangan"
+      },
+      {
+        "kata_arab": "بمصاري",
+        "latin": "b-masari",
+        "arti": "dengan uang",
+        "contoh_kalimat": "وفي شغلات بمصاري",
+        "topic_name": "Bisnis & Perdagangan"
+      },
+      {
+        "kata_arab": "وببلاش",
+        "latin": "w-b-balesh",
+        "arti": "dan gratis",
+        "contoh_kalimat": "على اليوتيوب وببلاش",
+        "topic_name": "Bisnis & Perdagangan"
+      },
+      {
+        "kata_arab": "تشتروا",
+        "latin": "teshtrou",
+        "arti": "kalian membeli",
+        "contoh_kalimat": "فيكم تشتروا كمان كتب",
+        "topic_name": "Bisnis & Perdagangan"
+      }
+    ]
+  },
+  "Gaji & Keuangan Kerja": {
+    "seen": [
+      "بشغلنا"
+    ],
+    "kept": [
+      {
+        "kata_arab": "بشغلنا",
+        "latin": "bishughlna",
+        "arti": "pada pekerjaan kami",
+        "contoh_kalimat": "وهلق لإنو ما بنسوق عالشغل كل يوم صرنا نعرف قديش كنا مستعجلين بشغلنا، وباستراحة غدانا، وبطريقنا للرجعة للبيت.",
+        "topic_name": "Gaji & Keuangan Kerja"
+      }
+    ]
+  },
+  "Proyek & Tenggat": {
+    "seen": [
+      "وقتنا",
+      "تزبط",
+      "خلال",
+      "ببرنامج",
+      "جاهزين",
+      "مستمرة",
+      "المشروع",
+      "زملائي",
+      "المدير"
+    ],
+    "kept": [
+      {
+        "kata_arab": "وقتنا",
+        "latin": "waqtna",
+        "arti": "waktu kami",
+        "contoh_kalimat": "والشغل من البيت صرنا نعتبره يزة، لإنو بيشغل وقتنا، ولإنو ألهمنا إنو نفكر ونكتب عن الوعي التام.",
+        "topic_name": "Proyek & Tenggat"
+      },
+      {
+        "kata_arab": "تزبط",
+        "latin": "tizbut",
+        "arti": "berhasil/cocok",
+        "contoh_kalimat": "الخميس رح تزبط معي، أكيد",
+        "topic_name": "Proyek & Tenggat"
+      },
+      {
+        "kata_arab": "خلال",
+        "latin": "khilaal",
+        "arti": "selama",
+        "contoh_kalimat": "30 يوم خلال ساعات النهار.",
+        "topic_name": "Proyek & Tenggat"
+      },
+      {
+        "kata_arab": "ببرنامج",
+        "latin": "bi-barnaamaj",
+        "arti": "dengan program",
+        "contoh_kalimat": "لازم يلتزموا ببرنامج التمارين وبرنامج",
+        "topic_name": "Proyek & Tenggat"
+      },
+      {
+        "kata_arab": "جاهزين",
+        "latin": "jaahziin",
+        "arti": "siap (jamak)",
+        "contoh_kalimat": "وكلنا بنكون جاهزين بس ماما",
+        "topic_name": "Proyek & Tenggat"
+      },
+      {
+        "kata_arab": "مستمرة",
+        "latin": "mustamirrah",
+        "arti": "berkelanjutan",
+        "contoh_kalimat": "صاح وتمرين مستمرة يزن انت",
+        "topic_name": "Proyek & Tenggat"
+      },
+      {
+        "kata_arab": "جاهزين",
+        "latin": "jahzin",
+        "arti": "siap",
+        "contoh_kalimat": "فيلا جاهزين؟",
+        "topic_name": "Proyek & Tenggat"
+      },
+      {
+        "kata_arab": "المشروع",
+        "latin": "il-mashrou'",
+        "arti": "proyek",
+        "contoh_kalimat": "بدي اعمل هيدا المشروع",
+        "topic_name": "Proyek & Tenggat"
+      },
+      {
+        "kata_arab": "زملائي",
+        "latin": "zomala2i",
+        "arti": "rekan-rekanku",
+        "contoh_kalimat": "بدي اقدر احكي مع زملائي",
+        "topic_name": "Proyek & Tenggat"
+      },
+      {
+        "kata_arab": "المدير",
+        "latin": "il-mudir",
+        "arti": "manajer itu",
+        "contoh_kalimat": "بدي احكي مع المدير",
+        "topic_name": "Proyek & Tenggat"
+      }
+    ]
+  },
+  "Email & Surat Resmi": {
+    "seen": [
+      "الإيميل",
+      "باحترام",
+      "رسائل"
+    ],
+    "kept": [
+      {
+        "kata_arab": "الإيميل",
+        "latin": "al-iimayl",
+        "arti": "email",
+        "contoh_kalimat": "عن طريق الإيميل أكتر إشي.",
+        "topic_name": "Email & Surat Resmi"
+      },
+      {
+        "kata_arab": "باحترام",
+        "latin": "bi-ihtiraam",
+        "arti": "dengan hormat",
+        "contoh_kalimat": "عن حالك باحترام وبوضوح هو",
+        "topic_name": "Email & Surat Resmi"
+      },
+      {
+        "kata_arab": "رسائل",
+        "latin": "rasa2el",
+        "arti": "surat-surat/pesan",
+        "contoh_kalimat": "يبعثوا رسائل",
+        "topic_name": "Email & Surat Resmi"
+      }
+    ]
+  },
+  "Karier & Cita-cita": {
+    "seen": [
+      "دورة",
+      "شغلي",
+      "فرصة",
+      "الأحلام",
+      "ديزاينر",
+      "فرص",
+      "المهارات",
+      "الفرصة",
+      "يركز",
+      "بمجال",
+      "فرصه",
+      "نحسن",
+      "ونطور",
+      "بالذكاء",
+      "مهاراته"
+    ],
+    "kept": [
+      {
+        "kata_arab": "دورة",
+        "latin": "dawrah",
+        "arti": "kursus",
+        "contoh_kalimat": "أروح على دورة المساء وكان",
+        "topic_name": "Karier & Cita-cita"
+      },
+      {
+        "kata_arab": "شغلي",
+        "latin": "shughli",
+        "arti": "pekerjaanku",
+        "contoh_kalimat": "الطبخ وبحب شغلي. وعشان هيك",
+        "topic_name": "Karier & Cita-cita"
+      },
+      {
+        "kata_arab": "فرصة",
+        "latin": "furSah",
+        "arti": "kesempatan",
+        "contoh_kalimat": "عيد الفطر فرصة للتسامح بنحتفل",
+        "topic_name": "Karier & Cita-cita"
+      },
+      {
+        "kata_arab": "الأحلام",
+        "latin": "al-ahlaam",
+        "arti": "mimpi-mimpi",
+        "contoh_kalimat": "اللي بيحققوا الأحلام مشاركة منتخبنا",
+        "topic_name": "Karier & Cita-cita"
+      },
+      {
+        "kata_arab": "ديزاينر",
+        "latin": "dizaayner",
+        "arti": "desainer",
+        "contoh_kalimat": "أكون الانتيريور ديزاينر شوفوا هدول",
+        "topic_name": "Karier & Cita-cita"
+      },
+      {
+        "kata_arab": "فرص",
+        "latin": "fures",
+        "arti": "kesempatan",
+        "contoh_kalimat": "فتح لي فرص جديدة",
+        "topic_name": "Karier & Cita-cita"
+      },
+      {
+        "kata_arab": "المهارات",
+        "latin": "il-maharat",
+        "arti": "keterampilan",
+        "contoh_kalimat": "تعلم المهارات",
+        "topic_name": "Karier & Cita-cita"
+      },
+      {
+        "kata_arab": "الفرصة",
+        "latin": "il-forsa",
+        "arti": "kesempatan",
+        "contoh_kalimat": "عندها هيدي الفرصة",
+        "topic_name": "Karier & Cita-cita"
+      },
+      {
+        "kata_arab": "يركز",
+        "latin": "yrakkez",
+        "arti": "dia fokus",
+        "contoh_kalimat": "يقدر يركز",
+        "topic_name": "Karier & Cita-cita"
+      },
+      {
+        "kata_arab": "بمجال",
+        "latin": "b-majel",
+        "arti": "dalam bidang",
+        "contoh_kalimat": "بتساعد بمجال",
+        "topic_name": "Karier & Cita-cita"
+      },
+      {
+        "kata_arab": "فرصه",
+        "latin": "forsa",
+        "arti": "kesempatan",
+        "contoh_kalimat": "فرصه كثير حلوه",
+        "topic_name": "Karier & Cita-cita"
+      },
+      {
+        "kata_arab": "نحسن",
+        "latin": "ne7assen",
+        "arti": "kita memperbaiki",
+        "contoh_kalimat": "نقدر نحسن حالنا",
+        "topic_name": "Karier & Cita-cita"
+      },
+      {
+        "kata_arab": "ونطور",
+        "latin": "w-netawwer",
+        "arti": "dan kita mengembangkan",
+        "contoh_kalimat": "ونطور حالنا",
+        "topic_name": "Karier & Cita-cita"
+      },
+      {
+        "kata_arab": "بالذكاء",
+        "latin": "biz-zaka2",
+        "arti": "dengan kecerdasan",
+        "contoh_kalimat": "صور معموله بالذكاء الاصطناعي",
+        "topic_name": "Karier & Cita-cita"
+      },
+      {
+        "kata_arab": "مهاراته",
+        "latin": "maharato",
+        "arti": "keterampilannya",
+        "contoh_kalimat": "يحسن مهاراته",
+        "topic_name": "Karier & Cita-cita"
+      }
+    ]
+  },
+  "Presentasi & Laporan": {
+    "seen": [
+      "أخبركم",
+      "بالوضوح",
+      "مسموعة",
+      "واضح"
+    ],
+    "kept": [
+      {
+        "kata_arab": "أخبركم",
+        "latin": "akhbirkum",
+        "arti": "aku memberitahu kalian",
+        "contoh_kalimat": "وأنا جاي أخبركم أنه مش",
+        "topic_name": "Presentasi & Laporan"
+      },
+      {
+        "kata_arab": "بالوضوح",
+        "latin": "bil-wuduuh",
+        "arti": "dengan jelas",
+        "contoh_kalimat": "كل إشي بالوضوح والصراحة بنحل",
+        "topic_name": "Presentasi & Laporan"
+      },
+      {
+        "kata_arab": "مسموعة",
+        "latin": "masmuu'ah",
+        "arti": "didengar",
+        "contoh_kalimat": "إني مش مسموعة ومش مهمة",
+        "topic_name": "Presentasi & Laporan"
+      },
+      {
+        "kata_arab": "واضح",
+        "latin": "wede7",
+        "arti": "jelas",
+        "contoh_kalimat": "كتير واضح وبطيء",
+        "topic_name": "Presentasi & Laporan"
+      }
+    ]
+  },
+  "Kontrak & Perjanjian": {
+    "seen": [
+      "معتمدة",
+      "يلتزموا"
+    ],
+    "kept": [
+      {
+        "kata_arab": "معتمدة",
+        "latin": "mu'tamidah",
+        "arti": "bergantung",
+        "contoh_kalimat": "البلد كلها معتمدة عليك عطا",
+        "topic_name": "Kontrak & Perjanjian"
+      },
+      {
+        "kata_arab": "يلتزموا",
+        "latin": "yiltazmu",
+        "arti": "mereka berkomitmen",
+        "contoh_kalimat": "ولكن لازم يلتزموا ببرنامج التمارين",
+        "topic_name": "Kontrak & Perjanjian"
+      }
+    ]
+  }
+}

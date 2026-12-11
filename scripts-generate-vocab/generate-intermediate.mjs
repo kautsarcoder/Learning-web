@@ -10,7 +10,7 @@
 //   * Soal didominasi SUSUN KALIMAT (word_order): Arab -> terjemahan, terjemahan -> Arab,
 //     dan versi SUARA (audioOnly: kalimat tidak ditampilkan, user hanya mendengar).
 //   * Banyak MATCHING PAIRS (5 pasang).
-//   * Kalimat lebih panjang (5-9 kata), memakai kata sambung, negasi, kala lampau/depan.
+//   * Setara CEFR B2–C1: kalimat 8-14 kata, anak kalimat (اللي, لمّا, لو, مع إنّو), pengandaian, idiom, topik abstrak.
 //   * Topik tiap Bagian BERBEDA dari 10 Bagian Beginner (lihat INTERMEDIATE_CURRICULUM di bawah).
 //   * Generate PER BAGIAN: `--bagian 11` sampai tuntas dulu, baru Bagian 12, dst.
 //
@@ -622,9 +622,25 @@ Balas HANYA JSON array: [ { "kata_arab": "...", "ok": true/false, "alasan": "sin
   });
 }
 
-const SYSTEM_RULES = `Level: INTERMEDIATE — Bahasa Arab Levantine (dialek Yordania), BUKAN Arab Fusha. Kalimat lebih panjang
-dari level pemula: 5-9 kata, boleh memakai kata sambung (و، بس، لأن، إذا), negasi, kala lampau/akan, dan pola
-percakapan nyata. Fokus pada kosakata dari daftar (bentuk gramatikalnya boleh disesuaikan; kata dasarnya tidak).
+const SYSTEM_RULES = `Level: INTERMEDIATE = setara CEFR B2–C1 (upper-intermediate sampai advanced; bayangkan "B2–C1 dalam bahasa Inggris")
+— Bahasa Arab Levantine (dialek Yordania), BUKAN Arab Fusha. Ini BUKAN level pemula: peserta sudah lancar urusan dasar
+(sapaan, angka, benda sehari-hari) dan sekarang belajar mengungkapkan opini, menjelaskan, bercerita, berargumen, dan
+memahami percakapan penutur asli dengan kecepatan natural.
+CIRI KONTEN B2–C1 (WAJIB tercermin di soal):
+ - Kalimat 8-14 kata, sering MAJEMUK: anak kalimat dengan اللي (relatif), لمّا/قبل ما/بعد ما (waktu), عشان/لأنّو (sebab/tujuan),
+   مع إنّو/بس/لكن (kontras), لو/إذا (pengandaian & syarat, termasuk pengandaian tak nyata "لو كنت..."), وإنّو/إنّو (pelengkap).
+ - Variasi kala & aspek: lampau, sedang/kebiasaan (بـ), akan (رح), perintah/larangan, bentuk pasif/kondisi (مثل "انكسر", "اتعمل"),
+   dan kata kerja turunan (وزن II–X) yang lazim dalam percakapan.
+ - Ungkapan idiomatis & kolokasi khas Levantine (mis. "على راسي", "ما في مشكلة", "يا ريت"), penanda wacana (يعني، بصراحة، أصلاً،
+   المهم، على كل حال، بالعكس), ungkapan hedging & opini ("برأيي", "بحس إنّو", "الظاهر إنّو").
+ - Topik lebih abstrak/dewasa: pendapat, rencana, masalah & solusi, pengalaman, berita, pekerjaan, hubungan, budaya —
+   bukan sekadar menyebut benda. Dialog & cerita punya alur (sebab-akibat, kontras, kejutan), bukan daftar kalimat lepas.
+ - Pengecoh harus "dekat": beda pada penanda gramatikal (kala, gender, jamak, kata sambung), nuansa makna, atau kolokasi —
+   bukan pengecoh asal-asalan yang bisa dieliminasi tanpa memahami kalimat.
+ - Susun kata: kalimat 8-12 kata (wordBank sampai ~14 tile termasuk 2-3 pengecoh), kecuali kata fokus memang pendek.
+ - JANGAN menurunkan ke level A1–B1: tidak ada soal "apa arti satu kata benda" yang trivial sebagai mayoritas; kata dari daftar
+   dipakai DI DALAM kalimat/situasi yang menuntut pemahaman.
+Fokus pada kosakata dari daftar (bentuk gramatikalnya boleh disesuaikan; kata dasarnya tidak).
 KATA TAMBAHAN: bila sebuah kalimat BENAR-BENAR butuh kata yang tidak ada di daftar (kata ganti, kata kerja bantu, kata
 sambung, kata benda umum), boleh dipakai — tetapi WAJIB kosakata ammiyah DIALEK YORDANIA yang umum dipakai sehari-hari
 (bukan Fusha, bukan dialek lain), maksimal 2 kata tambahan per soal, dan WAJIB dideklarasikan di field soal:
@@ -736,11 +752,11 @@ const MIXED_SHAPE = (n, wo, mp, extra) => `Balas HANYA JSON array berisi ${n} so
  - word_order: minimal ${wo} soal — minimal 2 varian (A) to_arabic, minimal 2 varian (B) to_indonesian, minimal 2 varian
    SUARA (C dan D, masing-masing minimal 1).
  - matching_pairs: minimal ${mp} soal ("Cocokkan kata dengan artinya", 5 pasang, kata-kata berbeda).
- - fill_blank: minimal 2 soal ("Lengkapi kalimat ini", kalimat Arab 5-8 kata dengan SATU rumpang, 3 opsi); minimal 1 dari
+ - fill_blank: minimal 2 soal ("Lengkapi kalimat ini", kalimat Arab 8-12 kata dengan SATU rumpang (rumpang menuntut pemahaman tata bahasa/kolokasi, bukan tebakan), 3 opsi); minimal 1 dari
    soal ini BERGAMBAR (content.scene) bila ada kata yang bisa digambarkan.
  - translate_choice: minimal 1 soal (arti kata / "arti gambar" dengan content.scene bila ada kata yang bisa digambarkan).
- - reading_comprehension: 1 soal dengan bacaan pendek 2-3 kalimat Levantine + pertanyaan (format di bawah).
- - dialogue_complete: 1 soal dengan dialog pendek 2-3 baris, tokoh A/B tanpa nama (format di bawah).
+ - reading_comprehension: 1 soal dengan bacaan 3-5 kalimat Levantine (ada sebab-akibat/kontras; pertanyaan menuntut inferensi, bukan sekadar menyalin kata) + pertanyaan (format di bawah).
+ - dialogue_complete: 1 soal dengan dialog 4 baris, tokoh A/B tanpa nama (format di bawah).
  - GAYA DUOLINGO BARU (format E-I di atas), masing-masing 1 soal per batch: fill_pick, fill_bank, fill_wheel, dan 2 soal word_context.
    picture_type 1 soal HANYA bila ada minimal 3 kata fokus yang jelas bisa digambarkan (benda/aksi/kondisi); bila tidak, lewati.
 ${extra}
@@ -762,7 +778,7 @@ const SHAPES = {
    dan konteks BARU yang berbeda dari soal yang sudah ada (lihat daftar "SOAL INI SUDAH ADA").`),
 
   // Bulatan 2 (statis): SATU dialog + SATU cerita pendek dari kata-kata unit ini, seperti bulatan percakapan & cerita di Beginner.
-  storyDialog: `Buat SATU dialog 2 orang (A & B, 4-6 baris, tokoh TANPA nama) DAN SATU cerita pendek (3-4 kalimat, tokoh TANPA nama) yang
+  storyDialog: `Buat SATU dialog 2 orang (A & B, 6-8 baris, tokoh TANPA nama, ada alur/masalah & penyelesaian) DAN SATU cerita pendek (5-6 kalimat majemuk, tokoh TANPA nama) yang
 merangkai kosakata di atas (keduanya satu topik, situasi nyata). Dari keduanya buat 13-16 soal TOTAL:
  - 3 dialogue_complete (dialogueLines SAMA PERSIS di tiga soal itu; baris yang dikosongkan "blank": true BEDA-BEDA)
  - 3 reading_comprehension tentang CERITA (passageText SAMA PERSIS; pertanyaan beda: apa/siapa/kenapa/kapan-di mana)
@@ -782,7 +798,7 @@ merangkai kosakata di atas (keduanya satu topik, situasi nyata). Dari keduanya b
   carryover: MIXED_SHAPE("10-13", 4, 2, ` - Ini bulatan LATIHAN KONSEP dari unit-unit SEBELUMNYA. Kosakata di daftar berasal dari unit lain (bukan unit topik ini).
    Sebar kata secara merata; buat kalimat BARU yang menggabungkan kata dari unit yang berbeda bila bisa; jangan menyalin soal lama.`),
 
-  story: `Buat SATU cerita pendek (3-4 kalimat Levantine, tokoh TANPA nama bila bisa) yang merangkai kosakata di atas.
+  story: `Buat SATU cerita pendek (5-6 kalimat Levantine majemuk, tokoh TANPA nama bila bisa) yang merangkai kosakata di atas.
 Dari cerita itu buat 8-13 soal TOTAL:
  - 3 reading_comprehension (3 opsi; variasikan sudut: apa/siapa/kenapa/kapan-di mana)
  - 3 word_order dari kalimat-kalimat CERITA itu: 1 varian (A), 1 varian (B), 1 varian suara (C atau D)
@@ -980,8 +996,8 @@ const stripHarakat = (s) => (s || "").replace(/[\u064B-\u065F\u0670]/g, "");
 
 async function proposeTopicWords(topicName, hint, avoidWords, ask) {
   const prompt = `Topik: "${topicName}" — ${hint}.
-Level INTERMEDIATE, Bahasa Arab Levantine DIALEK YORDANIA (ammiyah yang dipakai sehari-hari di Yordania/Amman; BUKAN Fusha, BUKAN dialek Mesir/Teluk/Maghrib).
-Buatkan ${ask} kata atau ungkapan pendek (1-3 kata) yang paling berguna untuk topik ini dan BELUM ada di daftar berikut:
+Level INTERMEDIATE setara CEFR B2–C1 (kata/ungkapan yang dipelajari penutur tingkat lanjut: abstrak, idiomatis, kolokasi), Bahasa Arab Levantine DIALEK YORDANIA (ammiyah yang dipakai sehari-hari di Yordania/Amman; BUKAN Fusha, BUKAN dialek Mesir/Teluk/Maghrib).
+Buatkan ${ask} kata atau ungkapan (1-4 kata; utamakan yang bernuansa B2–C1: kata kerja turunan, kata sifat abstrak, kolokasi, idiom, penanda wacana — hindari kata dasar A1–A2 seperti warna/angka/anggota keluarga) yang paling berguna untuk topik ini dan BELUM ada di daftar berikut:
 ${avoidWords.slice(0, 120).join("، ")}
 
 ATURAN:
