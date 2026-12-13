@@ -1,0 +1,1852 @@
+[
+  {
+    "kata_arab": "لو",
+    "latin": "law",
+    "arti": "kalau/seandainya"
+  },
+  {
+    "kata_arab": "كان",
+    "latin": "kaan",
+    "arti": "ada/menjadi pada masa lampau"
+  },
+  {
+    "kata_arab": "إذا",
+    "latin": "iza",
+    "arti": "jika"
+  },
+  {
+    "kata_arab": "ضلّت",
+    "latin": "dallet",
+    "arti": "tetap"
+  },
+  {
+    "kata_arab": "عنا",
+    "latin": "'anna",
+    "arti": "kami punya/di tempat kami"
+  },
+  {
+    "kata_arab": "لأنّو",
+    "latin": "la'anno",
+    "arti": "karena"
+  },
+  {
+    "kata_arab": "الزبون",
+    "latin": "iz-zaboon",
+    "arti": "pelanggan"
+  },
+  {
+    "kata_arab": "دايماً",
+    "latin": "daayman",
+    "arti": "selalu"
+  },
+  {
+    "kata_arab": "هاي",
+    "latin": "haay",
+    "arti": "ini"
+  },
+  {
+    "kata_arab": "بس",
+    "latin": "bas",
+    "arti": "tetapi"
+  },
+  {
+    "kata_arab": "المحل",
+    "latin": "il-mahall",
+    "arti": "toko"
+  },
+  {
+    "kata_arab": "لما",
+    "latin": "lamma",
+    "arti": "ketika"
+  },
+  {
+    "kata_arab": "المستودع",
+    "latin": "il-mustawda'",
+    "arti": "gudang"
+  },
+  {
+    "kata_arab": "البضاعة",
+    "latin": "il-bdaa'a",
+    "arti": "barang dagangan"
+  },
+  {
+    "kata_arab": "بكرا",
+    "latin": "bukra",
+    "arti": "besok"
+  },
+  {
+    "kata_arab": "تأخر",
+    "latin": "ta'akhkhar",
+    "arti": "terlambat"
+  },
+  {
+    "kata_arab": "ليش",
+    "latin": "leesh",
+    "arti": "kenapa"
+  },
+  {
+    "kata_arab": "نوقف",
+    "latin": "nwaqqef",
+    "arti": "kami menghentikan"
+  },
+  {
+    "kata_arab": "بده",
+    "latin": "biddo",
+    "arti": "dia ingin"
+  },
+  {
+    "kata_arab": "مش",
+    "latin": "mish",
+    "arti": "tidak"
+  },
+  {
+    "kata_arab": "محلية",
+    "latin": "maHalliyyeh",
+    "arti": "lokal"
+  },
+  {
+    "kata_arab": "هلق",
+    "latin": "halla’",
+    "arti": "sekarang"
+  },
+  {
+    "kata_arab": "ممكن",
+    "latin": "mumkin",
+    "arti": "mungkin"
+  },
+  {
+    "kata_arab": "برأيي",
+    "latin": "bira’yi",
+    "arti": "menurut saya"
+  },
+  {
+    "kata_arab": "لسا",
+    "latin": "lissa",
+    "arti": "masih"
+  },
+  {
+    "kata_arab": "قلّ",
+    "latin": "’all",
+    "arti": "menurun"
+  },
+  {
+    "kata_arab": "ببيوتهم",
+    "latin": "bbyuuthum",
+    "arti": "di rumah mereka"
+  },
+  {
+    "kata_arab": "بدي",
+    "latin": "biddi",
+    "arti": "saya mau"
+  },
+  {
+    "kata_arab": "بندورة",
+    "latin": "banduura",
+    "arti": "tomat"
+  },
+  {
+    "kata_arab": "العروض",
+    "latin": "il-‘uruuD",
+    "arti": "penawaran promosi"
+  },
+  {
+    "kata_arab": "هالمرة",
+    "latin": "hal-marra",
+    "arti": "kali ini"
+  },
+  {
+    "kata_arab": "وقفوا",
+    "latin": "waqqafu",
+    "arti": "mereka menghentikan"
+  },
+  {
+    "kata_arab": "بدها",
+    "latin": "bidha",
+    "arti": "membutuhkan"
+  },
+  {
+    "kata_arab": "كبير",
+    "latin": "kbiir",
+    "arti": "besar"
+  },
+  {
+    "kata_arab": "بعض",
+    "latin": "ba'd",
+    "arti": "sebagian"
+  },
+  {
+    "kata_arab": "المحلات",
+    "latin": "il-maHallaat",
+    "arti": "toko-toko"
+  },
+  {
+    "kata_arab": "لمّا",
+    "latin": "lamma",
+    "arti": "ketika"
+  },
+  {
+    "kata_arab": "ما",
+    "latin": "ma",
+    "arti": "tidak"
+  },
+  {
+    "kata_arab": "هالمبلغ",
+    "latin": "hal-mablagh",
+    "arti": "jumlah uang ini"
+  },
+  {
+    "kata_arab": "بالعروض",
+    "latin": "bil-'uruuD",
+    "arti": "dengan penawaran"
+  },
+  {
+    "kata_arab": "الناس",
+    "latin": "in-naas",
+    "arti": "orang-orang"
+  },
+  {
+    "kata_arab": "وين",
+    "latin": "ween",
+    "arti": "di mana"
+  },
+  {
+    "kata_arab": "شغلك",
+    "latin": "shughlak",
+    "arti": "karyamu"
+  },
+  {
+    "kata_arab": "كانوا",
+    "latin": "kaanu",
+    "arti": "mereka dahulu"
+  },
+  {
+    "kata_arab": "بكل",
+    "latin": "bikill",
+    "arti": "di setiap"
+  },
+  {
+    "kata_arab": "حتى",
+    "latin": "hatta",
+    "arti": "bahkan"
+  },
+  {
+    "kata_arab": "على",
+    "latin": "ala",
+    "arti": "atas/untuk"
+  },
+  {
+    "kata_arab": "نزلت",
+    "latin": "nizlit",
+    "arti": "turun"
+  },
+  {
+    "kata_arab": "رح",
+    "latin": "rah",
+    "arti": "akan"
+  },
+  {
+    "kata_arab": "من",
+    "latin": "min",
+    "arti": "sejak/dari"
+  },
+  {
+    "kata_arab": "الشتوية",
+    "latin": "ish-shitawiyye",
+    "arti": "musim dingin"
+  },
+  {
+    "kata_arab": "لآخر",
+    "latin": "laa'khir",
+    "arti": "sampai akhir"
+  },
+  {
+    "kata_arab": "الشهر",
+    "latin": "ish-shahr",
+    "arti": "bulan"
+  },
+  {
+    "kata_arab": "علبة",
+    "latin": "ilbe",
+    "arti": "sekotak"
+  },
+  {
+    "kata_arab": "مكسرات",
+    "latin": "mkassaraat",
+    "arti": "kacang-kacangan"
+  },
+  {
+    "kata_arab": "قليل",
+    "latin": "aliil",
+    "arti": "sedikit"
+  },
+  {
+    "kata_arab": "فبلّشوا",
+    "latin": "fballashu",
+    "arti": "jadi mereka memulai"
+  },
+  {
+    "kata_arab": "صغير",
+    "latin": "zghiir",
+    "arti": "kecil"
+  },
+  {
+    "kata_arab": "بعدها",
+    "latin": "ba'deha",
+    "arti": "setelah itu"
+  },
+  {
+    "kata_arab": "زاد",
+    "latin": "zaad",
+    "arti": "meningkat"
+  },
+  {
+    "kata_arab": "فكبروا",
+    "latin": "fkabbaru",
+    "arti": "jadi mereka memperbesar"
+  },
+  {
+    "kata_arab": "شو",
+    "latin": "shuu",
+    "arti": "apa"
+  },
+  {
+    "kata_arab": "الحليب",
+    "latin": "il-haliib",
+    "arti": "susu"
+  },
+  {
+    "kata_arab": "كمان",
+    "latin": "kamaan",
+    "arti": "juga"
+  },
+  {
+    "kata_arab": "اللبنة",
+    "latin": "il-labaneh",
+    "arti": "labneh"
+  },
+  {
+    "kata_arab": "كتب",
+    "latin": "kutub",
+    "arti": "buku-buku"
+  },
+  {
+    "kata_arab": "المعرض",
+    "latin": "il-ma'rad",
+    "arti": "pameran"
+  },
+  {
+    "kata_arab": "عمان",
+    "latin": "'ammaan",
+    "arti": "Amman"
+  },
+  {
+    "kata_arab": "بديل",
+    "latin": "badiil",
+    "arti": "alternatif"
+  },
+  {
+    "kata_arab": "وقت",
+    "latin": "wa't",
+    "arti": "waktu"
+  },
+  {
+    "kata_arab": "الطلبات",
+    "latin": "it-talabaat",
+    "arti": "pesanan"
+  },
+  {
+    "kata_arab": "مطاعم",
+    "latin": "mataa'im",
+    "arti": "restoran-restoran"
+  },
+  {
+    "kata_arab": "الحي",
+    "latin": "il-hayy",
+    "arti": "lingkungan"
+  },
+  {
+    "kata_arab": "التوصيل",
+    "latin": "it-tawsiil",
+    "arti": "pengantaran"
+  },
+  {
+    "kata_arab": "الطلب",
+    "latin": "it-talab",
+    "arti": "pesanan"
+  },
+  {
+    "kata_arab": "فلوس",
+    "latin": "fluus",
+    "arti": "uang"
+  },
+  {
+    "kata_arab": "صاحب المحل",
+    "latin": "saahib il-mahall",
+    "arti": "pemilik toko"
+  },
+  {
+    "kata_arab": "الفيديوهات",
+    "latin": "il-vidyohaat",
+    "arti": "video-video"
+  },
+  {
+    "kata_arab": "اليوتيوب",
+    "latin": "il-yuutiub",
+    "arti": "YouTube"
+  },
+  {
+    "kata_arab": "السوق",
+    "latin": "is-suuq",
+    "arti": "pasar"
+  },
+  {
+    "kata_arab": "مناسب",
+    "latin": "mnaasib",
+    "arti": "sesuai"
+  },
+  {
+    "kata_arab": "الطرفين",
+    "latin": "it-tarafeen",
+    "arti": "kedua pihak"
+  },
+  {
+    "kata_arab": "الأسعار",
+    "latin": "il-as'aar",
+    "arti": "harga-harga"
+  },
+  {
+    "kata_arab": "مع إنو",
+    "latin": "maʿ enno",
+    "arti": "meskipun"
+  },
+  {
+    "kata_arab": "عشان",
+    "latin": "ʿashan",
+    "arti": "karena"
+  },
+  {
+    "kata_arab": "قبل ما",
+    "latin": "abel ma",
+    "arti": "sebelum"
+  },
+  {
+    "kata_arab": "نتفق",
+    "latin": "nittifeʾ",
+    "arti": "kita sepakat"
+  },
+  {
+    "kata_arab": "الظاهر",
+    "latin": "iz-zaaher",
+    "arti": "tampaknya"
+  },
+  {
+    "kata_arab": "من زمان",
+    "latin": "min zamaan",
+    "arti": "sejak lama"
+  },
+  {
+    "kata_arab": "بصراحة",
+    "latin": "bisaraaha",
+    "arti": "terus terang"
+  },
+  {
+    "kata_arab": "بعد ما",
+    "latin": "baʿd ma",
+    "arti": "setelah"
+  },
+  {
+    "kata_arab": "نفتح",
+    "latin": "niftah",
+    "arti": "kita membuka"
+  },
+  {
+    "kata_arab": "هدية",
+    "latin": "hadiyye",
+    "arti": "hadiah"
+  },
+  {
+    "kata_arab": "تدفع",
+    "latin": "tidfaʿ",
+    "arti": "membayar"
+  },
+  {
+    "kata_arab": "سألت",
+    "latin": "saʾalt",
+    "arti": "saya bertanya"
+  },
+  {
+    "kata_arab": "حكولي",
+    "latin": "hakouli",
+    "arti": "mereka memberi tahu saya"
+  },
+  {
+    "kata_arab": "تقرروا",
+    "latin": "tʾarriru",
+    "arti": "kalian memutuskan"
+  },
+  {
+    "kata_arab": "خصم",
+    "latin": "khasem",
+    "arti": "diskon"
+  },
+  {
+    "kata_arab": "طلبية",
+    "latin": "talabiyye",
+    "arti": "pesanan"
+  },
+  {
+    "kata_arab": "كل يوم",
+    "latin": "kill yom",
+    "arti": "setiap hari"
+  },
+  {
+    "kata_arab": "شغلات",
+    "latin": "shaghlaat",
+    "arti": "barang-barang"
+  },
+  {
+    "kata_arab": "ثانية",
+    "latin": "taanye",
+    "arti": "lain"
+  },
+  {
+    "kata_arab": "مواد",
+    "latin": "mawaad",
+    "arti": "bahan-bahan"
+  },
+  {
+    "kata_arab": "حي",
+    "latin": "hayy",
+    "arti": "lingkungan"
+  },
+  {
+    "kata_arab": "بالمنطقة",
+    "latin": "bil-mintaʾa",
+    "arti": "di kawasan itu"
+  },
+  {
+    "kata_arab": "نعطي",
+    "latin": "ne'ti",
+    "arti": "kita memberikan"
+  },
+  {
+    "kata_arab": "صار",
+    "latin": "saar",
+    "arti": "menjadi"
+  },
+  {
+    "kata_arab": "عملنا",
+    "latin": "amilna",
+    "arti": "kami melakukan"
+  },
+  {
+    "kata_arab": "فيكم",
+    "latin": "fiikum",
+    "arti": "kalian bisa"
+  },
+  {
+    "kata_arab": "اللي",
+    "latin": "illi",
+    "arti": "yang"
+  },
+  {
+    "kata_arab": "نعمل",
+    "latin": "na'mal",
+    "arti": "kita melakukan"
+  },
+  {
+    "kata_arab": "دورنا",
+    "latin": "dawwarna",
+    "arti": "kami mencari"
+  },
+  {
+    "kata_arab": "سريع",
+    "latin": "sarii'",
+    "arti": "cepat"
+  },
+  {
+    "kata_arab": "صاحب",
+    "latin": "saaheb",
+    "arti": "pemilik"
+  },
+  {
+    "kata_arab": "خفّضوا",
+    "latin": "khaffadu",
+    "arti": "mereka menurunkan"
+  },
+  {
+    "kata_arab": "وصلتنا",
+    "latin": "wislatna",
+    "arti": "sampai kepada kami"
+  },
+  {
+    "kata_arab": "بتتأثر",
+    "latin": "btit'aththar",
+    "arti": "terdampak"
+  },
+  {
+    "kata_arab": "استمر",
+    "latin": "istamarr",
+    "arti": "berlanjut"
+  },
+  {
+    "kata_arab": "بفكر",
+    "latin": "bfakkir",
+    "arti": "saya berpikir"
+  },
+  {
+    "kata_arab": "دورت",
+    "latin": "dawwart",
+    "arti": "saya mencari"
+  },
+  {
+    "kata_arab": "لقيته",
+    "latin": "laqeetu",
+    "arti": "saya menemukannya"
+  },
+  {
+    "kata_arab": "اتفقنا",
+    "latin": "ittafaqna",
+    "arti": "kami sepakat"
+  },
+  {
+    "kata_arab": "بالعكس",
+    "latin": "bil-'aks",
+    "arti": "sebaliknya"
+  },
+  {
+    "kata_arab": "اكتشفنا",
+    "latin": "iktashafna",
+    "arti": "kami menemukan"
+  },
+  {
+    "kata_arab": "ناقص",
+    "latin": "naaqis",
+    "arti": "kurang"
+  },
+  {
+    "kata_arab": "المقاسات",
+    "latin": "il-maqaasaat",
+    "arti": "ukuran-ukuran"
+  },
+  {
+    "kata_arab": "موجودين",
+    "latin": "mawjuudiin",
+    "arti": "ada atau hadir dalam bentuk jamak"
+  },
+  {
+    "kata_arab": "قارنوا",
+    "latin": "qaarinu",
+    "arti": "bandingkan"
+  },
+  {
+    "kata_arab": "بتقلل",
+    "latin": "btqallil",
+    "arti": "mengurangi"
+  },
+  {
+    "kata_arab": "بالعادة",
+    "latin": "bil-'aadeh",
+    "arti": "biasanya"
+  },
+  {
+    "kata_arab": "الكمية",
+    "latin": "il-kamiyyeh",
+    "arti": "jumlah barang"
+  },
+  {
+    "kata_arab": "عادة",
+    "latin": "'aadeh",
+    "arti": "biasanya"
+  },
+  {
+    "kata_arab": "بضل",
+    "latin": "bdall",
+    "arti": "tetap"
+  },
+  {
+    "kata_arab": "واطي",
+    "latin": "waati",
+    "arti": "rendah"
+  },
+  {
+    "kata_arab": "المهرجان",
+    "latin": "il-mahrajaan",
+    "arti": "festival"
+  },
+  {
+    "kata_arab": "الدخول",
+    "latin": "id-dukhoul",
+    "arti": "masuk"
+  },
+  {
+    "kata_arab": "بفضّل",
+    "latin": "bfaddil",
+    "arti": "saya lebih memilih"
+  },
+  {
+    "kata_arab": "واضح",
+    "latin": "waadih",
+    "arti": "terlihat jelas"
+  },
+  {
+    "kata_arab": "في",
+    "latin": "fii",
+    "arti": "ada"
+  },
+  {
+    "kata_arab": "هالأيام",
+    "latin": "hal-ayyaam",
+    "arti": "belakangan ini"
+  },
+  {
+    "kata_arab": "آه",
+    "latin": "aah",
+    "arti": "ya"
+  },
+  {
+    "kata_arab": "عملوا",
+    "latin": "'imlu",
+    "arti": "mereka melakukan"
+  },
+  {
+    "kata_arab": "طلبوها",
+    "latin": "talabuha",
+    "arti": "mereka memesannya"
+  },
+  {
+    "kata_arab": "هيك",
+    "latin": "heek",
+    "arti": "dengan begitu"
+  },
+  {
+    "kata_arab": "حافظوا",
+    "latin": "haafazu",
+    "arti": "mereka menjaga"
+  },
+  {
+    "kata_arab": "صح",
+    "latin": "sah",
+    "arti": "betul"
+  },
+  {
+    "kata_arab": "كانت",
+    "latin": "kaanit",
+    "arti": "tadinya"
+  },
+  {
+    "kata_arab": "صارت",
+    "latin": "saarat",
+    "arti": "menjadi"
+  },
+  {
+    "kata_arab": "طيب",
+    "latin": "tayyib",
+    "arti": "kalau begitu"
+  },
+  {
+    "kata_arab": "أحسن",
+    "latin": "ahsan",
+    "arti": "lebih baik"
+  },
+  {
+    "kata_arab": "وصلنا",
+    "latin": "wiSilna",
+    "arti": "kami mencapai"
+  },
+  {
+    "kata_arab": "مبدئي",
+    "latin": "mabda'i",
+    "arti": "awal"
+  },
+  {
+    "kata_arab": "تسأل",
+    "latin": "tis'al",
+    "arti": "bertanya"
+  },
+  {
+    "kata_arab": "العقد",
+    "latin": "il-'aqd",
+    "arti": "kontrak"
+  },
+  {
+    "kata_arab": "سنة",
+    "latin": "sane",
+    "arti": "tahun"
+  },
+  {
+    "kata_arab": "البنك",
+    "latin": "il-bank",
+    "arti": "bank"
+  },
+  {
+    "kata_arab": "القرض",
+    "latin": "il-qarD",
+    "arti": "pinjaman"
+  },
+  {
+    "kata_arab": "أسبوع",
+    "latin": "usbuu'",
+    "arti": "seminggu"
+  },
+  {
+    "kata_arab": "العرض",
+    "latin": "il-'arD",
+    "arti": "penawaran"
+  },
+  {
+    "kata_arab": "طالبنا",
+    "latin": "Taalabna",
+    "arti": "kami menuntut"
+  },
+  {
+    "kata_arab": "التأخير",
+    "latin": "it-ta'khiir",
+    "arti": "keterlambatan"
+  },
+  {
+    "kata_arab": "المعاملة",
+    "latin": "il-mu'aamale",
+    "arti": "urusan administrasi"
+  },
+  {
+    "kata_arab": "تمشي",
+    "latin": "timshi",
+    "arti": "berjalan"
+  },
+  {
+    "kata_arab": "المواعيد",
+    "latin": "il-mawaa'iid",
+    "arti": "jadwal"
+  },
+  {
+    "kata_arab": "القرار",
+    "latin": "il-qaraar",
+    "arti": "keputusan"
+  },
+  {
+    "kata_arab": "نهائي",
+    "latin": "nihaa'i",
+    "arti": "final"
+  },
+  {
+    "kata_arab": "المحامي",
+    "latin": "il-mHaami",
+    "arti": "pengacara"
+  },
+  {
+    "kata_arab": "الطرف",
+    "latin": "iT-Taraf",
+    "arti": "pihak"
+  },
+  {
+    "kata_arab": "كل",
+    "latin": "kull",
+    "arti": "setiap"
+  },
+  {
+    "kata_arab": "معه",
+    "latin": "ma'o",
+    "arti": "ia membawa atau memiliki"
+  },
+  {
+    "kata_arab": "الشركة",
+    "latin": "ish-shirke",
+    "arti": "perusahaan"
+  },
+  {
+    "kata_arab": "الخطة",
+    "latin": "il-khiTTa",
+    "arti": "rencana"
+  },
+  {
+    "kata_arab": "موافقتهم",
+    "latin": "mwaafaqthum",
+    "arti": "persetujuan mereka"
+  },
+  {
+    "kata_arab": "المالك",
+    "latin": "il-maalik",
+    "arti": "pemilik"
+  },
+  {
+    "kata_arab": "طويلة",
+    "latin": "Tawiile",
+    "arti": "panjang"
+  },
+  {
+    "kata_arab": "أعطونا",
+    "latin": "a'Tuuna",
+    "arti": "mereka memberi kami"
+  },
+  {
+    "kata_arab": "نرد",
+    "latin": "nrudd",
+    "arti": "kami menjawab"
+  },
+  {
+    "kata_arab": "نسأل",
+    "latin": "nis'al",
+    "arti": "kita bertanya"
+  },
+  {
+    "kata_arab": "عملت",
+    "latin": "'imilt",
+    "arti": "aku membuat"
+  },
+  {
+    "kata_arab": "يخلص",
+    "latin": "ykhalliS",
+    "arti": "menyelesaikan"
+  },
+  {
+    "kata_arab": "محتاجين",
+    "latin": "miHtaajiin",
+    "arti": "kami perlu"
+  },
+  {
+    "kata_arab": "نمشي",
+    "latin": "nmashshi",
+    "arti": "memproses"
+  },
+  {
+    "kata_arab": "المستأجر",
+    "latin": "il-mista'jir",
+    "arti": "penyewa"
+  },
+  {
+    "kata_arab": "نصحنا",
+    "latin": "naSaHna",
+    "arti": "menasihati kami"
+  },
+  {
+    "kata_arab": "نقدم",
+    "latin": "nqaddim",
+    "arti": "memberikan"
+  },
+  {
+    "kata_arab": "يلتزم",
+    "latin": "yiltazim",
+    "arti": "dia berkomitmen"
+  },
+  {
+    "kata_arab": "تلتزم",
+    "latin": "tiltazim",
+    "arti": "dia perempuan berkomitmen"
+  },
+  {
+    "kata_arab": "الوقت",
+    "latin": "il-waqt",
+    "arti": "waktu"
+  },
+  {
+    "kata_arab": "أخدت",
+    "latin": "akhadt",
+    "arti": "aku mengambil atau menerima"
+  },
+  {
+    "kata_arab": "نوقع",
+    "latin": "nwaqqi'",
+    "arti": "kami menandatangani"
+  },
+  {
+    "kata_arab": "استقلت",
+    "latin": "istaqalt",
+    "arti": "saya mengundurkan diri"
+  },
+  {
+    "kata_arab": "خلصت",
+    "latin": "khilSit",
+    "arti": "berakhir"
+  },
+  {
+    "kata_arab": "الأطراف",
+    "latin": "il-aTraaf",
+    "arti": "pihak-pihak"
+  },
+  {
+    "kata_arab": "الشخص",
+    "latin": "ish-shakhs",
+    "arti": "orang"
+  },
+  {
+    "kata_arab": "لقى",
+    "latin": "la'a",
+    "arti": "menemukan"
+  },
+  {
+    "kata_arab": "متأكد",
+    "latin": "mit'akkid",
+    "arti": "yakin"
+  },
+  {
+    "kata_arab": "عرض",
+    "latin": "ʿarḍ",
+    "arti": "penawaran"
+  },
+  {
+    "kata_arab": "تنجح",
+    "latin": "tinjaḥ",
+    "arti": "berhasil"
+  },
+  {
+    "kata_arab": "بنك",
+    "latin": "bank",
+    "arti": "bank"
+  },
+  {
+    "kata_arab": "قرض",
+    "latin": "qarḍ",
+    "arti": "pinjaman"
+  },
+  {
+    "kata_arab": "معاملة",
+    "latin": "muʿaamale",
+    "arti": "urusan administratif"
+  },
+  {
+    "kata_arab": "نخلص",
+    "latin": "nkhalliṣ",
+    "arti": "kami menyelesaikan"
+  },
+  {
+    "kata_arab": "شركة",
+    "latin": "shirke",
+    "arti": "perusahaan"
+  },
+  {
+    "kata_arab": "تمويل",
+    "latin": "tamwiil",
+    "arti": "pendanaan"
+  },
+  {
+    "kata_arab": "نقرأ",
+    "latin": "niqra",
+    "arti": "kami membaca"
+  },
+  {
+    "kata_arab": "عقد",
+    "latin": "ʿaqd",
+    "arti": "kontrak"
+  },
+  {
+    "kata_arab": "ورقة",
+    "latin": "waraqa",
+    "arti": "dokumen"
+  },
+  {
+    "kata_arab": "اتفاق",
+    "latin": "ittifaaq",
+    "arti": "kesepakatan"
+  },
+  {
+    "kata_arab": "وعد",
+    "latin": "waʿd",
+    "arti": "janji"
+  },
+  {
+    "kata_arab": "إيجار",
+    "latin": "iijaar",
+    "arti": "sewa"
+  },
+  {
+    "kata_arab": "تأخير",
+    "latin": "taʾkhiir",
+    "arti": "keterlambatan"
+  },
+  {
+    "kata_arab": "مصاري",
+    "latin": "maṣaari",
+    "arti": "uang"
+  },
+  {
+    "kata_arab": "أرجع",
+    "latin": "arajjiʿ",
+    "arti": "saya mengembalikan"
+  },
+  {
+    "kata_arab": "راجع",
+    "latin": "raajaʿ",
+    "arti": "memeriksa"
+  },
+  {
+    "kata_arab": "الاتفاق",
+    "latin": "il-ittifaaq",
+    "arti": "kesepakatan"
+  },
+  {
+    "kata_arab": "التوقيع",
+    "latin": "it-tawqiiʿ",
+    "arti": "penandatanganan"
+  },
+  {
+    "kata_arab": "الاشتراك",
+    "latin": "il-ishtiraak",
+    "arti": "langganan"
+  },
+  {
+    "kata_arab": "تلغي",
+    "latin": "tilghi",
+    "arti": "membatalkan"
+  },
+  {
+    "kata_arab": "تترك",
+    "latin": "titruk",
+    "arti": "meninggalkan"
+  },
+  {
+    "kata_arab": "الشغل",
+    "latin": "ish-shughl",
+    "arti": "pekerjaan"
+  },
+  {
+    "kata_arab": "الورقة",
+    "latin": "il-waraqa",
+    "arti": "dokumen"
+  },
+  {
+    "kata_arab": "وقع",
+    "latin": "waqqiʿ",
+    "arti": "tandatangani"
+  },
+  {
+    "kata_arab": "غلط",
+    "latin": "ghalaT",
+    "arti": "kesalahan"
+  },
+  {
+    "kata_arab": "توقيع",
+    "latin": "tawqiiʿ",
+    "arti": "penandatanganan"
+  },
+  {
+    "kata_arab": "المسؤول",
+    "latin": "il-masʾuul",
+    "arti": "penanggung jawab"
+  },
+  {
+    "kata_arab": "المدير",
+    "latin": "il-mudiir",
+    "arti": "manajer"
+  },
+  {
+    "kata_arab": "الفريق",
+    "latin": "il-fariiʾ",
+    "arti": "tim"
+  },
+  {
+    "kata_arab": "الوعود",
+    "latin": "il-wuʿuud",
+    "arti": "janji-janji"
+  },
+  {
+    "kata_arab": "تنفيذ",
+    "latin": "tanfiidh",
+    "arti": "pelaksanaan"
+  },
+  {
+    "kata_arab": "شهور",
+    "latin": "shhuur",
+    "arti": "bulan-bulan"
+  },
+  {
+    "kata_arab": "الموافقة",
+    "latin": "il-muwaafaqa",
+    "arti": "persetujuan"
+  },
+  {
+    "kata_arab": "الحقوق",
+    "latin": "il-Huquuq",
+    "arti": "hak-hak"
+  },
+  {
+    "kata_arab": "تقييم",
+    "latin": "taqyiim",
+    "arti": "evaluasi"
+  },
+  {
+    "kata_arab": "سنتين",
+    "latin": "sanateen",
+    "arti": "dua tahun"
+  },
+  {
+    "kata_arab": "حطوا",
+    "latin": "HaTTu",
+    "arti": "mereka memasang"
+  },
+  {
+    "kata_arab": "نكمل",
+    "latin": "nkammil",
+    "arti": "kami melanjutkan"
+  },
+  {
+    "kata_arab": "رد",
+    "latin": "radd",
+    "arti": "menjawab"
+  },
+  {
+    "kata_arab": "بيقرر",
+    "latin": "biqarrir",
+    "arti": "memutuskan"
+  },
+  {
+    "kata_arab": "تنفذ",
+    "latin": "tn'affadh",
+    "arti": "dilaksanakan"
+  },
+  {
+    "kata_arab": "التسليم",
+    "latin": "it-tasliim",
+    "arti": "penyerahan"
+  },
+  {
+    "kata_arab": "نعدل",
+    "latin": "nʿaddil",
+    "arti": "kami mengubah"
+  },
+  {
+    "kata_arab": "الطباعة",
+    "latin": "iT-Tibaaʿa",
+    "arti": "pencetakan"
+  },
+  {
+    "kata_arab": "يلغوا",
+    "latin": "yilghu",
+    "arti": "membatalkan"
+  },
+  {
+    "kata_arab": "حقوقنا",
+    "latin": "Hquuqna",
+    "arti": "hak-hak kami"
+  },
+  {
+    "kata_arab": "مشكلة",
+    "latin": "mushkile",
+    "arti": "masalah"
+  },
+  {
+    "kata_arab": "اقتراح",
+    "latin": "iqtiraaH",
+    "arti": "usulan"
+  },
+  {
+    "kata_arab": "قرار",
+    "latin": "qaraar",
+    "arti": "keputusan"
+  },
+  {
+    "kata_arab": "سبب",
+    "latin": "sabab",
+    "arti": "alasan"
+  },
+  {
+    "kata_arab": "موظف",
+    "latin": "mwaZZaf",
+    "arti": "pegawai"
+  },
+  {
+    "kata_arab": "يوقع",
+    "latin": "yiwaqqeʿ",
+    "arti": "menandatangani"
+  },
+  {
+    "kata_arab": "رفض",
+    "latin": "rafaD",
+    "arti": "menolak"
+  },
+  {
+    "kata_arab": "خلاف",
+    "latin": "khilaaf",
+    "arti": "perselisihan"
+  },
+  {
+    "kata_arab": "رجع",
+    "latin": "rajaʿ",
+    "arti": "kembali"
+  },
+  {
+    "kata_arab": "ملاحظة",
+    "latin": "mulaaHaZa",
+    "arti": "catatan"
+  },
+  {
+    "kata_arab": "حق",
+    "latin": "Haqq",
+    "arti": "hak"
+  },
+  {
+    "kata_arab": "بعت",
+    "latin": "baʿat",
+    "arti": "mengirim"
+  },
+  {
+    "kata_arab": "ملف",
+    "latin": "malaf",
+    "arti": "berkas"
+  },
+  {
+    "kata_arab": "اشتراك",
+    "latin": "ishtiraak",
+    "arti": "langganan"
+  },
+  {
+    "kata_arab": "يلغي",
+    "latin": "yilghi",
+    "arti": "membatalkan"
+  },
+  {
+    "kata_arab": "وعود",
+    "latin": "wʿuud",
+    "arti": "janji-janji"
+  },
+  {
+    "kata_arab": "تغير",
+    "latin": "tghayyar",
+    "arti": "berubah"
+  },
+  {
+    "kata_arab": "شغل",
+    "latin": "shughl",
+    "arti": "pekerjaan"
+  },
+  {
+    "kata_arab": "ترك",
+    "latin": "tarak",
+    "arti": "meninggalkan"
+  },
+  {
+    "kata_arab": "مزور",
+    "latin": "mzawwar",
+    "arti": "palsu"
+  },
+  {
+    "kata_arab": "تسليم",
+    "latin": "tasliim",
+    "arti": "penyerahan"
+  },
+  {
+    "kata_arab": "نراجع",
+    "latin": "nraajiʿ",
+    "arti": "kita meninjau"
+  },
+  {
+    "kata_arab": "الموظف",
+    "latin": "il-muwaẓẓaf",
+    "arti": "pegawai"
+  },
+  {
+    "kata_arab": "واضحة",
+    "latin": "waaḍḥa",
+    "arti": "jelas"
+  },
+  {
+    "kata_arab": "توضيح",
+    "latin": "tawḍiiḥ",
+    "arti": "penjelasan"
+  },
+  {
+    "kata_arab": "خلّى",
+    "latin": "khalla",
+    "arti": "membiarkan atau menaruh"
+  },
+  {
+    "kata_arab": "لقينا",
+    "latin": "la'eena",
+    "arti": "kami menemukan"
+  },
+  {
+    "kata_arab": "لسه",
+    "latin": "lissa",
+    "arti": "masih"
+  },
+  {
+    "kata_arab": "مع إنّو",
+    "latin": "ma' inno",
+    "arti": "meskipun"
+  },
+  {
+    "kata_arab": "لازم",
+    "latin": "laazim",
+    "arti": "harus"
+  },
+  {
+    "kata_arab": "خلينا",
+    "latin": "khalliina",
+    "arti": "mari kita"
+  },
+  {
+    "kata_arab": "لأنّها",
+    "latin": "la'anha",
+    "arti": "karena benda itu"
+  },
+  {
+    "kata_arab": "ثقة",
+    "latin": "thi'a",
+    "arti": "kepercayaan"
+  },
+  {
+    "kata_arab": "كل ما",
+    "latin": "kill ma",
+    "arti": "setiap kali"
+  },
+  {
+    "kata_arab": "بلاقي",
+    "latin": "balaaqi",
+    "arti": "saya menemukan"
+  },
+  {
+    "kata_arab": "عرضوا",
+    "latin": "araḍu",
+    "arti": "mereka menawarkan"
+  },
+  {
+    "kata_arab": "وافق",
+    "latin": "waafaq",
+    "arti": "dia setuju"
+  },
+  {
+    "kata_arab": "توقعت",
+    "latin": "twaqqa't",
+    "arti": "aku menduga"
+  },
+  {
+    "kata_arab": "بعرف",
+    "latin": "ba'raf",
+    "arti": "aku tahu"
+  },
+  {
+    "kata_arab": "بفتش",
+    "latin": "bfattish",
+    "arti": "aku mencari"
+  },
+  {
+    "kata_arab": "اضطريت",
+    "latin": "idtarreet",
+    "arti": "aku terpaksa"
+  },
+  {
+    "kata_arab": "مصاريف",
+    "latin": "masaariif",
+    "arti": "pengeluaran"
+  },
+  {
+    "kata_arab": "بيغطي",
+    "latin": "bighatti",
+    "arti": "mencakup"
+  },
+  {
+    "kata_arab": "عيلة",
+    "latin": "'eeleh",
+    "arti": "keluarga"
+  },
+  {
+    "kata_arab": "تعويض",
+    "latin": "ta'wiid",
+    "arti": "kompensasi"
+  },
+  {
+    "kata_arab": "يتدين",
+    "latin": "yitdayyan",
+    "arti": "berutang"
+  },
+  {
+    "kata_arab": "إدارة",
+    "latin": "idaara",
+    "arti": "manajemen"
+  },
+  {
+    "kata_arab": "تتحسن",
+    "latin": "tit hassan",
+    "arti": "membaik"
+  },
+  {
+    "kata_arab": "وصل",
+    "latin": "wisil",
+    "arti": "tiba"
+  },
+  {
+    "kata_arab": "حساب",
+    "latin": "hisaab",
+    "arti": "rekening"
+  },
+  {
+    "kata_arab": "حسب",
+    "latin": "hasab",
+    "arti": "menghitung"
+  },
+  {
+    "kata_arab": "شهر",
+    "latin": "shahr",
+    "arti": "bulan"
+  },
+  {
+    "kata_arab": "توقع",
+    "latin": "twaqqa'",
+    "arti": "memperkirakan"
+  },
+  {
+    "kata_arab": "فريق",
+    "latin": "fariiq",
+    "arti": "tim"
+  },
+  {
+    "kata_arab": "يشتغل",
+    "latin": "yishtighil",
+    "arti": "bekerja"
+  },
+  {
+    "kata_arab": "عرف",
+    "latin": "'irif",
+    "arti": "mengetahui"
+  },
+  {
+    "kata_arab": "مشروع",
+    "latin": "mashruu'",
+    "arti": "proyek"
+  },
+  {
+    "kata_arab": "خلص",
+    "latin": "khallas",
+    "arti": "menyelesaikan"
+  },
+  {
+    "kata_arab": "طلب",
+    "latin": "talab",
+    "arti": "meminta"
+  },
+  {
+    "kata_arab": "قرر",
+    "latin": "qarrar",
+    "arti": "memutuskan"
+  },
+  {
+    "kata_arab": "قارن",
+    "latin": "qaaran",
+    "arti": "membandingkan"
+  },
+  {
+    "kata_arab": "عطلة",
+    "latin": "'utleh",
+    "arti": "hari libur"
+  },
+  {
+    "kata_arab": "تفاوض",
+    "latin": "itfaawad",
+    "arti": "bernegosiasi"
+  },
+  {
+    "kata_arab": "نرتب",
+    "latin": "nrattib",
+    "arti": "mengatur"
+  },
+  {
+    "kata_arab": "ضغط",
+    "latin": "daght",
+    "arti": "tekanan"
+  },
+  {
+    "kata_arab": "ساعات",
+    "latin": "saa'aat",
+    "arti": "jam-jam"
+  },
+  {
+    "kata_arab": "دفع",
+    "latin": "dafa'",
+    "arti": "membayar"
+  },
+  {
+    "kata_arab": "يرجع",
+    "latin": "yirajja'",
+    "arti": "mengembalikan"
+  },
+  {
+    "kata_arab": "استقال",
+    "latin": "istaqaal",
+    "arti": "mengundurkan diri"
+  },
+  {
+    "kata_arab": "يغطي",
+    "latin": "yghatti",
+    "arti": "menanggung"
+  },
+  {
+    "kata_arab": "علاج",
+    "latin": "'ilaaj",
+    "arti": "pengobatan"
+  },
+  {
+    "kata_arab": "خفف",
+    "latin": "khaffaf",
+    "arti": "mengurangi"
+  },
+  {
+    "kata_arab": "حسبت",
+    "latin": "hasabt",
+    "arti": "saya menghitung"
+  },
+  {
+    "kata_arab": "بكفي",
+    "latin": "bikaffi",
+    "arti": "cukup"
+  },
+  {
+    "kata_arab": "طلبت",
+    "latin": "talabt",
+    "arti": "saya meminta"
+  },
+  {
+    "kata_arab": "بتتوزع",
+    "latin": "btitwazza'",
+    "arti": "dibagikan"
+  },
+  {
+    "kata_arab": "بالتساوي",
+    "latin": "bittasaawi",
+    "arti": "secara merata"
+  },
+  {
+    "kata_arab": "تأكد",
+    "latin": "t'akkad",
+    "arti": "pastikan"
+  },
+  {
+    "kata_arab": "محسوبة",
+    "latin": "mahsubeh",
+    "arti": "sudah dihitung"
+  },
+  {
+    "kata_arab": "بنراجع",
+    "latin": "bnraaji'",
+    "arti": "kami meninjau"
+  },
+  {
+    "kata_arab": "الإيجار",
+    "latin": "il-ijaar",
+    "arti": "sewa"
+  },
+  {
+    "kata_arab": "محتاج",
+    "latin": "mihtaaj",
+    "arti": "membutuhkan"
+  },
+  {
+    "kata_arab": "أرجعها",
+    "latin": "arja'ha",
+    "arti": "mengembalikannya"
+  },
+  {
+    "kata_arab": "استنى",
+    "latin": "istanna",
+    "arti": "menunggu"
+  },
+  {
+    "kata_arab": "مضمون",
+    "latin": "madmuun",
+    "arti": "terjamin"
+  },
+  {
+    "kata_arab": "بتتغير",
+    "latin": "btitghayyar",
+    "arti": "berubah-ubah"
+  },
+  {
+    "kata_arab": "خففوا",
+    "latin": "khaffafu",
+    "arti": "mereka mengurangi"
+  },
+  {
+    "kata_arab": "الكهربا",
+    "latin": "il-kahraba",
+    "arti": "listrik"
+  },
+  {
+    "kata_arab": "بلشت",
+    "latin": "ballasht",
+    "arti": "aku mulai"
+  },
+  {
+    "kata_arab": "بدون",
+    "latin": "biduun",
+    "arti": "tanpa"
+  },
+  {
+    "kata_arab": "صرنا",
+    "latin": "sirna",
+    "arti": "kami menjadi"
+  },
+  {
+    "kata_arab": "مستعجلين",
+    "latin": "mista'jliin",
+    "arti": "terburu-buru"
+  },
+  {
+    "kata_arab": "أول يومين",
+    "latin": "awwal yomeen",
+    "arti": "dua hari pertama"
+  },
+  {
+    "kata_arab": "فواتير",
+    "latin": "fawaatiir",
+    "arti": "tagihan"
+  },
+  {
+    "kata_arab": "طلب منا",
+    "latin": "talab minna",
+    "arti": "meminta kami"
+  },
+  {
+    "kata_arab": "نقعد",
+    "latin": "ni'ud",
+    "arti": "tetap tinggal"
+  },
+  {
+    "kata_arab": "اشتغلت",
+    "latin": "ishtaghalt",
+    "arti": "aku bekerja"
+  },
+  {
+    "kata_arab": "الأسبوع الماضي",
+    "latin": "il-usbuu' il-maadi",
+    "arti": "minggu lalu"
+  },
+  {
+    "kata_arab": "عندي",
+    "latin": "'indi",
+    "arti": "aku punya"
+  },
+  {
+    "kata_arab": "ما بقدر أستقيل",
+    "latin": "ma baqdar astaqiil",
+    "arti": "aku tidak bisa mengundurkan diri"
+  },
+  {
+    "kata_arab": "بتنحسب",
+    "latin": "bitinhsab",
+    "arti": "dihitung"
+  },
+  {
+    "kata_arab": "سنوات الشغل",
+    "latin": "sanawaat ish-shughul",
+    "arti": "tahun-tahun kerja"
+  },
+  {
+    "kata_arab": "أجار",
+    "latin": "ajaar",
+    "arti": "uang sewa"
+  },
+  {
+    "kata_arab": "معاملة البنك",
+    "latin": "mu'aamalit il-bank",
+    "arti": "urusan administrasi bank"
+  },
+  {
+    "kata_arab": "امبارح",
+    "latin": "imbaarih",
+    "arti": "kemarin"
+  },
+  {
+    "kata_arab": "شامل",
+    "latin": "shaamil",
+    "arti": "mencakup"
+  },
+  {
+    "kata_arab": "أرباح",
+    "latin": "arbaah",
+    "arti": "laba"
+  },
+  {
+    "kata_arab": "مبيعات",
+    "latin": "mabii'aat",
+    "arti": "penjualan"
+  },
+  {
+    "kata_arab": "شهري",
+    "latin": "shahri",
+    "arti": "bulanan"
+  },
+  {
+    "kata_arab": "تأمين",
+    "latin": "ta'miin",
+    "arti": "asuransi"
+  },
+  {
+    "kata_arab": "الشغل القديم",
+    "latin": "ish-shughul il-adiim",
+    "arti": "pekerjaan lama"
+  },
+  {
+    "kata_arab": "استلم",
+    "latin": "istalam",
+    "arti": "menerima"
+  },
+  {
+    "kata_arab": "بلّش",
+    "latin": "ballash",
+    "arti": "mulai"
+  },
+  {
+    "kata_arab": "كل شهر",
+    "latin": "kill shahar",
+    "arti": "setiap bulan"
+  },
+  {
+    "kata_arab": "لاحظ",
+    "latin": "laahaz",
+    "arti": "menyadari"
+  },
+  {
+    "kata_arab": "فاتورة",
+    "latin": "fatuurah",
+    "arti": "tagihan"
+  },
+  {
+    "kata_arab": "بحاول",
+    "latin": "bhaawil",
+    "arti": "aku berusaha"
+  },
+  {
+    "kata_arab": "الحمد لله",
+    "latin": "il-hamdilla",
+    "arti": "syukurlah"
+  },
+  {
+    "kata_arab": "وقّع",
+    "latin": "waqqa'",
+    "arti": "menandatangani"
+  },
+  {
+    "kata_arab": "استراحة",
+    "latin": "istiraaheh",
+    "arti": "waktu istirahat"
+  },
+  {
+    "kata_arab": "متأخر",
+    "latin": "mit'akhkhir",
+    "arti": "terlambat"
+  },
+  {
+    "kata_arab": "قرّر",
+    "latin": "qarrar",
+    "arti": "memutuskan"
+  },
+  {
+    "kata_arab": "منه",
+    "latin": "minno",
+    "arti": "sebagian darinya"
+  },
+  {
+    "kata_arab": "منيحة",
+    "latin": "mniiha",
+    "arti": "bagus atau lumayan"
+  },
+  {
+    "kata_arab": "بتدفع",
+    "latin": "btidfa'",
+    "arti": "membayar"
+  },
+  {
+    "kata_arab": "نص",
+    "latin": "nuss",
+    "arti": "setengah"
+  }
+]

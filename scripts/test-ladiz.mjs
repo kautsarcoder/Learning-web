@@ -12,6 +12,7 @@ const TESTS = [
   { name: "1. kecil (seperti Postman)", body: { messages: [{ role: "user", content: "hi" }], max_tokens: 5 } },
   { name: "2. sedang (temperature + max_tokens 8000)", body: { messages: [{ role: "user", content: "Sebutkan 3 warna dalam Arab Levantine. Balas JSON array." }], max_tokens: 8000, temperature: 0.2 } },
   { name: "3. berat (prompt panjang, jawaban panjang)", body: { messages: [{ role: "user", content: longPrompt }], max_tokens: 8000, temperature: 0.2 } },
+  { name: "4. SANGAT BERAT (jawaban ~5000 token, seperti generate 1 segmen)", body: { messages: [{ role: "user", content: "Buat JSON ARRAY berisi 14 objek soal bahasa Arab Levantine (dialek Yordania) level B2-C1. Tiap objek: {\"id\":n,\"type\":\"fill_blank\",\"kalimat_arab\":\"kalimat 10-12 kata\",\"latin\":\"transliterasi lengkap\",\"arti_indonesia\":\"terjemahan\",\"opsi\":[\"4 pilihan\"],\"jawaban\":0,\"penjelasan\":\"penjelasan tata bahasa 2 kalimat\"}. Balas HANYA JSON array." }], max_tokens: 8000, temperature: 0.2 } },
 ];
 
 for (const t of TESTS) {

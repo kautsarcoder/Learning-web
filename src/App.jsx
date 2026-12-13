@@ -3,6 +3,7 @@ import emailjs from '@emailjs/browser';
 import { createClient } from "@supabase/supabase-js";
 import "./App.css";
 import WordOrderBoard from "./WordOrderBoard";
+import StackExercise, { STACK_TYPES, gradeStack, WordContextHeader } from "./StackExercise";
 import { sfx, SoundToggle, fxCardClass, CountUp, Celebrate } from "./fx";
 import SubjectLanguage, { fetchResumeSummary, Icon, IconTile, Ring, LangSwitch, InstagramLogo, YouTubeLogo } from "./SubjectLanguage";
 
@@ -2792,7 +2793,8 @@ function renderNodeIcon(type, status) {
                 status = exerciseCount > 0 ? "current" : "locked";
                 if (exerciseCount > 0) hasAnyStaticContentSoFar = true;
               }
-              return { id: l.id, type: l.node_type, status, reps: 0, segmentsDone: [] };
+              // [UNLOCK-LOCALHOST] di localhost semua bulatan terbuka (production tidak berubah)
+              return { id: l.id, type: l.node_type, status: isLocalDev() && status === "locked" ? "current" : status, reps: 0, segmentsDone: [] };
             }),
             vocabReview: { status: "available" },
           };
@@ -3400,7 +3402,7 @@ function renderNodeIcon(type, status) {
         )}
 
         {bagianList.map((bagian, bagianIdx) => {
-          const isBagianDone = bagian.progress >= 100;
+          const isBagianDone = bagian.progress >= 100 || isLocalDev(); // [UNLOCK-LOCALHOST]
           const isBagianReviewOpen = bagianReviewIntro && bagianReviewIntro.id === bagian.id;
           const bagianLevel = levelOfBagian(bagian.orderIndex);
           const showLevelHeader = bagianIdx === 0 || levelOfBagian(bagianList[bagianIdx - 1].orderIndex) !== bagianLevel;
@@ -3551,7 +3553,7 @@ function renderNodeIcon(type, status) {
             const ROW = 98, RING = 84, COLW = 300;
             const WAVE = [0, 54, 80, 54, 0, -54, -80, -54];
             const levels = unit.levels;
-            const unitDone = isUnitDone(unit);
+            const unitDone = isUnitDone(unit) || isLocalDev(); // [UNLOCK-LOCALHOST]
             const isVocabReviewOpen = vocabReviewIntro && vocabReviewIntro.unit.id === unit.id;
             const total = levels.length + 1; // + node mahkota "Review Vocabularies" di ujung
             const offAt = (i) => WAVE[i % WAVE.length];
@@ -4238,7 +4240,8 @@ function renderNodeIcon(type, status) {
     review: REVIEW_EXERCISES,
   };
 
-  const CHOICE_TYPES = ["translate_choice", "word_choice", "fill_blank", "listen_choose", "listen_complete", "dialogue_complete", "read_respond", "reading_comprehension"];
+  const DEFERRED_CHOICE_TYPES = ["fill_blank"]; // ketuk kata -> mengisi rumpang; dinilai saat PERIKSA, bukan langsung
+  const CHOICE_TYPES = ["translate_choice", "word_choice", "fill_blank", "listen_choose", "listen_complete", "dialogue_complete", "read_respond", "reading_comprehension", "word_context"];
 
   const [lessonCtx, setLessonCtx] = useState(null); // { bagian, unit, level }
   const [lessonExercises, setLessonExercises] = useState([]);
@@ -4247,10 +4250,15 @@ function renderNodeIcon(type, status) {
   const [lessonIndex, setLessonIndex] = useState(0);
   const [lessonSelected, setLessonSelected] = useState(null);
   const [lessonBuiltWords, setLessonBuiltWords] = useState([]);
+  // [NEARMISS] susunan kata nyaris benar -> banner kuning "Nyaris! Coba lagi." (sekali per soal, tidak dihitung salah)
+  const [lessonNearMiss, setLessonNearMiss] = useState(false);
+  const nearMissUsedRef = useRef(false);
   // Kotak jawaban yang lagi "dipilih" buat ditukar posisinya — null kalau
   // belum ada yang dipilih. Lihat handlePlacedTileClick di bawah.
   const [lessonSelectedTileIdx, setLessonSelectedTileIdx] = useState(null);
   const [lessonTextAnswer, setLessonTextAnswer] = useState("");
+  const [lessonStack, setLessonStack] = useState({ ready: false, value: null }); // soal gaya Duolingo (StackExercise)
+  const [lessonMatchTextMode, setLessonMatchTextMode] = useState(false); // matching suara -> tampil teks
   const [lessonChecked, setLessonChecked] = useState(false);
   const [lessonCorrect, setLessonCorrect] = useState(null);
   const [lessonScore, setLessonScore] = useState(0);
@@ -4312,7 +4320,10 @@ function renderNodeIcon(type, status) {
     setLessonSelected(null);
     setLessonBuiltWords([]);
     setLessonSelectedTileIdx(null); // batal seleksi tukar-posisi tiap pindah soal
+    setLessonNearMiss(false); nearMissUsedRef.current = false;
     setLessonTextAnswer("");
+    setLessonStack({ ready: false, value: null });
+    setLessonMatchTextMode(false);
     setLessonChecked(false);
     setLessonCorrect(null);
     setLessonMatched([]);
@@ -4806,9 +4817,24 @@ function renderNodeIcon(type, status) {
     return out;
   };
 
+  // Isian "Lengkapi kalimat ini": jawaban baru dinilai saat tombol PERIKSA ditekan.
+  const checkDeferredChoice = () => {
+    const ex = currentExercise();
+    const idx = lessonSelected;
+    if (idx === null || lessonChecked) return;
+    const correct = getAcceptedIndices(ex).includes(idx);
+    setLessonChecked(true);
+    setLessonCorrect(correct);
+    sfx.play(correct ? "correct" : "wrong");
+    recordAnswer(ex, correct, ex.content.options?.[idx]?.text ?? String(idx));
+    if (correct) setLessonScore((sc) => sc + 1);
+    else if ((ex._retryCount || 0) < 2) requeueMistake(ex);
+  };
+
   const selectChoice = (idx) => {
     if (lessonChecked) return;
     const ex = currentExercise();
+    if (DEFERRED_CHOICE_TYPES.includes(ex.type)) { setLessonSelected((cur) => (cur === idx ? null : idx)); return; }
     const correct = getAcceptedIndices(ex).includes(idx);
     setLessonSelected(idx);
     setLessonChecked(true);
@@ -4947,6 +4973,20 @@ function renderNodeIcon(type, status) {
       : [ex.content.correctWords];
     const builtJson = JSON.stringify(built);
     const correct = candidates.some((c) => JSON.stringify(c) === builtJson);
+    // [NEARMISS] jarak antar urutan kata (sisip/hapus/ganti 1 kata, atau 2 kata bertukar) <= 1 -> "Nyaris!"
+    if (!correct && !nearMissUsedRef.current) {
+      const wordDist = (a, b) => {
+        const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+        for (let j = 1; j <= b.length; j++) d[0][j] = j;
+        for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+          d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+          if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+        }
+        return d[a.length][b.length];
+      };
+      const close = built.length >= 2 && candidates.some((c) => Array.isArray(c) && c.length >= 3 && wordDist(built, c) <= 1);
+      if (close) { nearMissUsedRef.current = true; setLessonNearMiss(true); sfx.play("tap"); return; }
+    }
     setLessonChecked(true);
     setLessonCorrect(correct);
     sfx.play(correct ? "correct" : "wrong");
@@ -4975,6 +5015,18 @@ function renderNodeIcon(type, status) {
     const severity = correct ? undefined : classifyTextErrorSeverity(userAnswer, correctAnswer);
     recordAnswer(ex, correct, userAnswer, severity);
     if (correct) setLessonScore((sc) => sc + 1);
+    else if ((ex._retryCount || 0) < 2) requeueMistake(ex);
+  };
+
+  // Soal gaya Duolingo (beberapa pertanyaan dalam 1 halaman): benar hanya jika SEMUA bagian benar.
+  const checkStackAnswer = () => {
+    const ex = currentExercise();
+    const g = gradeStack(ex, lessonStack.value);
+    setLessonChecked(true);
+    setLessonCorrect(g.correct);
+    sfx.play(g.correct ? "correct" : "wrong");
+    recordAnswer(ex, g.correct, g.text);
+    if (g.correct) setLessonScore((sc) => sc + 1);
     else if ((ex._retryCount || 0) < 2) requeueMistake(ex);
   };
 
@@ -5012,6 +5064,7 @@ function renderNodeIcon(type, status) {
     if (ex.type === "vocab_intro") return true;
     if (ex.type === "matching_pairs") return lessonMatched.length === ex.content.pairs.length;
     if (lessonChecked) return true;
+    if (STACK_TYPES.includes(ex.type)) return lessonStack.ready;
     if (CHOICE_TYPES.includes(ex.type)) return lessonSelected !== null;
     if (ex.type === "word_order") return lessonBuiltWords.length >= 1;
     if (ex.type === "translate_write" || ex.type === "listen_type") return lessonTextAnswer.trim().length > 0;
@@ -5037,9 +5090,12 @@ function renderNodeIcon(type, status) {
       }
       return;
     }
+    if (lessonNearMiss) { setLessonNearMiss(false); return; }
     if (!lessonChecked) {
       if (ex.type === "word_order") checkBuiltAnswer();
       else if (ex.type === "translate_write" || ex.type === "listen_type") checkTextAnswer();
+      else if (DEFERRED_CHOICE_TYPES.includes(ex.type)) checkDeferredChoice();
+      else if (STACK_TYPES.includes(ex.type)) checkStackAnswer();
       return;
     }
     goNextExerciseOrFinish();
@@ -5092,7 +5148,8 @@ function renderNodeIcon(type, status) {
     }
     const progressPct = (lessonIndex / lessonExercises.length) * 100;
     const isChoice = CHOICE_TYPES.includes(ex.type);
-    const isCheckStyleType = ex.type === "word_order" || ex.type === "translate_write" || ex.type === "listen_type";
+    const isDeferredChoice = DEFERRED_CHOICE_TYPES.includes(ex.type);
+    const isCheckStyleType = isDeferredChoice || ex.type === "word_order" || ex.type === "translate_write" || ex.type === "listen_type" || STACK_TYPES.includes(ex.type);
 
     return (
       <>
@@ -5131,7 +5188,18 @@ function renderNodeIcon(type, status) {
                     bukan cuma nempel di ujung seperti struktur lama. */}
                 <div style={{ ...s.lessonBubbleMain, ...(isMobile ? { fontSize: 19, lineHeight: 1.6 } : null) }} dir="rtl">
                   {ex.content.beforeBlank?.text && renderClickableArabic(ex.content.beforeBlank.text, "before")}
-                  <span style={s.lessonBlank} />
+                  {(() => {
+                    const chosen = lessonSelected !== null ? ex.content.options?.[lessonSelected] : null;
+                    if (!chosen) return <span style={{ ...s.lessonBlank, minWidth: 70 }} />;
+                    const col = lessonChecked ? (lessonCorrect ? "#6bb58a" : "#e58a8a") : "#d9dfdc";
+                    const bg = lessonChecked ? (lessonCorrect ? "#ecf7f0" : "#fdf0ef") : "white";
+                    return (
+                      <span role="button" onClick={() => { if (!lessonChecked) setLessonSelected(null); }}
+                        style={{ display: "inline-block", padding: "0 12px", borderRadius: 10, borderStyle: "solid", borderWidth: "1.5px 1.5px 3px 1.5px", borderColor: col, background: bg, cursor: lessonChecked ? "default" : "pointer", lineHeight: 1.7 }}>
+                        {chosen.text}
+                      </span>
+                    );
+                  })()}
                   {ex.content.afterBlank?.text && renderClickableArabic(ex.content.afterBlank.text, "after")}
                 </div>
                 {ex.content.hasAudio && ex.audioUrl && lessonChecked && (
@@ -5141,6 +5209,14 @@ function renderNodeIcon(type, status) {
                 )}
               </div>
             </div>
+          )}
+
+          {ex.type === "word_context" && (
+            <WordContextHeader content={ex.content} playWord={playWordAudio} />
+          )}
+
+          {STACK_TYPES.includes(ex.type) && (
+            <StackExercise key={`${ex.id}-${ex._retryCount || 0}-${lessonIndex}`} ex={ex} checked={lessonChecked} onChange={setLessonStack} playWord={playWordAudio} />
           )}
 
           {ex.type === "translate_choice" && (
@@ -5309,7 +5385,7 @@ function renderNodeIcon(type, status) {
                   <button
                     key={p.id}
                     disabled={lessonMatched.includes(p.id)}
-                    onClick={() => tapMatchLeft(p.id)}
+                    onClick={() => { if (ex.content.leftAudio && !lessonMatchTextMode) playWordAudio(p.left); tapMatchLeft(p.id); }}
                     className={fxCardClass(lessonMatched.includes(p.id) ? "ok" : lessonMatchFlash?.left === p.id ? "bad" : lessonMatchSel.left === p.id ? "picked" : "idle", lessonMatched.includes(p.id))}
                     style={{
                       ...s.matchCard,
@@ -5317,8 +5393,19 @@ function renderNodeIcon(type, status) {
                       ...(lessonMatchSel.left === p.id ? s.matchCardSelected : {}),
                     }}
                   >
-                    <div style={s.lessonOptionLatin}>{p.leftLatin}</div>
-                    <div dir="rtl">{p.left}</div>
+                    {ex.content.leftAudio && !lessonMatchTextMode ? (
+                      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, minHeight: 28 }} aria-label="Audio">
+                        <span style={{ fontSize: 18 }}>🔊</span>
+                        <svg width="64" height="22" viewBox="0 0 64 22" aria-hidden="true">
+                          {[4, 9, 14, 8, 17, 11, 6, 13, 9, 5].map((h, i) => (<rect key={i} x={i * 6.4 + 1} y={11 - h / 2} width="3" height={h} rx="1.5" fill="#1CB0F6" />))}
+                        </svg>
+                      </div>
+                    ) : (
+                      <>
+                        <div style={s.lessonOptionLatin}>{p.leftLatin}</div>
+                        <div dir="rtl">{p.left}</div>
+                      </>
+                    )}
                   </button>
                 ))}
               </div>
@@ -5345,7 +5432,31 @@ function renderNodeIcon(type, status) {
             </div>
           )}
 
-          {isChoice && (
+          {ex.type === "matching_pairs" && ex.content.leftAudio && !lessonMatchTextMode && (
+            <div style={{ textAlign: "center", marginTop: 14 }}>
+              <button type="button" onClick={() => setLessonMatchTextMode(true)} style={{ background: "none", border: "none", color: "#8a9692", fontWeight: 700, fontSize: 12.5, letterSpacing: 0.4, cursor: "pointer" }}>
+                TAK BISA DENGAR SEKARANG
+              </button>
+            </div>
+          )}
+
+          {isDeferredChoice && (
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center", marginTop: 36 }}>
+              {ex.content.options.map((opt, i) => {
+                const used = lessonSelected === i;
+                return (
+                  <button key={i} type="button" disabled={lessonChecked || used}
+                    onClick={() => { sfx.play("tap"); selectChoice(i); if (opt.text) playWordAudio(opt.text); }}
+                    style={{ minWidth: 72, padding: "8px 18px", borderRadius: 14, borderStyle: "solid", borderWidth: "1.5px 1.5px 3px 1.5px", borderColor: used ? "transparent" : "#e3e9e6", background: used ? "#eef1ef" : "white", color: used ? "transparent" : "#1a2421", cursor: used || lessonChecked ? "default" : "pointer", fontSize: 21 }}>
+                    {opt.latin && <div style={{ ...s.lessonOptionLatin, color: used ? "transparent" : undefined }}>{opt.latin}</div>}
+                    <div dir="rtl">{opt.text}</div>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {isChoice && !isDeferredChoice && (
             <div>
               {ex.content.options.map((opt, i) => {
                 let optStyle = s.lessonOption;
@@ -5404,8 +5515,13 @@ function renderNodeIcon(type, status) {
           })()}
         </div>
 
-        <div style={{ ...s.lessonBottomBar, background: lessonChecked ? (lessonCorrect ? "#eaf7d9" : "#fdeceb") : "white" }}>
+        <div style={{ ...s.lessonBottomBar, background: lessonNearMiss ? "#fff4d6" : lessonChecked ? (lessonCorrect ? "#eaf7d9" : "#fdeceb") : "white" }}>
           <div style={s.lessonBottomInner}>
+            {lessonNearMiss && !lessonChecked && (
+              <div className="ls-feedback ls-feedback-near" role="status" aria-live="polite" style={{ ...s.lessonFeedback, color: "#C98A00" }}>
+                {uiLang === "en" ? "Almost! Try again." : "Nyaris! Coba lagi."}
+              </div>
+            )}
             {lessonChecked && (
               <div className={`ls-feedback ${lessonCorrect ? "ls-feedback-ok" : "ls-feedback-bad"}`} role="status" aria-live="polite" style={{ ...s.lessonFeedback, color: lessonCorrect ? "#58A700" : "#E0555A" }}>
                 <span className="ls-feedback-icon" aria-hidden="true">{lessonCorrect ? "✓" : "✕"}</span>
@@ -5422,7 +5538,7 @@ function renderNodeIcon(type, status) {
               disabled={!isMainButtonEnabled()}
               onClick={handleMainButton}
             >
-              {lessonChecked ? t("btnContinue", uiLang) : (isCheckStyleType ? t("btnCheck", uiLang) : t("btnContinue", uiLang))}
+              {lessonNearMiss ? t("btnContinue", uiLang) : lessonChecked ? t("btnContinue", uiLang) : (isCheckStyleType ? t("btnCheck", uiLang) : t("btnContinue", uiLang))}
             </button>
           </div>
         </div>

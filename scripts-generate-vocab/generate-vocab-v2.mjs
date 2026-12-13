@@ -1105,9 +1105,37 @@ export async function refineExerciseQuality(exercises, nodeType, report = { drop
 // mengembalikan STRING JAWABAN AI SAJA — persis seperti callGemini dulu —
 // supaya kode pemanggil (classifyBatch, curateByTopic, dst) tidak perlu
 // diubah sama sekali.
+// [RETRY] jeda antar-permintaan + backoff panjang untuk gateway yang kadang 503 saat permintaan beruntun.
+let _ladizLastCall = 0;
+const LADIZ_MIN_GAP_MS = 3000;
+const ladizBackoffMs = (attempt) => Math.min(60000, 5000 * 2 ** (attempt - 1)); // 5s, 10s, 20s, 40s, 60s, 60s
+// [STREAM] membaca balasan SSE OpenAI-compatible; mengembalikan { choices:[{message:{content}}] } atau tanda "bukan JSON" supaya di-retry.
+async function readLadizStream(res) {
+  const dec = new TextDecoder();
+  let buf = "", content = "";
+  try {
+    for await (const part of res.body) {
+      buf += dec.decode(part, { stream: true });
+      let i;
+      while ((i = buf.indexOf("\n")) >= 0) {
+        const line = buf.slice(0, i).trim();
+        buf = buf.slice(i + 1);
+        if (!line.startsWith("data:") || line.includes("[DONE]")) continue;
+        let ev; try { ev = JSON.parse(line.slice(5)); } catch { continue; }
+        if (ev.error) return { __invalidJson: true, __status: res.status, __body: "error di tengah stream: " + JSON.stringify(ev.error).slice(0, 150) };
+        content += ev.choices?.[0]?.delta?.content ?? "";
+      }
+    }
+  } catch (e) {
+    return { __invalidJson: true, __status: res.status, __body: "stream terputus: " + (e.code || e.message) };
+  }
+  if (!content) return { __invalidJson: true, __status: res.status, __body: "stream kosong" };
+  return { choices: [{ message: { content } }] };
+}
 export async function callLadiz(prompt, maxTokens, attempt = 1) {
   const model = "ladiz-core";
-  const maxAttempts = 5;
+  const maxAttempts = 7;
+  { const wait = _ladizLastCall + LADIZ_MIN_GAP_MS - Date.now(); if (wait > 0) await sleep(wait); _ladizLastCall = Date.now(); }
   const url = `${process.env.LADIZ_BASE_URL}/chat/completions`;
 
   let res;
@@ -1123,6 +1151,7 @@ export async function callLadiz(prompt, maxTokens, attempt = 1) {
         messages: [{ role: "user", content: prompt }],
         max_tokens: maxTokens,
         temperature: 0.2,
+        stream: true, // [STREAM] cegah putus ±30 detik di gateway untuk jawaban panjang
         // CATATAN: TIDAK pakai response_format: { type: "json_object" }.
         // Spec OpenAI-compatible mewajibkan json_object berupa OBJECT di
         // level teratas, padahal semua prompt di file ini (classifyBatch,
@@ -1140,7 +1169,7 @@ export async function callLadiz(prompt, maxTokens, attempt = 1) {
     // tengah jalan, BUKAN error dari LadizAI. Perlakukan sama seperti
     // "sibuk sementara": retry dengan backoff, bukan langsung menyerah.
     if (attempt < maxAttempts) {
-      const delayMs = 2000 * attempt;
+      const delayMs = ladizBackoffMs(attempt);
       console.warn(`  ⚠ Koneksi jaringan bermasalah (${networkErr.code || networkErr.message}), coba lagi dalam ${delayMs / 1000}s... (percobaan ${attempt}/${maxAttempts})`);
       await sleep(delayMs);
       return callLadiz(prompt, maxTokens, attempt + 1);
@@ -1150,7 +1179,9 @@ export async function callLadiz(prompt, maxTokens, attempt = 1) {
     throw err;
   }
 
-  const json = await res.json().catch(async () => {
+  // [STREAM] kalau balasan berupa event-stream, kumpulkan potongan jawaban jadi 1 string
+  const isSSE = res.ok && (res.headers.get("content-type") || "").includes("text/event-stream");
+  const json = isSSE ? await readLadizStream(res) : await res.json().catch(async () => {
     // Respons bukan JSON (server/proxy kadang balikin halaman HTML pas
     // error/gateway timeout/maintenance) — jangan langsung crash, coba
     // baca sebagai teks buat log, lalu perlakukan seperti "server sibuk".
@@ -1160,7 +1191,7 @@ export async function callLadiz(prompt, maxTokens, attempt = 1) {
 
   if (json.__invalidJson) {
     if (attempt < maxAttempts) {
-      const delayMs = 2000 * attempt;
+      const delayMs = ladizBackoffMs(attempt);
       console.warn(
         `  ⚠ Respons LadizAI bukan JSON (HTTP ${json.__status}, kemungkinan gateway/proxy error) — ` +
         `coba lagi dalam ${delayMs / 1000}s... (percobaan ${attempt}/${maxAttempts})`
@@ -1176,7 +1207,7 @@ export async function callLadiz(prompt, maxTokens, attempt = 1) {
   const isRetryable = res.status === 429 || res.status === 503 || res.status === 502;
 
   if (isRetryable && attempt < maxAttempts) {
-    const delayMs = 2000 * attempt; // 2s, 4s, 6s, 8s...
+    const delayMs = ladizBackoffMs(attempt); // 2s, 4s, 6s, 8s...
     console.warn(`  ⚠ LadizAI sibuk (${res.status}), coba lagi dalam ${delayMs / 1000}s... (percobaan ${attempt}/${maxAttempts})`);
     await sleep(delayMs);
     return callLadiz(prompt, maxTokens, attempt + 1);

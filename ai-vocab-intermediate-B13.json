@@ -308,5 +308,1743 @@
       "arti": "syarat-syarat yang memberatkan / mustahil dipenuhi",
       "contoh_kalimat": "حطوا شروط تعجيزية عشان ما نكمل معهم"
     }
+  ],
+  "Gaji & Keuangan Kerja": [
+    {
+      "kata_arab": "راتب أساسي",
+      "latin": "raatib asaasi",
+      "arti": "gaji pokok",
+      "contoh_kalimat": "الراتب الأساسي عندي منيح بس البدلات قليلة"
+    },
+    {
+      "kata_arab": "راتب صافي",
+      "latin": "raatib saafi",
+      "arti": "gaji bersih",
+      "contoh_kalimat": "قديش بيصفالك راتب صافي آخر الشهر"
+    },
+    {
+      "kata_arab": "راتب إجمالي",
+      "latin": "raatib ijmaali",
+      "arti": "gaji kotor",
+      "contoh_kalimat": "الراتب الإجمالي غير عن اللي بينزل بالحساب"
+    },
+    {
+      "kata_arab": "كشف راتب",
+      "latin": "kashf raatib",
+      "arti": "slip gaji",
+      "contoh_kalimat": "طلبت كشف راتب عشان معاملة البنك"
+    },
+    {
+      "kata_arab": "زيادة سنوية",
+      "latin": "ziyaadeh sanawiyyeh",
+      "arti": "kenaikan gaji tahunan",
+      "contoh_kalimat": "الشركة وعدتنا بزيادة سنوية هالشهر"
+    },
+    {
+      "kata_arab": "علاوة",
+      "latin": "alaaweh",
+      "arti": "tunjangan / kenaikan gaji",
+      "contoh_kalimat": "أخذت علاوة منيحة على أدائي السنة هاي"
+    },
+    {
+      "kata_arab": "مكافأة",
+      "latin": "mukaafa'ah",
+      "arti": "bonus / penghargaan finansial",
+      "contoh_kalimat": "أخذ مكافأة حلوة على تعبه بالمشروع"
+    },
+    {
+      "kata_arab": "بونص",
+      "latin": "boonas",
+      "arti": "bonus",
+      "contoh_kalimat": "البونص السنوي بيعتمد على أرباح الشركة"
+    },
+    {
+      "kata_arab": "بدل مواصلات",
+      "latin": "badal muwaasalaat",
+      "arti": "tunjangan transportasi",
+      "contoh_kalimat": "العقد شامل بدل مواصلات وتأمين صحي"
+    },
+    {
+      "kata_arab": "بدل سكن",
+      "latin": "badal sakan",
+      "arti": "tunjangan tempat tinggal",
+      "contoh_kalimat": "بيعطوا بدل سكن للموظفين اللي من برا"
+    },
+    {
+      "kata_arab": "عمل إضافي",
+      "latin": "amal idaafi",
+      "arti": "kerja lembur",
+      "contoh_kalimat": "اشتغلت عمل إضافي كل الأسبوع الماضي"
+    },
+    {
+      "kata_arab": "أوفر تايم",
+      "latin": "oovar taaym",
+      "arti": "lembur",
+      "contoh_kalimat": "حسبولي ساعات الأوفر تايم على راتب الشهر"
+    },
+    {
+      "kata_arab": "ساعات إضافية",
+      "latin": "saa'aat idaafiyyeh",
+      "arti": "jam lembur",
+      "contoh_kalimat": "المدير طلب منا نقعد ساعات إضافية اليوم"
+    },
+    {
+      "kata_arab": "خصم",
+      "latin": "khasm",
+      "arti": "potongan gaji",
+      "contoh_kalimat": "نزل خصم على راتبي عشان التأخير"
+    },
+    {
+      "kata_arab": "اقتطاع",
+      "latin": "iqtitaa'",
+      "arti": "pemotongan (gaji/iuran)",
+      "contoh_kalimat": "في اقتطاع شهري للضمان الاجتماعي والتأمين"
+    },
+    {
+      "kata_arab": "ضريبة دخل",
+      "latin": "dariibit dakhl",
+      "arti": "pajak penghasilan",
+      "contoh_kalimat": "ضريبة الدخل بتاخذ نسبة منيحة من الراتب"
+    },
+    {
+      "kata_arab": "ضمان اجتماعي",
+      "latin": "damaan ijtimaa'i",
+      "arti": "jaminan sosial",
+      "contoh_kalimat": "الشركة بتدفع نص الضمان الاجتماعي عني"
+    },
+    {
+      "kata_arab": "تأمين صحي",
+      "latin": "ta'miin sihhi",
+      "arti": "asuransi kesehatan",
+      "contoh_kalimat": "التأمين الصحي بيغطي كل العيلة بالشركة"
+    },
+    {
+      "kata_arab": "نهاية خدمة",
+      "latin": "nihaayit khidmeh",
+      "arti": "pesangon / akhir masa kerja",
+      "contoh_kalimat": "مستحقات نهاية الخدمة بتنحسب حسب سنوات الشغل"
+    },
+    {
+      "kata_arab": "مستحقات",
+      "latin": "mustahaqqaat",
+      "arti": "hak-hak keuangan / tunggakan gaji",
+      "contoh_kalimat": "لسه ما استلمت مستحقاتي من الشغل القديم"
+    },
+    {
+      "kata_arab": "سلفة",
+      "latin": "sulfeh",
+      "arti": "kasbon / pinjaman gaji",
+      "contoh_kalimat": "اضطريت آخذ سلفة من المحاسبة هالشهر"
+    },
+    {
+      "kata_arab": "حوالة بنكية",
+      "latin": "hawaaleh bankiyyeh",
+      "arti": "transfer bank",
+      "contoh_kalimat": "الراتب بينزل بحوالة بنكية أول الشهر"
+    },
+    {
+      "kata_arab": "نزل الراتب",
+      "latin": "nizil ir-raatib",
+      "arti": "gaji sudah cair / masuk",
+      "contoh_kalimat": "الحمد لله نزل الراتب قبل ما يخلص الشهر"
+    },
+    {
+      "kata_arab": "طار الراتب",
+      "latin": "taar ir-raatib",
+      "arti": "gaji langsung ludes (idiom)",
+      "contoh_kalimat": "من أول يومين طار الراتب على الفواتير"
+    },
+    {
+      "kata_arab": "يصفى من الراتب",
+      "latin": "yisfa min ir-raatib",
+      "arti": "tersisa bersih dari gaji",
+      "contoh_kalimat": "ما بيصفى من الراتب إشي بعد الأجار"
+    },
+    {
+      "kata_arab": "يفاوض على الراتب",
+      "latin": "yfaawid 'ala r-raatib",
+      "arti": "menegosiasikan gaji",
+      "contoh_kalimat": "لازم تفاوض على الراتب قبل ما توقع"
+    },
+    {
+      "kata_arab": "تجميد رواتب",
+      "latin": "tajmiid rawaatib",
+      "arti": "pembekuan gaji",
+      "contoh_kalimat": "عملوا تجميد رواتب بسبب الوضع الاقتصادي"
+    },
+    {
+      "kata_arab": "حوافز",
+      "latin": "hawaafiz",
+      "arti": "insentif",
+      "contoh_kalimat": "نظام الحوافز بشجع الموظفين يشتغلوا أكثر"
+    },
+    {
+      "kata_arab": "عمولة",
+      "latin": "umuuleh",
+      "arti": "komisi",
+      "contoh_kalimat": "راتبه قليل بس بيطلع عمولة منيحة عالمبيعات"
+    },
+    {
+      "kata_arab": "تارجت",
+      "latin": "taargit",
+      "arti": "target kerja / penjualan",
+      "contoh_kalimat": "إذا حققت التارجت بتاخذ بونص كبير"
+    },
+    {
+      "kata_arab": "ميزانية",
+      "latin": "miizaaniyyeh",
+      "arti": "anggaran",
+      "contoh_kalimat": "ما في ميزانية كافية لزيادة الرواتب هالسنة"
+    },
+    {
+      "kata_arab": "مصاريف تشغيلية",
+      "latin": "masaariif tashghiiliyyeh",
+      "arti": "biaya operasional",
+      "contoh_kalimat": "بدنا نخفف المصاريف التشغيلية بالقسم شوي"
+    },
+    {
+      "kata_arab": "تسوية مالية",
+      "latin": "taswiyeh maaliyyeh",
+      "arti": "penyelesaian / pelunasan keuangan",
+      "contoh_kalimat": "عملنا تسوية مالية قبل ما أترك الشغل"
+    },
+    {
+      "kata_arab": "التزامات مالية",
+      "latin": "iltizaamaat maaliyyeh",
+      "arti": "kewajiban finansial",
+      "contoh_kalimat": "عندي التزامات مالية كثيرة ما بقدر أستقيل"
+    },
+    {
+      "kata_arab": "يضب مصاري",
+      "latin": "ydibb masaari",
+      "arti": "menabung / menyisihkan uang",
+      "contoh_kalimat": "بحاول أضب مصاري قد ما أقدر هالأيام"
+    },
+    {
+      "kata_arab": "يصرف على قده",
+      "latin": "yisruf 'ala qaddo",
+      "arti": "berhemat / hidup sesuai kemampuan",
+      "contoh_kalimat": "الواحد لازم يصرف على قده وما يتدين"
+    },
+    {
+      "kata_arab": "راتب مقطوع",
+      "latin": "raatib maqtuu'",
+      "arti": "gaji tetap (tanpa tunjangan tambahan)",
+      "contoh_kalimat": "بالشغل الجديد عرضوا علي راتب مقطوع."
+    },
+    {
+      "kata_arab": "مياومة",
+      "latin": "myaawameh",
+      "arti": "upah harian / sistem kerja harian",
+      "contoh_kalimat": "أول ما بلشت اشتغلت مياومة بدون عقد."
+    },
+    {
+      "kata_arab": "بطلعله",
+      "latin": "bitla'lu",
+      "arti": "berhak mendapat (bayaran/kompensasi)",
+      "contoh_kalimat": "الموظف بطلعله تعويض عن الشغل بالعطلة."
+    }
+  ],
+  "Presentasi & Laporan": [
+    {
+      "kata_arab": "رسم بياني",
+      "latin": "rasem bayaani",
+      "arti": "grafik",
+      "contoh_kalimat": "شوفوا الرسم البياني على الشاشة"
+    },
+    {
+      "kata_arab": "جدول",
+      "latin": "jadwal",
+      "arti": "tabel",
+      "contoh_kalimat": "حطينا كل البيانات بجدول واحد"
+    },
+    {
+      "kata_arab": "محور",
+      "latin": "mihwar",
+      "arti": "poin utama / sumbu",
+      "contoh_kalimat": "رح نحكي عن تلات محاور رئيسية"
+    },
+    {
+      "kata_arab": "نقطة أساسية",
+      "latin": "nuqta asaasiyye",
+      "arti": "poin mendasar",
+      "contoh_kalimat": "خلينا نركز على النقطة الأساسية"
+    },
+    {
+      "kata_arab": "ملخص",
+      "latin": "mulakhkhas",
+      "arti": "ringkasan",
+      "contoh_kalimat": "هاد ملخص سريع للتقرير السنوي"
+    },
+    {
+      "kata_arab": "فهرس",
+      "latin": "fahras",
+      "arti": "daftar isi",
+      "contoh_kalimat": "الفهرس بفرجي كل أقسام التقرير"
+    },
+    {
+      "kata_arab": "خلفية",
+      "latin": "khalfiyye",
+      "arti": "latar belakang",
+      "contoh_kalimat": "لازم نعطي خلفية عن المشروع"
+    },
+    {
+      "kata_arab": "بيانات",
+      "latin": "bayaanaat",
+      "arti": "data",
+      "contoh_kalimat": "جمعنا البيانات من السوق المحلي"
+    },
+    {
+      "kata_arab": "إحصائيات",
+      "latin": "ihsaa'iyyaat",
+      "arti": "statistik",
+      "contoh_kalimat": "الإحصائيات بتأكد نجاح الخطة الجديدة"
+    },
+    {
+      "kata_arab": "نسبة مئوية",
+      "latin": "nisbe mi'awiyye",
+      "arti": "persentase",
+      "contoh_kalimat": "النسبة المئوية زادت عن السنة الماضية"
+    },
+    {
+      "kata_arab": "مؤشر",
+      "latin": "mu'ashshir",
+      "arti": "indikator",
+      "contoh_kalimat": "هاد المؤشر بيدل على تحسن كبير"
+    },
+    {
+      "kata_arab": "ارتفاع",
+      "latin": "irtifaa'",
+      "arti": "kenaikan",
+      "contoh_kalimat": "لاحظنا ارتفاع ملحوظ بالمبيعات اليوم"
+    },
+    {
+      "kata_arab": "انخفاض",
+      "latin": "inkhifaad",
+      "arti": "penurunan",
+      "contoh_kalimat": "في انخفاض بسيط بالتكاليف التشغيلية"
+    },
+    {
+      "kata_arab": "دقة",
+      "latin": "diqqa",
+      "arti": "akurasi / ketelitian",
+      "contoh_kalimat": "لازم نراجع الأرقام بكل دقة"
+    },
+    {
+      "kata_arab": "مصدر موثوق",
+      "latin": "masdar mawthuuq",
+      "arti": "sumber tepercaya",
+      "contoh_kalimat": "جبنا المعلومات من مصدر موثوق"
+    },
+    {
+      "kata_arab": "بيستعرض",
+      "latin": "bista'rid",
+      "arti": "memaparkan / meninjau",
+      "contoh_kalimat": "رح أستعرض معكم أهم النتائج"
+    },
+    {
+      "kata_arab": "بيوضح",
+      "latin": "biwaddih",
+      "arti": "memperjelas",
+      "contoh_kalimat": "هاد المثال بيوضح الفكرة بشكل أحسن"
+    },
+    {
+      "kata_arab": "بفرجي",
+      "latin": "bifarji",
+      "arti": "menunjukkan",
+      "contoh_kalimat": "الجدول هاد بفرجي الفرق بيناتهم"
+    },
+    {
+      "kata_arab": "بيركز على",
+      "latin": "birakkiz 'ala",
+      "arti": "berfokus pada",
+      "contoh_kalimat": "بدنا نركز على حل المشكلة"
+    },
+    {
+      "kata_arab": "بيقارن",
+      "latin": "biqaarin",
+      "arti": "membandingkan",
+      "contoh_kalimat": "رح نقارن النتائج مع الربع الأول"
+    },
+    {
+      "kata_arab": "بيلخص",
+      "latin": "bilakhkhis",
+      "arti": "meringkas",
+      "contoh_kalimat": "خليني ألخصلكم الموضوع بكلمتين"
+    },
+    {
+      "kata_arab": "بيأكد",
+      "latin": "bi'akkid",
+      "arti": "menegaskan / membuktikan",
+      "contoh_kalimat": "النتائج بتأكد إنه شغلنا صح"
+    },
+    {
+      "kata_arab": "نتيجة",
+      "latin": "natiije",
+      "arti": "hasil / kesimpulan",
+      "contoh_kalimat": "وصلنا لنتيجة ممتازة بالنهاية"
+    },
+    {
+      "kata_arab": "استنتاج",
+      "latin": "istintaaj",
+      "arti": "kesimpulan / deduksi",
+      "contoh_kalimat": "هاد الاستنتاج طلع معنا بعد البحث"
+    },
+    {
+      "kata_arab": "توصية",
+      "latin": "tawsiyye",
+      "arti": "rekomendasi",
+      "contoh_kalimat": "قدمنا أكتر من توصية للإدارة"
+    },
+    {
+      "kata_arab": "خلاصة الحكي",
+      "latin": "khulaasat il-haki",
+      "arti": "intinya / singkat kata",
+      "contoh_kalimat": "خلاصة الحكي المشروع مربح كتير"
+    },
+    {
+      "kata_arab": "بناء على هيك",
+      "latin": "binaa'an 'ala heek",
+      "arti": "berdasarkan hal itu",
+      "contoh_kalimat": "بناء على هيك قررنا نوسع الشغل"
+    },
+    {
+      "kata_arab": "بشكل عام",
+      "latin": "bishakel 'aam",
+      "arti": "secara umum",
+      "contoh_kalimat": "بشكل عام الأداء كان كتير منيح"
+    },
+    {
+      "kata_arab": "من ناحية تانية",
+      "latin": "min naahye taanye",
+      "arti": "di sisi lain",
+      "contoh_kalimat": "من ناحية تانية التكلفة لسا عالية"
+    },
+    {
+      "kata_arab": "على المدى الطويل",
+      "latin": "'ala il-mada it-tawiil",
+      "arti": "dalam jangka panjang",
+      "contoh_kalimat": "الخطة هاي مفيدة على المدى الطويل"
+    },
+    {
+      "kata_arab": "قابل للتطبيق",
+      "latin": "qaabil lit-tatbiiq",
+      "arti": "dapat diterapkan",
+      "contoh_kalimat": "الفكرة هاي قابلة للتطبيق بسرعة"
+    },
+    {
+      "kata_arab": "ملفت للنظر",
+      "latin": "mulfit lan-nazar",
+      "arti": "menarik perhatian / mencolok",
+      "contoh_kalimat": "الزيادة بالأرباح كانت ملفتة للنظر"
+    },
+    {
+      "kata_arab": "لمحة عامة",
+      "latin": "lamha 'aamme",
+      "arti": "gambaran umum (pr)",
+      "contoh_kalimat": "السلايد الجاي بيعطي لمحة عامة عن الأرباح."
+    },
+    {
+      "kata_arab": "ملموس",
+      "latin": "malmuus",
+      "arti": "nyata; konkret",
+      "contoh_kalimat": "لازم نلاقي فرق ملموس بنهاية الربع."
+    },
+    {
+      "kata_arab": "مقنع",
+      "latin": "muqni'",
+      "arti": "meyakinkan",
+      "contoh_kalimat": "الحكي لحاله مش مقنع بدون أرقام."
+    },
+    {
+      "kata_arab": "على أرض الواقع",
+      "latin": "'ala ard il-waaqi'",
+      "arti": "di lapangan; kenyataannya",
+      "contoh_kalimat": "الخطة ممتازة بس بتختلف على أرض الواقع."
+    }
+  ],
+  "Negosiasi": [
+    {
+      "kata_arab": "بيفاصل",
+      "latin": "bifaasil",
+      "arti": "menawar harga",
+      "contoh_kalimat": "الزبون بيفاصل بالسعر من الصبح"
+    },
+    {
+      "kata_arab": "بيتفاوض",
+      "latin": "bitfaawad",
+      "arti": "bernegosiasi",
+      "contoh_kalimat": "المدير بيتفاوض مع الشركة عالصفقة"
+    },
+    {
+      "kata_arab": "بيكاسر",
+      "latin": "bikaasir",
+      "arti": "menawar dengan keras",
+      "contoh_kalimat": "ما بحب أبيع للي بيكاسر كثير"
+    },
+    {
+      "kata_arab": "مساومة",
+      "latin": "musaawame",
+      "arti": "tawar-menawar",
+      "contoh_kalimat": "هاد السعر نهائي وما فيه مساومة"
+    },
+    {
+      "kata_arab": "هامش ربح",
+      "latin": "haamish ribih",
+      "arti": "margin keuntungan",
+      "contoh_kalimat": "هامش الربح عنا كثير قليل هالسنة"
+    },
+    {
+      "kata_arab": "صفقة",
+      "latin": "safqa",
+      "arti": "kesepakatan / transaksi bisnis",
+      "contoh_kalimat": "الحمد لله قدرنا نخلص الصفقة اليوم"
+    },
+    {
+      "kata_arab": "شروط الدفع",
+      "latin": "shuruut id-dafi'",
+      "arti": "syarat pembayaran",
+      "contoh_kalimat": "بدنا نتفق على شروط الدفع أول"
+    },
+    {
+      "kata_arab": "سعر نهائي",
+      "latin": "si'ir nihaa'i",
+      "arti": "harga final",
+      "contoh_kalimat": "بدي تعطيني سعر نهائي من الآخر"
+    },
+    {
+      "kata_arab": "مراعاة",
+      "latin": "muraa'aa",
+      "arti": "pertimbangan / kelonggaran",
+      "contoh_kalimat": "بدنا مراعاة بالسعر عشان نكمل معكم"
+    },
+    {
+      "kata_arab": "عرض مغري",
+      "latin": "'ard mughri",
+      "arti": "penawaran menggiurkan",
+      "contoh_kalimat": "قدمولنا عرض مغري صعب نرفضه"
+    },
+    {
+      "kata_arab": "قدم عرض",
+      "latin": "qaddam 'ard",
+      "arti": "mengajukan penawaran",
+      "contoh_kalimat": "الشركة قدمت عرض ممتاز للمشروع الجديد"
+    },
+    {
+      "kata_arab": "تنازل",
+      "latin": "tanaazul",
+      "arti": "konsesi / kelonggaran",
+      "contoh_kalimat": "كل طرف لازم يقدم شوية تنازل"
+    },
+    {
+      "kata_arab": "بيتنازل",
+      "latin": "bitnaazal",
+      "arti": "mengalah / memberi konsesi",
+      "contoh_kalimat": "هو ما بيتنازل عن شروطه بسهولة"
+    },
+    {
+      "kata_arab": "صيغة مبدئية",
+      "latin": "siigha mabda'iyye",
+      "arti": "draf awal",
+      "contoh_kalimat": "جهزنا صيغة مبدئية للاتفاقية عشان تراجعوها"
+    },
+    {
+      "kata_arab": "التزام",
+      "latin": "iltizaam",
+      "arti": "komitmen",
+      "contoh_kalimat": "أهم إشي بالبزنس الالتزام بالمواعيد"
+    },
+    {
+      "kata_arab": "ضمانة",
+      "latin": "damaane",
+      "arti": "jaminan",
+      "contoh_kalimat": "شو الضمانة إنكم تسلموا بالوقت المحدد"
+    },
+    {
+      "kata_arab": "حل وسط",
+      "latin": "hall wasat",
+      "arti": "jalan tengah / kompromi",
+      "contoh_kalimat": "لازم نلاقي حل وسط يرضي الطرفين"
+    },
+    {
+      "kata_arab": "نقطة التقاء",
+      "latin": "nuqtet iltiqaa'",
+      "arti": "titik temu",
+      "contoh_kalimat": "لحد هسا ما لقينا نقطة التقاء"
+    },
+    {
+      "kata_arab": "من باب التعاون",
+      "latin": "min baab it-ta'aawun",
+      "arti": "atas dasar kerja sama",
+      "contoh_kalimat": "من باب التعاون رح نخفضلكم السعر"
+    },
+    {
+      "kata_arab": "مرونة",
+      "latin": "muruune",
+      "arti": "fleksibilitas",
+      "contoh_kalimat": "لازم يكون في مرونة بالتفاوض معهم"
+    },
+    {
+      "kata_arab": "متشدد",
+      "latin": "mitshaddid",
+      "arti": "kaku / keras pendirian",
+      "contoh_kalimat": "المندوب الجديد كثير متشدد بموقفه"
+    },
+    {
+      "kata_arab": "إقناع",
+      "latin": "iqnaa'",
+      "arti": "persuasi / meyakinkan",
+      "contoh_kalimat": "عنده قدرة عالية على إقناع الزباين"
+    },
+    {
+      "kata_arab": "بيقنع",
+      "latin": "biqni'",
+      "arti": "meyakinkan",
+      "contoh_kalimat": "كلامه المنطقي بيقنع أي مستثمر بسرعة"
+    },
+    {
+      "kata_arab": "موافقة مبدئية",
+      "latin": "muwaafaqa mabda'iyye",
+      "arti": "persetujuan awal",
+      "contoh_kalimat": "أخذنا موافقة مبدئية من الإدارة العليا"
+    },
+    {
+      "kata_arab": "مصلحة مشتركة",
+      "latin": "maslaha mushtarake",
+      "arti": "kepentingan bersama",
+      "contoh_kalimat": "الشراكة الناجحة بتقوم على مصلحة مشتركة"
+    },
+    {
+      "kata_arab": "بيحسم",
+      "latin": "bihsim",
+      "arti": "memutuskan secara final",
+      "contoh_kalimat": "المدير رح يحسم الموضوع بنهاية الأسبوع"
+    },
+    {
+      "kata_arab": "بيتراجع",
+      "latin": "bitraaja'",
+      "arti": "mundur / menarik kembali",
+      "contoh_kalimat": "الزبون تراجع عن العرض آخر لحظة"
+    },
+    {
+      "kata_arab": "مهلة",
+      "latin": "muhle",
+      "arti": "tenggat waktu / kelonggaran",
+      "contoh_kalimat": "أعطونا مهلة ليوم الخميس عشان نرد"
+    },
+    {
+      "kata_arab": "آخر موعد",
+      "latin": "aakhir maw'id",
+      "arti": "batas waktu terakhir",
+      "contoh_kalimat": "آخر موعد لتسليم العروض يوم الأحد"
+    },
+    {
+      "kata_arab": "بيمدد",
+      "latin": "bimaddid",
+      "arti": "memperpanjang (tenggat)",
+      "contoh_kalimat": "ممكن نمدد المهلة كمان يومين؟"
+    },
+    {
+      "kata_arab": "تأجيل",
+      "latin": "ta'jiil",
+      "arti": "penundaan",
+      "contoh_kalimat": "تأجيل التوقيع مش بصالحنا هسا أبدا"
+    },
+    {
+      "kata_arab": "ضغط الوقت",
+      "latin": "daght il-waqt",
+      "arti": "tekanan waktu",
+      "contoh_kalimat": "ضغط الوقت خلاهم يقبلوا بشروطنا بسرعة"
+    },
+    {
+      "kata_arab": "بيلتزم",
+      "latin": "biltazim",
+      "arti": "menepati / berkomitmen",
+      "contoh_kalimat": "هو دايما بيلتزم بالموعد المتفق عليه"
+    },
+    {
+      "kata_arab": "نقطة خلاف",
+      "latin": "nuqtet khilaaf",
+      "arti": "poin perselisihan",
+      "contoh_kalimat": "هاي هي نقطة الخلاف الوحيدة بينا"
+    },
+    {
+      "kata_arab": "بيماطل",
+      "latin": "byimaatil",
+      "arti": "mengulur-ulur waktu / menunda-nunda",
+      "contoh_kalimat": "الزبون عم بيماطل بالتوقيع من أسبوع."
+    },
+    {
+      "kata_arab": "شرط تعجيزي",
+      "latin": "shart ta'jiizi",
+      "arti": "syarat yang memberatkan / mustahil",
+      "contoh_kalimat": "هاد شرط تعجيزي وما بنقدر نقبل فيه."
+    },
+    {
+      "kata_arab": "تسهيلات بالدفع",
+      "latin": "tashiilaat bid-dafi'",
+      "arti": "kemudahan / kelonggaran pembayaran",
+      "contoh_kalimat": "بنقدر نعطيكم تسهيلات بالدفع على ست أشهر."
+    },
+    {
+      "kata_arab": "من الآخر",
+      "latin": "min il-aakhir",
+      "arti": "intinya saja / langsung ke pokoknya",
+      "contoh_kalimat": "من الآخر، شو السعر اللي بيناسبك؟"
+    },
+    {
+      "kata_arab": "فترة سماح",
+      "latin": "fatrit samaah",
+      "arti": "masa tenggang",
+      "contoh_kalimat": "أعطونا فترة سماح أسبوعين عشان ندبر المبلغ."
+    },
+    {
+      "kata_arab": "متساهل",
+      "latin": "mitsaahil",
+      "arti": "longgar / mudah berkompromi (lk)",
+      "contoh_kalimat": "المدير الجديد متساهل كتير بشروط العقود."
+    }
+  ],
+  "Email & Surat Resmi": [
+    {
+      "kata_arab": "يسعد أوقاتك",
+      "latin": "yis'ad awqaatak",
+      "arti": "semoga harimu menyenangkan (salam pembuka)",
+      "contoh_kalimat": "يسعد أوقاتك، حبيت أستفسر عن موعد الاجتماع."
+    },
+    {
+      "kata_arab": "بخصوص",
+      "latin": "b-khusuus",
+      "arti": "mengenai / perihal",
+      "contoh_kalimat": "بتواصل معك بخصوص طلب الإجازة السنوية."
+    },
+    {
+      "kata_arab": "كتاب رسمي",
+      "latin": "kitaab rasmi",
+      "arti": "surat resmi",
+      "contoh_kalimat": "لازم نقدم كتاب رسمي للوزارة قبل الخميس."
+    },
+    {
+      "kata_arab": "طلب رسمي",
+      "latin": "talab rasmi",
+      "arti": "permohonan resmi",
+      "contoh_kalimat": "قدمت طلب رسمي عشان أنقل للقسم الجديد."
+    },
+    {
+      "kata_arab": "استفسار",
+      "latin": "istifsaar",
+      "arti": "pertanyaan / permintaan informasi",
+      "contoh_kalimat": "إذا عندك أي استفسار، تواصل معي مباشرة."
+    },
+    {
+      "kata_arab": "رد على",
+      "latin": "radd 'ala",
+      "arti": "membalas",
+      "contoh_kalimat": "لسه ما ردوا على رسالتنا بخصوص المشروع."
+    },
+    {
+      "kata_arab": "وضح",
+      "latin": "waddah",
+      "arti": "menjelaskan / mengklarifikasi",
+      "contoh_kalimat": "ممكن توضح النقطة الأخيرة في الرسالة؟"
+    },
+    {
+      "kata_arab": "أكد",
+      "latin": "akkad",
+      "arti": "mengonfirmasi / menegaskan",
+      "contoh_kalimat": "حبيت أكد إنو الموعد لسه زي ما هو."
+    },
+    {
+      "kata_arab": "راجع",
+      "latin": "raaja'",
+      "arti": "meninjau / memeriksa ulang",
+      "contoh_kalimat": "يا ريت تراجع العقد قبل ما توقعه."
+    },
+    {
+      "kata_arab": "اعتذر عن",
+      "latin": "i'tazar 'an",
+      "arti": "meminta maaf atas",
+      "contoh_kalimat": "بعتذر عن التأخير في الرد على رسالتك."
+    },
+    {
+      "kata_arab": "موافقة",
+      "latin": "muwaafaqa",
+      "arti": "persetujuan",
+      "contoh_kalimat": "بنستنى موافقة الإدارة عشان نبلش الشغل."
+    },
+    {
+      "kata_arab": "توقيع",
+      "latin": "tawqii'",
+      "arti": "tanda tangan",
+      "contoh_kalimat": "المعاملة واقفة هسا على توقيع المدير العام."
+    },
+    {
+      "kata_arab": "ختم",
+      "latin": "khatim",
+      "arti": "stempel / cap resmi",
+      "contoh_kalimat": "الورقة مش معتمدة بدون ختم الشركة الرسمي."
+    },
+    {
+      "kata_arab": "مرفق",
+      "latin": "murfaq",
+      "arti": "terlampir / lampiran",
+      "contoh_kalimat": "بتلاقي كل التفاصيل في الملف المرفق تحت."
+    },
+    {
+      "kata_arab": "نسخة عن",
+      "latin": "nuskha 'an",
+      "arti": "salinan dari",
+      "contoh_kalimat": "ابعتلي نسخة عن الهوية مع الطلب لو سمحت."
+    },
+    {
+      "kata_arab": "وثيقة",
+      "latin": "wasiiqa",
+      "arti": "dokumen resmi",
+      "contoh_kalimat": "هاي وثيقة مهمة لازم نحفظها في الأرشيف."
+    },
+    {
+      "kata_arab": "شهادة",
+      "latin": "shahaade",
+      "arti": "sertifikat / surat keterangan",
+      "contoh_kalimat": "طلبوا مني شهادة خبرة مصدقة من الوزارة."
+    },
+    {
+      "kata_arab": "صيغة",
+      "latin": "siigha",
+      "arti": "format (dokumen/file)",
+      "contoh_kalimat": "ابعتلي التقرير بصيغة مناسبة للطباعة."
+    },
+    {
+      "kata_arab": "تقرير",
+      "latin": "taqriir",
+      "arti": "laporan",
+      "contoh_kalimat": "خلصت كتابة التقرير الشهري وهسا رح أبعته."
+    },
+    {
+      "kata_arab": "عقد",
+      "latin": "'aqid",
+      "arti": "kontrak / perjanjian",
+      "contoh_kalimat": "قرأت بنود العقد منيح قبل ما أوافق."
+    },
+    {
+      "kata_arab": "مستعجل",
+      "latin": "musta'jil",
+      "arti": "mendesak / urgen",
+      "contoh_kalimat": "هاد الموضوع مستعجل وبده رد اليوم ضروري."
+    },
+    {
+      "kata_arab": "بأقرب وقت",
+      "latin": "b-aqrab waqt",
+      "arti": "sesegera mungkin",
+      "contoh_kalimat": "بتمنى ترد علي بأقرب وقت ممكن."
+    },
+    {
+      "kata_arab": "للمتابعة",
+      "latin": "lil-mutaaba'a",
+      "arti": "untuk ditindaklanjuti",
+      "contoh_kalimat": "حولتلك ملف العميل للمتابعة مع القسم المالي."
+    },
+    {
+      "kata_arab": "تحياتي",
+      "latin": "tahiyyaati",
+      "arti": "salam hormat saya",
+      "contoh_kalimat": "بتمنالك أسبوع موفق، تحياتي لك وللجميع."
+    },
+    {
+      "kata_arab": "يعطيك العافية",
+      "latin": "ya'tiik il-'aafye",
+      "arti": "semoga sehat selalu / terima kasih atas upayanya",
+      "contoh_kalimat": "يعطيك العافية، وصلتني الرسالة ورح أرد بكرة."
+    },
+    {
+      "kata_arab": "مشكور سلفا",
+      "latin": "mashkuur salafan",
+      "arti": "terima kasih sebelumnya",
+      "contoh_kalimat": "مشكور سلفا على مساعدتك النا بهاد الموضوع."
+    },
+    {
+      "kata_arab": "بعد إذنك",
+      "latin": "ba'd iznak",
+      "arti": "dengan izin Anda / permisi",
+      "contoh_kalimat": "بعد إذنك بدي أقدم إجازة الأسبوع الجاي."
+    },
+    {
+      "kata_arab": "إذا ما فيها غلبة",
+      "latin": "iza ma fiiha ghalabeh",
+      "arti": "jika tidak merepotkan",
+      "contoh_kalimat": "إذا ما فيها غلبة تبعتلي الملف اليوم."
+    },
+    {
+      "kata_arab": "عبا",
+      "latin": "'abba",
+      "arti": "mengisi (formulir/data)",
+      "contoh_kalimat": "لازم تعبي كل البيانات المطلوبة قبل التقديم."
+    },
+    {
+      "kata_arab": "استلم",
+      "latin": "istalam",
+      "arti": "menerima",
+      "contoh_kalimat": "لحد هسا ما استلمت أي جواب منهم."
+    },
+    {
+      "kata_arab": "معتمد",
+      "latin": "mu'tamad",
+      "arti": "resmi / terakreditasi / disahkan",
+      "contoh_kalimat": "الجامعة بدها كشف علامات رسمي ومعتمد."
+    },
+    {
+      "kata_arab": "معاملة",
+      "latin": "mu'aamaleh",
+      "arti": "urusan administrasi / berkas resmi (pr)",
+      "contoh_kalimat": "بدي أخلص معاملة السفارة قبل السفر."
+    },
+    {
+      "kata_arab": "إجراء",
+      "latin": "ijraa'",
+      "arti": "prosedur / langkah",
+      "contoh_kalimat": "شو الإجراء المطلوب عشان نجدد الاشتراك؟"
+    },
+    {
+      "kata_arab": "نموذج",
+      "latin": "namuuzaj",
+      "arti": "formulir / templat",
+      "contoh_kalimat": "بعتولنا نموذج جديد لازم نشتغل عليه."
+    },
+    {
+      "kata_arab": "تعديل",
+      "latin": "ta'diil",
+      "arti": "revisi / perubahan",
+      "contoh_kalimat": "المدير طلب تعديل بسيط على النص."
+    },
+    {
+      "kata_arab": "أولوية",
+      "latin": "awlawiyyeh",
+      "arti": "prioritas (pr)",
+      "contoh_kalimat": "هاد الموضوع إله أولوية كبيرة عند الإدارة."
+    },
+    {
+      "kata_arab": "لو تكرمت",
+      "latin": "law takarramt",
+      "arti": "jika Anda berkenan (lk)",
+      "contoh_kalimat": "لو تكرمت ابعتلي النسخة الموقعة اليوم"
+    }
+  ],
+  "Proyek & Tenggat": [
+    {
+      "kata_arab": "موعد التسليم",
+      "latin": "maw'id it-tasliim",
+      "arti": "tenggat penyerahan",
+      "contoh_kalimat": "موعد التسليم صار قريب كتير علينا."
+    },
+    {
+      "kata_arab": "على الموعد",
+      "latin": "ala l-maw'id",
+      "arti": "tepat waktu",
+      "contoh_kalimat": "لازم نسلم التقرير النهائي على الموعد."
+    },
+    {
+      "kata_arab": "ضغط الشغل",
+      "latin": "daght ish-shughul",
+      "arti": "tekanan pekerjaan",
+      "contoh_kalimat": "ضغط الشغل هالأسبوع مش طبيعي بالمرة."
+    },
+    {
+      "kata_arab": "بيأجل",
+      "latin": "bi'ajjil",
+      "arti": "menunda",
+      "contoh_kalimat": "ليش دايماً بيأجل شغله لآخر لحظة؟"
+    },
+    {
+      "kata_arab": "تمديد",
+      "latin": "tamdiid",
+      "arti": "perpanjangan waktu",
+      "contoh_kalimat": "طلبنا تمديد يومين عشان نراجع التقرير."
+    },
+    {
+      "kata_arab": "جدول زمني",
+      "latin": "jadwal zamani",
+      "arti": "lini masa / jadwal",
+      "contoh_kalimat": "حطينا جدول زمني واضح لكل المراحل."
+    },
+    {
+      "kata_arab": "أولوية",
+      "latin": "awlawiyye",
+      "arti": "prioritas (pr)",
+      "contoh_kalimat": "هاد التعديل إله أولوية قصوى حالياً."
+    },
+    {
+      "kata_arab": "بيلحق حاله",
+      "latin": "bilahhiq haalo",
+      "arti": "mengejar ketertinggalan",
+      "contoh_kalimat": "الواحد يا دوب بيلحق حاله بالشغل."
+    },
+    {
+      "kata_arab": "تنسيق",
+      "latin": "tansiiq",
+      "arti": "koordinasi",
+      "contoh_kalimat": "في نقص تنسيق بين الأقسام المختلفة."
+    },
+    {
+      "kata_arab": "بيتعاون",
+      "latin": "bit'aawan",
+      "arti": "bekerja sama",
+      "contoh_kalimat": "الفريق عم بيتعاون بشكل ممتاز هالفترة."
+    },
+    {
+      "kata_arab": "توزيع المهام",
+      "latin": "tawzii' il-mahaam",
+      "arti": "pembagian tugas",
+      "contoh_kalimat": "توزيع المهام لازم يكون عادل للكل."
+    },
+    {
+      "kata_arab": "بيعتمد على",
+      "latin": "bi'timid ala",
+      "arti": "mengandalkan",
+      "contoh_kalimat": "بقدر أعتمد عليك بتجهيز العرض التقديمي؟"
+    },
+    {
+      "kata_arab": "روح الفريق",
+      "latin": "ruuh il-fariiq",
+      "arti": "semangat tim",
+      "contoh_kalimat": "روح الفريق هي اللي ساعدتنا ننجز."
+    },
+    {
+      "kata_arab": "اجتماع طارئ",
+      "latin": "ijtimaa' taari'",
+      "arti": "rapat darurat",
+      "contoh_kalimat": "عملنا اجتماع طارئ مشان نحل المشكلة."
+    },
+    {
+      "kata_arab": "بيساهم",
+      "latin": "bisaahim",
+      "arti": "berkontribusi",
+      "contoh_kalimat": "الكل لازم يساهم بالأفكار الجديدة للمبادرة."
+    },
+    {
+      "kata_arab": "على تواصل",
+      "latin": "ala tawaasul",
+      "arti": "tetap berkomunikasi",
+      "contoh_kalimat": "خلينا على تواصل دايماً بخصوص التحديثات."
+    },
+    {
+      "kata_arab": "بينفذ",
+      "latin": "binaffiz",
+      "arti": "melaksanakan / mengeksekusi",
+      "contoh_kalimat": "بلشنا ننفذ الخطة اللي اتفقنا عليها."
+    },
+    {
+      "kata_arab": "بيلتزم",
+      "latin": "biltizim",
+      "arti": "berkomitmen / mematuhi",
+      "contoh_kalimat": "الموظف الشاطر دايماً بيلتزم بمواعيده."
+    },
+    {
+      "kata_arab": "بيراجع",
+      "latin": "biraaji'",
+      "arti": "meninjau / mereview",
+      "contoh_kalimat": "بدي أراجع الملفات قبل ما أبعتها."
+    },
+    {
+      "kata_arab": "بيعدل",
+      "latin": "bi'addil",
+      "arti": "merevisi / mengubah",
+      "contoh_kalimat": "طلبوا منا نعدل شوية تفاصيل بالتصميم."
+    },
+    {
+      "kata_arab": "بيركز",
+      "latin": "birakkiz",
+      "arti": "fokus",
+      "contoh_kalimat": "خلينا نركز على النقاط الأساسية هلا."
+    },
+    {
+      "kata_arab": "بيحل مشكلة",
+      "latin": "bihill mushkile",
+      "arti": "menyelesaikan masalah",
+      "contoh_kalimat": "قدرنا نحل مشكلة السيرفر بوقت قياسي."
+    },
+    {
+      "kata_arab": "تقدم",
+      "latin": "taqaddum",
+      "arti": "kemajuan / progres",
+      "contoh_kalimat": "في تقدم ملحوظ بالشغل هالأسبوعين."
+    },
+    {
+      "kata_arab": "بينجز",
+      "latin": "binjiz",
+      "arti": "menyelesaikan / mencapai",
+      "contoh_kalimat": "أنجزنا تقريباً تمانين بالمية من المطلوب."
+    },
+    {
+      "kata_arab": "مرحلة",
+      "latin": "marhale",
+      "arti": "tahap / fase (pr)",
+      "contoh_kalimat": "وصلنا لمرحلة حساسة كتير بالتنفيذ حالياً."
+    },
+    {
+      "kata_arab": "تقييم",
+      "latin": "taqyiim",
+      "arti": "evaluasi / penilaian",
+      "contoh_kalimat": "رح يكون في تقييم شامل بعد التسليم."
+    },
+    {
+      "kata_arab": "نتيجة مرضية",
+      "latin": "natiije murdiye",
+      "arti": "hasil memuaskan (pr)",
+      "contoh_kalimat": "تعبنا كتير بس طلعنا بنتيجة مرضية."
+    },
+    {
+      "kata_arab": "بيتابع",
+      "latin": "bitaabi'",
+      "arti": "memantau / menindaklanjuti",
+      "contoh_kalimat": "أنا عم بتابع كل الخطوات بنفسي."
+    },
+    {
+      "kata_arab": "ماشي حسب الخطة",
+      "latin": "maashi hasab il-khutta",
+      "arti": "berjalan sesuai rencana",
+      "contoh_kalimat": "كل شي ماشي حسب الخطة تماماً."
+    },
+    {
+      "kata_arab": "بيتأخر",
+      "latin": "bit'akhkhar",
+      "arti": "terlambat",
+      "contoh_kalimat": "ما بصير نتأخر عن الموعد المتفق عليه."
+    }
+  ],
+  "Pertemuan Klien": [
+    {
+      "kata_arab": "شرفتونا",
+      "latin": "sharraftuuna",
+      "arti": "Anda memuliakan kami (sambutan hangat)",
+      "contoh_kalimat": "شرفتونا بمكتبنا اليوم، تفضلوا استريحوا."
+    },
+    {
+      "kata_arab": "يا مية أهلا وسهلا",
+      "latin": "yaa miit ahlaa w-sahlaa",
+      "arti": "selamat datang dengan sangat hangat",
+      "contoh_kalimat": "يا مية أهلا وسهلا فيكم بعمان."
+    },
+    {
+      "kata_arab": "طمنوني عنكم",
+      "latin": "tamminuuni 'ankum",
+      "arti": "kabari saya keadaan kalian",
+      "contoh_kalimat": "طمنوني عنكم، كيف كانت الرحلة لهون؟"
+    },
+    {
+      "kata_arab": "جو العمل",
+      "latin": "jaww il-'amal",
+      "arti": "suasana kerja",
+      "contoh_kalimat": "جو العمل عنا مريح وبشجع عالإبداع."
+    },
+    {
+      "kata_arab": "نورتو المكان",
+      "latin": "nawwartu il-makaan",
+      "arti": "kalian menerangi tempat ini",
+      "contoh_kalimat": "نورتو المكان بزيارتكم الحلوة اليوم."
+    },
+    {
+      "kata_arab": "انطباع أولي",
+      "latin": "intibaa' awwali",
+      "arti": "kesan pertama",
+      "contoh_kalimat": "الانطباع الأولي عن المشروع كان ممتاز."
+    },
+    {
+      "kata_arab": "كرم ضيافة",
+      "latin": "karam diyaafeh",
+      "arti": "keramahtamahan",
+      "contoh_kalimat": "شكرا كتير على كرم الضيافة والاستقبال."
+    },
+    {
+      "kata_arab": "ياخد راحته",
+      "latin": "yaakhod raahto",
+      "arti": "merasa nyaman / santai",
+      "contoh_kalimat": "تفضلوا، خدوا راحتكم قبل ما نبلش الاجتماع."
+    },
+    {
+      "kata_arab": "فرصة سعيدة",
+      "latin": "fursa sa'iideh",
+      "arti": "senang bertemu dengan Anda",
+      "contoh_kalimat": "فرصة سعيدة إني أتعرف عليكم شخصيا."
+    },
+    {
+      "kata_arab": "جدول الأعمال",
+      "latin": "jadwal il-a'maal",
+      "arti": "agenda rapat",
+      "contoh_kalimat": "رح نمشي على جدول الأعمال نقطة بنقطة."
+    },
+    {
+      "kata_arab": "يغطي النقاط",
+      "latin": "yighatti in-niqaat",
+      "arti": "membahas poin-poin",
+      "contoh_kalimat": "لازم نغطي كل النقاط قبل نهاية الاجتماع."
+    },
+    {
+      "kata_arab": "بخصوص",
+      "latin": "bikhsuus",
+      "arti": "mengenai / perihal",
+      "contoh_kalimat": "بخصوص الميزانية، في عنا شوية تعديلات بسيطة."
+    },
+    {
+      "kata_arab": "يلفت انتباه",
+      "latin": "yilfit intibaah",
+      "arti": "menarik perhatian",
+      "contoh_kalimat": "في نقطة مهمة بدي ألفت انتباهكم إلها."
+    },
+    {
+      "kata_arab": "بشكل عام",
+      "latin": "bishakl 'aam",
+      "arti": "secara umum",
+      "contoh_kalimat": "بشكل عام، الخطة ماشية تمام حسب الجدول."
+    },
+    {
+      "kata_arab": "متطلبات",
+      "latin": "mutatallabaat",
+      "arti": "persyaratan / kebutuhan",
+      "contoh_kalimat": "شو متطلباتكم الأساسية لهي المرحلة الجديدة؟"
+    },
+    {
+      "kata_arab": "حسب الطلب",
+      "latin": "hasab it-talab",
+      "arti": "sesuai permintaan",
+      "contoh_kalimat": "منقدر نصمم النظام حسب الطلب بالضبط."
+    },
+    {
+      "kata_arab": "توقعات",
+      "latin": "tawaqqu'aat",
+      "arti": "ekspektasi / harapan",
+      "contoh_kalimat": "بدنا نعرف توقعاتكم من الشراكة هاي."
+    },
+    {
+      "kata_arab": "يوفي بالغرض",
+      "latin": "yuufi bil-gharad",
+      "arti": "memenuhi tujuan / mencukupi",
+      "contoh_kalimat": "هاد الحل رح يوفي بالغرض وزيادة."
+    },
+    {
+      "kata_arab": "مرونة بالتعامل",
+      "latin": "muruuneh bit-ta'aamul",
+      "arti": "fleksibilitas dalam bekerja sama",
+      "contoh_kalimat": "عنا مرونة بالتعامل مع كل التغييرات الطارئة."
+    },
+    {
+      "kata_arab": "وجهة نظر",
+      "latin": "wijhat nazar",
+      "arti": "sudut pandang",
+      "contoh_kalimat": "بحترم وجهة نظركم، بس خلينا نفكر عمليا."
+    },
+    {
+      "kata_arab": "قيمة مضافة",
+      "latin": "qiimeh mudaafeh",
+      "arti": "nilai tambah",
+      "contoh_kalimat": "شو القيمة المضافة اللي رح تقدموها للعميل؟"
+    },
+    {
+      "kata_arab": "يتابع مع",
+      "latin": "yitaabi' ma'",
+      "arti": "menindaklanjuti dengan",
+      "contoh_kalimat": "رح أتابع معكم أول بأول بالإيميل."
+    },
+    {
+      "kata_arab": "يبعت ملخص",
+      "latin": "yib'at mulakhkhas",
+      "arti": "mengirim ringkasan",
+      "contoh_kalimat": "رح أبعتلكم ملخص الاجتماع بكرة الصبح."
+    },
+    {
+      "kata_arab": "مسودة أولية",
+      "latin": "musawwadeh awwaliyyeh",
+      "arti": "draf awal",
+      "contoh_kalimat": "جهزنا مسودة أولية للعرض عشان تراجعوها."
+    },
+    {
+      "kata_arab": "ياخد بعين الاعتبار",
+      "latin": "yaakhod bi-'ein il-i'tibaar",
+      "arti": "mempertimbangkan",
+      "contoh_kalimat": "رح ناخد كل ملاحظاتكم بعين الاعتبار فورا."
+    },
+    {
+      "kata_arab": "على تواصل",
+      "latin": "'ala tawaasul",
+      "arti": "tetap berkomunikasi",
+      "contoh_kalimat": "رح نضل على تواصل مستمر هالأسبوع."
+    },
+    {
+      "kata_arab": "يلتزم بالموعد",
+      "latin": "yiltazim bil-maw'id",
+      "arti": "mematuhi tenggat waktu",
+      "contoh_kalimat": "أكيد رح نلتزم بالموعد النهائي للتسليم."
+    },
+    {
+      "kata_arab": "أول بأول",
+      "latin": "awwal bi-awwal",
+      "arti": "secara berkala / terus-menerus",
+      "contoh_kalimat": "منبعتلكم التقارير أول بأول بدون أي تأخير."
+    },
+    {
+      "kata_arab": "حياكم الله",
+      "latin": "hayyaakum Allah",
+      "arti": "selamat datang (ungkapan sambutan hangat)",
+      "contoh_kalimat": "حياكم الله، تفضلوا على غرفة الاجتماعات."
+    },
+    {
+      "kata_arab": "ما في غريب",
+      "latin": "maa fii ghariib",
+      "arti": "jangan sungkan / bukan orang asing",
+      "contoh_kalimat": "تفضلوا ارتاحوا، ما في غريب بيناتنا اليوم."
+    },
+    {
+      "kata_arab": "على بركة الله",
+      "latin": "'ala barakat Allah",
+      "arti": "dengan berkah Allah (ungkapan memulai sesuatu)",
+      "contoh_kalimat": "خلينا نبلش اجتماعنا اليوم على بركة الله."
+    },
+    {
+      "kata_arab": "صلب الموضوع",
+      "latin": "sulb il-mawduu'",
+      "arti": "inti pembicaraan / pokok bahasan",
+      "contoh_kalimat": "بدنا نفوت بصلب الموضوع دغري عشان الوقت."
+    },
+    {
+      "kata_arab": "يطرح فكرة",
+      "latin": "yitrah fikra",
+      "arti": "mengajukan ide / gagasan",
+      "contoh_kalimat": "حابب أطرح فكرة جديدة بتخص المشروع هاد."
+    },
+    {
+      "kata_arab": "يفتح مجال",
+      "latin": "yiftah majaal",
+      "arti": "membuka ruang / kesempatan",
+      "contoh_kalimat": "رح نفتح مجال للأسئلة بنهاية العرض التقديمي."
+    },
+    {
+      "kata_arab": "يوضح الصورة",
+      "latin": "yiwaddih is-suura",
+      "arti": "memperjelas gambaran / situasi",
+      "contoh_kalimat": "خليني أوضح الصورة أكثر قبل ما نكمل."
+    },
+    {
+      "kata_arab": "ميزانية",
+      "latin": "miizaaniyya",
+      "arti": "anggaran",
+      "contoh_kalimat": "لازم نشتغل ضمن الميزانية المتفق عليها بيناتنا."
+    },
+    {
+      "kata_arab": "قابل للتعديل",
+      "latin": "qaabil lit-ta'diil",
+      "arti": "dapat disesuaikan / fleksibel",
+      "contoh_kalimat": "هاد العرض المبدئي قابل للتعديل حسب رغبتكم."
+    },
+    {
+      "kata_arab": "يتماشى مع",
+      "latin": "yitmaasha ma'a",
+      "arti": "sejalan / selaras dengan",
+      "contoh_kalimat": "هاد الاقتراح بيتماشى مع أهداف الشركة الحالية."
+    },
+    {
+      "kata_arab": "حل وسط",
+      "latin": "hall wasat",
+      "arti": "jalan tengah / kompromi",
+      "contoh_kalimat": "أكيد رح نلاقي حل وسط يرضي الطرفين."
+    },
+    {
+      "kata_arab": "اتفاق مبدئي",
+      "latin": "ittifaaq mabda'i",
+      "arti": "kesepakatan awal",
+      "contoh_kalimat": "وصلنا لاتفاق مبدئي بخصوص كل بنود العقد."
+    }
+  ],
+  "Karier & Cita-cita": [
+    {
+      "kata_arab": "ترقية",
+      "latin": "tarqiyeh",
+      "arti": "promosi jabatan",
+      "contoh_kalimat": "إن شاء الله باخد ترقية بالشركة قريب."
+    },
+    {
+      "kata_arab": "منصب",
+      "latin": "mansab",
+      "arti": "jabatan; posisi tinggi",
+      "contoh_kalimat": "وصل لمنصب كبير بفضل تعبه واجتهاده."
+    },
+    {
+      "kata_arab": "زيادة راتب",
+      "latin": "ziyaadet raatib",
+      "arti": "kenaikan gaji",
+      "contoh_kalimat": "الموظف الشاطر بستاهل زيادة راتب سنوية."
+    },
+    {
+      "kata_arab": "تقييم سنوي",
+      "latin": "taqyiim sanawi",
+      "arti": "evaluasi tahunan",
+      "contoh_kalimat": "عندي تقييم سنوي مع المدير الأسبوع الجاي."
+    },
+    {
+      "kata_arab": "بيثبت حاله",
+      "latin": "byithbit haalo",
+      "arti": "membuktikan kemampuan diri",
+      "contoh_kalimat": "اللي بيثبت حاله بالشغل دايما بنجح."
+    },
+    {
+      "kata_arab": "سوق العمل",
+      "latin": "suuq il-'amal",
+      "arti": "pasar kerja",
+      "contoh_kalimat": "سوق العمل هالأيام صار فيه منافسة قوية."
+    },
+    {
+      "kata_arab": "قد حاله",
+      "latin": "'add haalo",
+      "arti": "kompeten; mampu diandalkan",
+      "contoh_kalimat": "الموظف الجديد طلع قد حاله بالشغل."
+    },
+    {
+      "kata_arab": "إبداع",
+      "latin": "ibdaa'",
+      "arti": "kreativitas",
+      "contoh_kalimat": "التصميم الجرافيكي بده إبداع وذوق عالي."
+    },
+    {
+      "kata_arab": "مرونة",
+      "latin": "muruuneh",
+      "arti": "fleksibilitas",
+      "contoh_kalimat": "المرونة بالتعامل بتسهل الشغل مع الفريق."
+    },
+    {
+      "kata_arab": "قيادة",
+      "latin": "qiyaadeh",
+      "arti": "kepemimpinan",
+      "contoh_kalimat": "عنده أسلوب قيادة بخلي الكل يحترمه."
+    },
+    {
+      "kata_arab": "ضغط الشغل",
+      "latin": "daght ish-shughul",
+      "arti": "tekanan pekerjaan",
+      "contoh_kalimat": "لازم تتعلم كيف تتعامل مع ضغط الشغل."
+    },
+    {
+      "kata_arab": "ورشة عمل",
+      "latin": "warshet 'amal",
+      "arti": "lokakarya; workshop",
+      "contoh_kalimat": "حضرت ورشة عمل مفيدة عن إدارة الوقت."
+    },
+    {
+      "kata_arab": "تدريب ميداني",
+      "latin": "tadriib maydaani",
+      "arti": "pelatihan lapangan; magang",
+      "contoh_kalimat": "بلشت تدريب ميداني بشركة هندسة معروفة."
+    },
+    {
+      "kata_arab": "على المدى البعيد",
+      "latin": "'ala l-mada l-ba'iid",
+      "arti": "dalam jangka panjang",
+      "contoh_kalimat": "هاد القرار رح يفيدك على المدى البعيد."
+    },
+    {
+      "kata_arab": "استقرار وظيفي",
+      "latin": "istiqraar waziifi",
+      "arti": "stabilitas karier",
+      "contoh_kalimat": "أغلب الناس بدوروا على استقرار وظيفي."
+    },
+    {
+      "kata_arab": "نقلة نوعية",
+      "latin": "naqleh naw'iyyeh",
+      "arti": "lompatan besar; perubahan signifikan",
+      "contoh_kalimat": "الوظيفة الجديدة عملت نقلة نوعية بحياتي."
+    },
+    {
+      "kata_arab": "بيخطط لمستقبله",
+      "latin": "byikhattit la-mustaqbalo",
+      "arti": "merencanakan masa depannya",
+      "contoh_kalimat": "بلش يخطط لمستقبله من أيام الجامعة."
+    },
+    {
+      "kata_arab": "طموح",
+      "latin": "Tumuuh",
+      "arti": "ambisi / berambisi",
+      "contoh_kalimat": "عندها طموح كبير توصل لإدارة الشركة."
+    },
+    {
+      "kata_arab": "كفاءة",
+      "latin": "kafaa'a",
+      "arti": "kompetensi / kapabilitas",
+      "contoh_kalimat": "المدير اختاره عشان كفاءته العالية بالشغل."
+    },
+    {
+      "kata_arab": "بيشد حيله",
+      "latin": "byishidd heelo",
+      "arti": "berusaha keras / giat",
+      "contoh_kalimat": "هو بيشد حيله دايماً عشان ينجح."
+    },
+    {
+      "kata_arab": "قد المسؤولية",
+      "latin": "add il-mas'uuliyye",
+      "arti": "mampu memikul tanggung jawab",
+      "contoh_kalimat": "أثبت للكل إنه قد المسؤولية الجديدة."
+    },
+    {
+      "kata_arab": "شغف",
+      "latin": "shaghaf",
+      "arti": "gairah / passion",
+      "contoh_kalimat": "الشغل بدون شغف بصير ممل كثير."
+    },
+    {
+      "kata_arab": "إدارة الوقت",
+      "latin": "idaarat il-wa't",
+      "arti": "manajemen waktu",
+      "contoh_kalimat": "إدارة الوقت بتساعدك تنجز مهامك بسرعة."
+    },
+    {
+      "kata_arab": "بيبادر",
+      "latin": "byibaadir",
+      "arti": "berinisiatif",
+      "contoh_kalimat": "الموظف الشاطر دايماً بيبادر بأفكار جديدة."
+    },
+    {
+      "kata_arab": "شهادة معتمدة",
+      "latin": "shahaada mu'tamade",
+      "arti": "sertifikat terakreditasi",
+      "contoh_kalimat": "أخذ شهادة معتمدة بعد ما خلص الكورس."
+    }
+  ],
+  "Kewirausahaan": [
+    {
+      "kata_arab": "فتح مصلحة",
+      "latin": "fatah maslaha",
+      "arti": "membuka usaha",
+      "contoh_kalimat": "أخوي فتح مصلحة صغيرة بوسط البلد."
+    },
+    {
+      "kata_arab": "من الصفر",
+      "latin": "min is-sifr",
+      "arti": "dari nol",
+      "contoh_kalimat": "كل التجار الكبار بلشوا شغلهم من الصفر."
+    },
+    {
+      "kata_arab": "دراسة جدوى",
+      "latin": "diraaset jadwa",
+      "arti": "studi kelayakan",
+      "contoh_kalimat": "لازم نعمل دراسة جدوى قبل ما نشتري."
+    },
+    {
+      "kata_arab": "خطة عمل",
+      "latin": "khuttet 'amal",
+      "arti": "rencana bisnis",
+      "contoh_kalimat": "المستثمر طلب يشوف خطة عمل واضحة ومقنعة."
+    },
+    {
+      "kata_arab": "ترخيص",
+      "latin": "tarkhiis",
+      "arti": "izin usaha",
+      "contoh_kalimat": "إجراءات ترخيص المحل أخدت معنا شهر كامل."
+    },
+    {
+      "kata_arab": "شريك",
+      "latin": "shariik",
+      "arti": "mitra bisnis (lk)",
+      "contoh_kalimat": "بدور على شريك موثوق يفهم بالسوق المحلي."
+    },
+    {
+      "kata_arab": "بلش لحاله",
+      "latin": "ballash la-haalo",
+      "arti": "memulai sendiri secara mandiri",
+      "contoh_kalimat": "ما استنى حدا وقرر يبلش لحاله."
+    },
+    {
+      "kata_arab": "راس مال",
+      "latin": "raas maal",
+      "arti": "modal usaha",
+      "contoh_kalimat": "المشكلة الأساسية إنو ما عندي راس مال."
+    },
+    {
+      "kata_arab": "تمويل",
+      "latin": "tamwiil",
+      "arti": "pendanaan",
+      "contoh_kalimat": "قدرنا نجيب تمويل للمشروع من صندوق دعم."
+    },
+    {
+      "kata_arab": "مستثمر",
+      "latin": "mustathmir",
+      "arti": "investor (lk)",
+      "contoh_kalimat": "لقينا مستثمر أجنبي مهتم يدخل معنا بالشركة."
+    },
+    {
+      "kata_arab": "سيولة",
+      "latin": "suyuule",
+      "arti": "likuiditas atau dana tunai",
+      "contoh_kalimat": "الشركة عندها أزمة سيولة بنهاية هاد الشهر."
+    },
+    {
+      "kata_arab": "قرض",
+      "latin": "qard",
+      "arti": "pinjaman atau kredit",
+      "contoh_kalimat": "أخدت قرض بنكي عشان أوسع شغلي بسرعة."
+    },
+    {
+      "kata_arab": "صافي الربح",
+      "latin": "saafi ir-ribh",
+      "arti": "laba bersih",
+      "contoh_kalimat": "بعد خصم المصاريف صافي الربح طلع قليل."
+    },
+    {
+      "kata_arab": "بغطي مصاريفه",
+      "latin": "bighatti masaariifo",
+      "arti": "menutup biaya operasionalnya",
+      "contoh_kalimat": "المحل جديد ولسه يا دوب بغطي مصاريفه."
+    },
+    {
+      "kata_arab": "تسويق",
+      "latin": "taswiiq",
+      "arti": "pemasaran",
+      "contoh_kalimat": "شغلنا محتاج تسويق قوي على السوشيال ميديا."
+    },
+    {
+      "kata_arab": "دعاية وإعلان",
+      "latin": "di'aaye w-i'laan",
+      "arti": "promosi dan iklan",
+      "contoh_kalimat": "صرفنا مبلغ منيح على الدعاية والإعلان للمنتج."
+    },
+    {
+      "kata_arab": "منافسة",
+      "latin": "munaafase",
+      "arti": "persaingan",
+      "contoh_kalimat": "في منافسة شديدة بين المطاعم بهالمنطقة."
+    },
+    {
+      "kata_arab": "بجذب زباين",
+      "latin": "bijzib zabaayin",
+      "arti": "menarik pelanggan",
+      "contoh_kalimat": "الديكور المرتب والأسعار الحلوة بتجذب زباين كتار."
+    },
+    {
+      "kata_arab": "العرض والطلب",
+      "latin": "il-'ard wat-talab",
+      "arti": "penawaran dan permintaan",
+      "contoh_kalimat": "الأسعار بالسوق بتتحدد حسب العرض والطلب."
+    },
+    {
+      "kata_arab": "مخاطرة",
+      "latin": "mukhaatara",
+      "arti": "risiko",
+      "contoh_kalimat": "دخول مجال جديد دايما فيه مخاطرة كبيرة."
+    },
+    {
+      "kata_arab": "بغامر",
+      "latin": "bighaamir",
+      "arti": "mengambil risiko",
+      "contoh_kalimat": "التاجر الشاطر مرات بغامر عشان يربح أكتر."
+    },
+    {
+      "kata_arab": "على المضمون",
+      "latin": "'ala l-madmuun",
+      "arti": "cari aman atau pasti untung",
+      "contoh_kalimat": "ما بحب يغامر وبشتغل دايما على المضمون."
+    },
+    {
+      "kata_arab": "بوسع شغله",
+      "latin": "biwassi' shughlo",
+      "arti": "memperluas usahanya",
+      "contoh_kalimat": "صاحب المطعم ناوي يوسع شغله بالمحافظات."
+    },
+    {
+      "kata_arab": "قرار مصيري",
+      "latin": "qaraar masiiri",
+      "arti": "keputusan krusial",
+      "contoh_kalimat": "ترك الوظيفة وفتح مشروع كان قرار مصيري."
+    },
+    {
+      "kata_arab": "بطلع من الأزمة",
+      "latin": "bitla' min il-azme",
+      "arti": "keluar dari krisis",
+      "contoh_kalimat": "بشوية صبر وتخطيط بنطلع من الأزمة المالية."
+    },
+    {
+      "kata_arab": "ريادة أعمال",
+      "latin": "riyaadet a'maal",
+      "arti": "kewirausahaan",
+      "contoh_kalimat": "ريادة الأعمال بدها صبر وتخطيط منيح."
+    },
+    {
+      "kata_arab": "سجل تجاري",
+      "latin": "sijill tijaari",
+      "arti": "izin usaha komersial",
+      "contoh_kalimat": "لازم تطلع سجل تجاري قبل ما تفتح."
+    },
+    {
+      "kata_arab": "أسس حاله",
+      "latin": "assas haalo",
+      "arti": "merintis usahanya sendiri",
+      "contoh_kalimat": "تعب كثير تا أسس حاله بالسوق."
+    },
+    {
+      "kata_arab": "تفرغ",
+      "latin": "tafarragh",
+      "arti": "fokus penuh (mendedikasikan waktu)",
+      "contoh_kalimat": "استقال من وظيفته وتفرغ لمشروعه الجديد."
+    },
+    {
+      "kata_arab": "تكاليف تشغيلية",
+      "latin": "takaaliif tashghiiliyye",
+      "arti": "biaya operasional",
+      "contoh_kalimat": "التكاليف التشغيلية للمطعم عالية كثير هالشهر."
+    },
+    {
+      "kata_arab": "هامش ربح",
+      "latin": "haamish ribih",
+      "arti": "margin keuntungan",
+      "contoh_kalimat": "هامش الربح بهالشغلة قليل بس مضمون."
+    },
+    {
+      "kata_arab": "مصدر دخل",
+      "latin": "masdar dakhl",
+      "arti": "sumber pendapatan",
+      "contoh_kalimat": "بدور على مصدر دخل ثاني غير الوظيفة."
+    },
+    {
+      "kata_arab": "فلس",
+      "latin": "fallas",
+      "arti": "bangkrut",
+      "contoh_kalimat": "المحل فلس وسكر بعد ست شهور."
+    },
+    {
+      "kata_arab": "مربح",
+      "latin": "murbih",
+      "arti": "menguntungkan",
+      "contoh_kalimat": "التجارة الإلكترونية صارت شغل مربح كثير."
+    },
+    {
+      "kata_arab": "ترويج",
+      "latin": "tarwiij",
+      "arti": "promosi",
+      "contoh_kalimat": "الترويج على السوشال ميديا بزيد المبيعات."
+    },
+    {
+      "kata_arab": "السوق نايم",
+      "latin": "is-suuq naayim",
+      "arti": "pasar sedang lesu",
+      "contoh_kalimat": "هالأيام السوق نايم والبيع خفيف كثير."
+    },
+    {
+      "kata_arab": "بضاعة ماشية",
+      "latin": "bdaa'a maashye",
+      "arti": "barang laris",
+      "contoh_kalimat": "هاي بضاعة ماشية وبتنطلب طول السنة."
+    },
+    {
+      "kata_arab": "سمعة طيبة",
+      "latin": "sum'a tayybe",
+      "arti": "reputasi baik",
+      "contoh_kalimat": "التاجر الشاطر بحافظ على سمعة طيبة."
+    },
+    {
+      "kata_arab": "حسبها صح",
+      "latin": "hasabha sahh",
+      "arti": "memperhitungkan dengan tepat",
+      "contoh_kalimat": "حسبها صح ونجح بمشروعه من البداية."
+    },
+    {
+      "kata_arab": "على كف عفريت",
+      "latin": "'ala kaff 'afriit",
+      "arti": "sangat berisiko (di ujung tanduk)",
+      "contoh_kalimat": "الشغل بدون عقد مكتوب على كف عفريت."
+    }
   ]
 }
